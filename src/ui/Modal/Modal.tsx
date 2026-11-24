@@ -1,7 +1,8 @@
 import styles from "./Modal.module.css"
 
+import { useEffect, useRef } from "react"
+
 import { Button } from "../Button/Button"
-import { useRef, useEffect } from "react"
 
 export function Modal({
 	children,
