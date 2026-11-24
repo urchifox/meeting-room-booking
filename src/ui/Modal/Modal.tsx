@@ -1,7 +1,7 @@
 import styles from "./Modal.module.css"
 
 import { Button } from "../Button/Button"
-import { useModal } from "./useModal"
+import { useRef, useEffect } from "react"
 
 export function Modal({
 	children,
@@ -12,7 +12,22 @@ export function Modal({
 	isOpen: boolean
 	onClose: () => void
 }) {
-	const { dialogRef } = useModal(isOpen)
+	const dialogRef = useRef<HTMLDialogElement>(null)
+
+	useEffect(() => {
+		const dialog = dialogRef.current
+		if (dialog === null) {
+			return
+		}
+
+		if (isOpen) {
+			if (!dialog.open) {
+				dialog.showModal()
+			}
+		} else if (dialog.open) {
+			dialog.close()
+		}
+	}, [isOpen])
 
 	return (
 		<dialog ref={dialogRef} className={styles.modal} onClose={onClose}>
