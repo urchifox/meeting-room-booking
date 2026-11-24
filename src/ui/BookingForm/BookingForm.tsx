@@ -1,89 +1,28 @@
 import styles from "./BookingForm.module.css"
 
-import { type ChangeEvent, useState } from "react"
-
-import { getToday, isHourMinute, isYearMonthDay } from "../../domain/date"
+import { getToday } from "../../domain/date"
 import { END_TIME, START_TIME } from "../../domain/rules"
 import { selectIsMutationPending } from "../../store/bookings"
-import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
+import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
-
-type BookingFormValues = {
-	title: string
-	date: "" | YearMonthDay
-	start: "" | HourMinute
-	end: "" | HourMinute
-}
-
-const defaultValues: BookingFormValues = {
-	title: "",
-	date: "",
-	start: "",
-	end: "",
-}
-
-function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
-	return {
-		title: bookingInfo?.title ?? defaultValues.title,
-		date: bookingInfo?.date ?? defaultValues.date,
-		start: bookingInfo?.timeRange.start ?? defaultValues.start,
-		end: bookingInfo?.timeRange.end ?? defaultValues.end,
-	}
-}
-
-function isFormField(name: string): name is keyof BookingFormValues {
-	return Object.keys(defaultValues).includes(name)
-}
+import { useBookingForm } from "./useBookingForm"
 
 export function BookingForm({
 	bookingInfo,
 	onSubmit,
+	showErrorModal,
 }: {
 	bookingInfo?: BookingInfo
 	onSubmit: (booking: BookingInfo) => void
+	showErrorModal: (error: unknown) => void
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
-	const [values, setValues] = useState(() => toFormValues(bookingInfo))
-	const [sourceBooking, setSourceBooking] = useState(bookingInfo)
-
-	if (bookingInfo !== sourceBooking) {
-		setSourceBooking(bookingInfo)
-		setValues(toFormValues(bookingInfo))
-	}
-
-	const onChange = (event: ChangeEvent<HTMLInputElement>) => {
-		const { name, value } = event.target
-		if (!isFormField(name)) {
-			return
-		}
-
-		setValues((current) => ({
-			...current,
-			[name]: value,
-		}))
-	}
-
-	const submitBooking = () => {
-		if (
-			!isYearMonthDay(values.date) ||
-			!isHourMinute(values.start) ||
-			!isHourMinute(values.end)
-		) {
-			alert("Invalid date or time. Please check the format and try again.")
-			return
-		}
-
-		onSubmit({
-			id: bookingInfo?.id ?? crypto.randomUUID(),
-			date: values.date,
-			timeRange: {
-				start: values.start,
-				end: values.end,
-			},
-			title: values.title === "" ? undefined : values.title,
-		})
-	}
+	const { values, onChange, submitBooking } = useBookingForm(
+		onSubmit,
+		showErrorModal,
+		bookingInfo
+	)
 
 	return (
 		<form

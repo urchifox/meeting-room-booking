@@ -123,7 +123,7 @@ export function PageBooking() {
 				/>
 			)}
 			<Modal isOpen={isModalFormOpen} onClose={closeModalForm}>
-				<BookingForm bookingInfo={bookingInfo} onSubmit={onSubmit} />
+				<BookingForm bookingInfo={bookingInfo} onSubmit={onSubmit} showErrorModal={showErrorModal} />
 			</Modal>
 			<Modal isOpen={isErrorModalOpen} onClose={closeErrorModal}>
 				<p className={styles.errorMessage}>{errorMessage}</p>
