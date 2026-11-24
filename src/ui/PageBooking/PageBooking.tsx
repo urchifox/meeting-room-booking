@@ -20,8 +20,8 @@ import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
-import { useBookingFormModal } from "../hooks/useBookingFormModal"
-import { useErrorModal } from "../hooks/useErrorModal"
+import { useBookingFormModal } from "./useBookingFormModal"
+import { useErrorModal } from "./useErrorModal"
 import { selectBookingsForActiveDate } from "../../store/bookings/bookingsSlice"
 
 export function PageBooking() {
