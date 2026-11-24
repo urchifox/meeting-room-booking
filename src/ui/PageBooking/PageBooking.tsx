@@ -11,7 +11,6 @@ import {
 	loadBookingsForDay,
 	retryLoadBookingsForDay,
 	selectActiveDate,
-	selectBookingsByDay,
 	selectIsMutationPending,
 	updateBooking,
 } from "../../store/bookings"
@@ -23,13 +22,14 @@ import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useBookingFormModal } from "../hooks/useBookingFormModal"
 import { useErrorModal } from "../hooks/useErrorModal"
+import { selectBookingsForActiveDate } from "../../store/bookings/bookingsSlice"
 
 export function PageBooking() {
 	const today = getToday()
 	const dispatch = useAppDispatch()
-	const date = useAppSelector(selectActiveDate)
+	const activeDate = useAppSelector(selectActiveDate)
 	const isMutationPending = useAppSelector(selectIsMutationPending)
-	const bookings = useAppSelector((state) => selectBookingsByDay(state, date))
+	const bookings = useAppSelector(selectBookingsForActiveDate)
 	const { openModalForm, closeModalForm, isModalFormOpen, bookingInfo } =
 		useBookingFormModal()
 	const { showErrorModal, closeErrorModal, errorMessage, isErrorModalOpen } =
@@ -49,6 +49,13 @@ export function PageBooking() {
 		openModalForm(booking)
 	}
 
+	const onDeleteClick = (id: string) => {
+		if (isMutationPending) {
+			return
+		}
+		dispatch(deleteBooking(id)).unwrap().catch(showErrorModal)
+	}
+
 	const onSubmit = (booking: BookingInfo) => {
 		if (isMutationPending) {
 			return
@@ -62,20 +69,13 @@ export function PageBooking() {
 			.catch(showErrorModal)
 	}
 
-	const onDeleteClick = (id: string) => {
-		if (isMutationPending) {
-			return
-		}
-		dispatch(deleteBooking(id)).unwrap().catch(showErrorModal)
-	}
-
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const newDate = event.target.value ?? today
 		dispatch(activateDate(newDate as YearMonthDay))
 	}
 
 	const onRetryClick = () => {
-		dispatch(retryLoadBookingsForDay(date)).unwrap().catch(showErrorModal)
+		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(showErrorModal)
 	}
 
 	useEffect(() => {
@@ -83,14 +83,12 @@ export function PageBooking() {
 			return
 		}
 
-		const request = dispatch(loadBookingsForDay(date))
-		void request.unwrap().catch(() => {})
+		const request = dispatch(loadBookingsForDay(activeDate))
+		void request.unwrap().catch()
 
-		return () => {
-			request.abort()
-		}
+		return request.abort
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [date, dispatch])
+	}, [activeDate, dispatch])
 
 	return (
 		<section className={styles.pageBooking}>
@@ -103,7 +101,7 @@ export function PageBooking() {
 				id="bookings-list-date"
 				name="date"
 				min={today}
-				value={date}
+				value={activeDate}
 				onChange={onDateChange}
 			/>
 			{(bookings === null || bookings === BookingsStatus.LOADING) && (
