@@ -1,6 +1,8 @@
 import { type ChangeEvent, useState } from "react"
 
 import { createBooking } from "../../domain/bookings"
+import { getCurrentTime, getTimeAfter, getToday } from "../../domain/date"
+import { MINIMUM_BOOKING_DURATION } from "../../domain/rules"
 import {
 	addBooking,
 	selectIsMutationPending,
@@ -8,8 +10,6 @@ import {
 } from "../../store/bookings"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
-import { getCurrentTime, getTimeAfter, getToday } from "../../domain/date"
-import { MINIMUM_BOOKING_DURATION } from "../../domain/rules"
 
 type BookingFormValues = {
 	title: string
@@ -30,8 +30,8 @@ export function useBookingForm({
 	onError,
 	bookingInfo,
 }: {
-	onSuccess: () => void,
-	onError: (error: unknown) => void,
+	onSuccess: () => void
+	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
 }) {
 	const dispatch = useAppDispatch()
@@ -75,10 +75,7 @@ export function useBookingForm({
 		const isNewBooking = bookingInfo === undefined
 		const action = isNewBooking ? addBooking : updateBooking
 
-		dispatch(action(booking))
-			.unwrap()
-			.then(onSuccess)
-			.catch(onError)
+		dispatch(action(booking)).unwrap().then(onSuccess).catch(onError)
 	}
 
 	return {

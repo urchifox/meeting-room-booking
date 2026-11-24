@@ -13,15 +13,15 @@ export function BookingForm({
 	onError,
 	bookingInfo,
 }: {
-	onSuccess: () => void,
-	onError: (error: unknown) => void,
+	onSuccess: () => void
+	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	const { values, onChange, onSubmit } = useBookingForm({
 		onSuccess,
 		onError,
-		bookingInfo
+		bookingInfo,
 	})
 
 	const isNewBooking = bookingInfo === undefined
