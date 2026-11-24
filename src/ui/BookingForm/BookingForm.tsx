@@ -9,23 +9,23 @@ import { useAppSelector } from "../hooks/store"
 import { useBookingForm } from "./useBookingForm"
 
 export function BookingForm({
+	onSuccess,
+	onError,
 	bookingInfo,
-	closeModalForm,
-	showErrorModal,
 }: {
+	onSuccess: () => void,
+	onError: (error: unknown) => void,
 	bookingInfo?: BookingInfo
-	closeModalForm: () => void
-	showErrorModal: (error: unknown) => void
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
-	const { values, onChange, submitBooking } = useBookingForm(
-		closeModalForm,
-		showErrorModal,
+	const { values, onChange, onSubmit } = useBookingForm({
+		onSuccess,
+		onError,
 		bookingInfo
-	)
+	})
 
 	return (
-		<form className={styles.bookingForm} onSubmit={submitBooking}>
+		<form className={styles.bookingForm} onSubmit={onSubmit}>
 			<h2>Add Booking</h2>
 			<div className={styles.formGroup}>
 				<label htmlFor="title">Title</label>

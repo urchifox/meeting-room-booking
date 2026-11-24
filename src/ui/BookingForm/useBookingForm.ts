@@ -25,11 +25,15 @@ const defaultValues: BookingFormValues = {
 	end: getTimeAfter(getCurrentTime(), MINIMUM_BOOKING_DURATION),
 }
 
-export function useBookingForm(
-	closeModalForm: () => void,
-	showErrorModal: (error: unknown) => void,
+export function useBookingForm({
+	onSuccess,
+	onError,
+	bookingInfo,
+}: {
+	onSuccess: () => void,
+	onError: (error: unknown) => void,
 	bookingInfo?: BookingInfo
-) {
+}) {
 	const dispatch = useAppDispatch()
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 
@@ -47,7 +51,7 @@ export function useBookingForm(
 		}))
 	}
 
-	const submitBooking = (event: React.FormEvent<HTMLFormElement>) => {
+	const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
 		if (isMutationPending) {
 			return
@@ -64,7 +68,7 @@ export function useBookingForm(
 		)
 
 		if (errors !== null) {
-			showErrorModal(errors)
+			onError(errors)
 			return
 		}
 
@@ -73,14 +77,14 @@ export function useBookingForm(
 
 		dispatch(action(booking))
 			.unwrap()
-			.then(closeModalForm)
-			.catch(showErrorModal)
+			.then(onSuccess)
+			.catch(onError)
 	}
 
 	return {
 		values,
 		onChange,
-		submitBooking,
+		onSubmit,
 	}
 }
 

@@ -111,8 +111,8 @@ export function PageBooking() {
 				{isModalFormOpen && (
 					<BookingForm
 						bookingInfo={bookingInfo}
-						closeModalForm={closeModalForm}
-						showErrorModal={showErrorModal}
+						onSuccess={closeModalForm}
+						onError={showErrorModal}
 					/>
 				)}
 			</Modal>
