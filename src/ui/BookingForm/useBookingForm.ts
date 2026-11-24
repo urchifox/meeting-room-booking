@@ -102,5 +102,7 @@ function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
 }
 
 function isFormField(name: string): name is BOOKING_FORM_FIELDS {
-	return Object.values(BOOKING_FORM_FIELDS).includes(name as BOOKING_FORM_FIELDS)
+	return Object.values(BOOKING_FORM_FIELDS).includes(
+		name as BOOKING_FORM_FIELDS
+	)
 }
