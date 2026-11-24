@@ -19,8 +19,8 @@ import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
-import { useBookingFormModal } from "./useBookingFormModal"
-import { useErrorModal } from "./useErrorModal"
+import { useModalWithContent } from "../hooks/useModalWithContent"
+import { getErrorMessage } from "../../utils/error"
 
 export function PageBooking() {
 	const today = getToday()
@@ -28,16 +28,24 @@ export function PageBooking() {
 	const activeDate = useAppSelector(selectActiveDate)
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	const bookings = useAppSelector(selectBookingsForActiveDate)
-	const { openModalForm, closeModalForm, isModalFormOpen, bookingInfo } =
-		useBookingFormModal()
-	const { showErrorModal, closeErrorModal, errorMessage, isErrorModalOpen } =
-		useErrorModal()
+	const {
+		open: openModalForm,
+		close: closeModalForm,
+		isOpen: isModalFormOpen,
+		content: bookingInfo,
+	} = useModalWithContent<BookingInfo | undefined>(undefined)
+	const {
+		open: openErrorModal,
+		close: closeErrorModal,
+		isOpen: isErrorModalOpen,
+		content: errorMessage,
+	} = useModalWithContent<string>("")
 
 	const onAddClick = () => {
 		if (isMutationPending) {
 			return
 		}
-		openModalForm()
+		openModalForm(undefined)
 	}
 
 	const onEditClick = (booking: BookingInfo) => {
@@ -51,7 +59,7 @@ export function PageBooking() {
 		if (isMutationPending) {
 			return
 		}
-		dispatch(deleteBooking(id)).unwrap().catch(showErrorModal)
+		dispatch(deleteBooking(id)).unwrap().catch(openErrorModal)
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -60,7 +68,12 @@ export function PageBooking() {
 	}
 
 	const onRetryClick = () => {
-		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(showErrorModal)
+		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(openErrorModal)
+	}
+
+	const onFormError = (error: unknown) => {
+		const errorMessage = getErrorMessage(error)
+		openErrorModal(errorMessage)
 	}
 
 	useEffect(() => {
@@ -112,7 +125,7 @@ export function PageBooking() {
 					<BookingForm
 						bookingInfo={bookingInfo}
 						onSuccess={closeModalForm}
-						onError={showErrorModal}
+						onError={onFormError}
 					/>
 				)}
 			</Modal>
