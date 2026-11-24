@@ -6,13 +6,11 @@ import { getToday } from "../../domain/date"
 import {
 	BookingsStatus,
 	activateDate,
-	addBooking,
 	deleteBooking,
 	loadBookingsForDay,
 	retryLoadBookingsForDay,
 	selectActiveDate,
 	selectIsMutationPending,
-	updateBooking,
 } from "../../store/bookings"
 import { selectBookingsForActiveDate } from "../../store/bookings/bookingsSlice"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
@@ -54,19 +52,6 @@ export function PageBooking() {
 			return
 		}
 		dispatch(deleteBooking(id)).unwrap().catch(showErrorModal)
-	}
-
-	const onSubmit = (booking: BookingInfo) => {
-		if (isMutationPending) {
-			return
-		}
-		const isNewBooking = bookingInfo === undefined
-		const action = isNewBooking ? addBooking : updateBooking
-
-		dispatch(action(booking))
-			.unwrap()
-			.then(closeModalForm)
-			.catch(showErrorModal)
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -125,7 +110,7 @@ export function PageBooking() {
 			<Modal isOpen={isModalFormOpen} onClose={closeModalForm}>
 				<BookingForm
 					bookingInfo={bookingInfo}
-					onSubmit={onSubmit}
+					closeModalForm={closeModalForm}
 					showErrorModal={showErrorModal}
 				/>
 			</Modal>

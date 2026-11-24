@@ -1,7 +1,13 @@
 import { type ChangeEvent, useState } from "react"
 
 import { createBooking } from "../../domain/bookings"
+import {
+	addBooking,
+	selectIsMutationPending,
+	updateBooking,
+} from "../../store/bookings"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
+import { useAppDispatch, useAppSelector } from "../hooks/store"
 
 type BookingFormValues = {
 	title: string
@@ -18,10 +24,13 @@ const defaultValues: BookingFormValues = {
 }
 
 export function useBookingForm(
-	onSubmit: (booking: BookingInfo) => void,
+	closeModalForm: () => void,
 	showErrorModal: (error: unknown) => void,
 	bookingInfo?: BookingInfo
 ) {
+	const dispatch = useAppDispatch()
+	const isMutationPending = useAppSelector(selectIsMutationPending)
+
 	const [values, setValues] = useState(() => toFormValues(bookingInfo))
 	const [sourceBooking, setSourceBooking] = useState(bookingInfo)
 
@@ -44,6 +53,9 @@ export function useBookingForm(
 
 	const submitBooking = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
+		if (isMutationPending) {
+			return
+		}
 
 		const { errors, booking } = createBooking(
 			{
@@ -60,7 +72,13 @@ export function useBookingForm(
 			return
 		}
 
-		onSubmit(booking)
+		const isNewBooking = bookingInfo === undefined
+		const action = isNewBooking ? addBooking : updateBooking
+
+		dispatch(action(booking))
+			.unwrap()
+			.then(closeModalForm)
+			.catch(showErrorModal)
 	}
 
 	return {

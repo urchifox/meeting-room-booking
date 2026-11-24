@@ -10,16 +10,16 @@ import { useBookingForm } from "./useBookingForm"
 
 export function BookingForm({
 	bookingInfo,
-	onSubmit,
+	closeModalForm,
 	showErrorModal,
 }: {
 	bookingInfo?: BookingInfo
-	onSubmit: (booking: BookingInfo) => void
+	closeModalForm: () => void
 	showErrorModal: (error: unknown) => void
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	const { values, onChange, submitBooking } = useBookingForm(
-		onSubmit,
+		closeModalForm,
 		showErrorModal,
 		bookingInfo
 	)
