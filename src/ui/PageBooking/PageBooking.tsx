@@ -1,6 +1,6 @@
 import styles from "./PageBooking.module.css"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 
 import { getToday } from "../../domain/date"
 import {
@@ -21,6 +21,7 @@ import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
+import { useBookingFormModal } from "../hooks/useBookingFormModal"
 import { useErrorModal } from "../hooks/useErrorModal"
 
 export function PageBooking() {
@@ -29,10 +30,8 @@ export function PageBooking() {
 	const date = useAppSelector(selectActiveDate)
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	const bookings = useAppSelector((state) => selectBookingsByDay(state, date))
-	const [isModalFormOpen, setIsModalFormOpen] = useState(false)
-	const [bookingInfo, setBookingInfo] = useState<BookingInfo | undefined>(
-		undefined
-	)
+	const { openModalForm, closeModalForm, isModalFormOpen, bookingInfo } =
+		useBookingFormModal()
 	const { showErrorModal, closeErrorModal, errorMessage, isErrorModalOpen } =
 		useErrorModal()
 
@@ -40,16 +39,14 @@ export function PageBooking() {
 		if (isMutationPending) {
 			return
 		}
-		setBookingInfo(undefined)
-		setIsModalFormOpen(true)
+		openModalForm()
 	}
 
 	const onEditClick = (booking: BookingInfo) => {
 		if (isMutationPending) {
 			return
 		}
-		setBookingInfo(booking)
-		setIsModalFormOpen(true)
+		openModalForm(booking)
 	}
 
 	const onSubmit = (booking: BookingInfo) => {
@@ -61,7 +58,7 @@ export function PageBooking() {
 
 		dispatch(action(booking))
 			.unwrap()
-			.then(() => setIsModalFormOpen(false))
+			.then(closeModalForm)
 			.catch(showErrorModal)
 	}
 
@@ -127,7 +124,7 @@ export function PageBooking() {
 					onEditClick={onEditClick}
 				/>
 			)}
-			<Modal isOpen={isModalFormOpen} onClose={() => setIsModalFormOpen(false)}>
+			<Modal isOpen={isModalFormOpen} onClose={closeModalForm}>
 				<BookingForm bookingInfo={bookingInfo} onSubmit={onSubmit} />
 			</Modal>
 			<Modal isOpen={isErrorModalOpen} onClose={closeErrorModal}>
