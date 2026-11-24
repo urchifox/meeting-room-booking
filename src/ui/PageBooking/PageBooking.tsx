@@ -41,6 +41,11 @@ export function PageBooking() {
 		content: errorMessage,
 	} = useModalWithContent<string>("")
 
+	const onError = (error: unknown) => {
+		const errorMessage = getErrorMessage(error)
+		openErrorModal(errorMessage)
+	}
+
 	const onAddClick = () => {
 		if (isMutationPending) {
 			return
@@ -59,7 +64,7 @@ export function PageBooking() {
 		if (isMutationPending) {
 			return
 		}
-		dispatch(deleteBooking(id)).unwrap().catch(openErrorModal)
+		dispatch(deleteBooking(id)).unwrap().catch(onError)
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,12 +73,7 @@ export function PageBooking() {
 	}
 
 	const onRetryClick = () => {
-		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(openErrorModal)
-	}
-
-	const onFormError = (error: unknown) => {
-		const errorMessage = getErrorMessage(error)
-		openErrorModal(errorMessage)
+		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(onError)
 	}
 
 	useEffect(() => {
@@ -125,7 +125,7 @@ export function PageBooking() {
 					<BookingForm
 						bookingInfo={bookingInfo}
 						onSuccess={closeModalForm}
-						onError={onFormError}
+						onError={onError}
 					/>
 				)}
 			</Modal>
