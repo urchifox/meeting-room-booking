@@ -10,9 +10,9 @@ import {
 	loadBookingsForDay,
 	retryLoadBookingsForDay,
 	selectActiveDate,
+	selectBookingsForActiveDate,
 	selectIsMutationPending,
 } from "../../store/bookings"
-import { selectBookingsForActiveDate } from "../../store/bookings/bookingsSlice"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
 import { getErrorMessage } from "../../utils/error"
 import { BookingForm } from "../BookingForm/BookingForm"
