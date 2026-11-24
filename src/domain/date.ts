@@ -42,3 +42,7 @@ export function getToday(): YearMonthDay {
 export function getCurrentTime(): HourMinute {
 	return dayjs().format("HH:mm") as HourMinute
 }
+
+export function getTimeAfter(time: HourMinute, minutes: number): HourMinute {
+	return dayjs(time, TIME_FORMAT).add(minutes, "minutes").format(TIME_FORMAT) as HourMinute
+}

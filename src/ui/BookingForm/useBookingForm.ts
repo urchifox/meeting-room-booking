@@ -8,6 +8,8 @@ import {
 } from "../../store/bookings"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
+import { getCurrentTime, getTimeAfter, getToday } from "../../domain/date"
+import { MINIMUM_BOOKING_DURATION } from "../../domain/rules"
 
 type BookingFormValues = {
 	title: string
@@ -18,9 +20,9 @@ type BookingFormValues = {
 
 const defaultValues: BookingFormValues = {
 	title: "",
-	date: "",
-	start: "",
-	end: "",
+	date: getToday(),
+	start: getCurrentTime(),
+	end: getTimeAfter(getCurrentTime(), MINIMUM_BOOKING_DURATION),
 }
 
 export function useBookingForm(
