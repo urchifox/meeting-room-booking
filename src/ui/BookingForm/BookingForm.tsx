@@ -24,9 +24,11 @@ export function BookingForm({
 		bookingInfo
 	})
 
+	const isNewBooking = bookingInfo === undefined
+
 	return (
 		<form className={styles.bookingForm} onSubmit={onSubmit}>
-			<h2>Add Booking</h2>
+			<h2>{isNewBooking ? "Add Booking" : "Update Booking"}</h2>
 			<div className={styles.formGroup}>
 				<label htmlFor="title">Title</label>
 				<input
@@ -77,7 +79,7 @@ export function BookingForm({
 			</div>
 
 			<Button type="submit" disabled={isMutationPending}>
-				{bookingInfo ? "Update Booking" : "Add Booking"}
+				{isNewBooking ? "Add Booking" : "Update Booking"}
 			</Button>
 		</form>
 	)
