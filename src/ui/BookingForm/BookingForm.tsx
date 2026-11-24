@@ -82,7 +82,7 @@ export function BookingForm({
 				/>
 			</div>
 
-			<Button onClick={submitBooking} disabled={isMutationPending}>
+			<Button type="submit" disabled={isMutationPending}>
 				{bookingInfo ? "Update Booking" : "Add Booking"}
 			</Button>
 		</form>

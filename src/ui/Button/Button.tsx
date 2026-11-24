@@ -4,7 +4,9 @@ export function Button({
 	children,
 	onClick,
 	disabled,
+	type = "button",
 }: {
+	type?: "button" | "submit" | "reset"
 	children: React.ReactNode
 	onClick?: () => void
 	disabled?: boolean
@@ -12,7 +14,7 @@ export function Button({
 	return (
 		<button
 			className={styles.button}
-			type="button"
+			type={type}
 			onClick={onClick ?? undefined}
 			disabled={disabled ?? false}
 		>
