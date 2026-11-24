@@ -6,7 +6,9 @@ import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
-import { useBookingForm } from "./useBookingForm"
+import { BOOKING_FORM_FIELDS, useBookingForm } from "./useBookingForm"
+
+const idPrefix = "booking-form-"
 
 export function BookingForm({
 	onSuccess,
@@ -30,34 +32,34 @@ export function BookingForm({
 		<form className={styles.bookingForm} onSubmit={onSubmit}>
 			<h2>{isNewBooking ? "Add Booking" : "Update Booking"}</h2>
 			<div className={styles.formGroup}>
-				<label htmlFor="title">Title</label>
+				<label htmlFor={BOOKING_FORM_FIELDS.TITLE}>Title</label>
 				<input
 					type="text"
-					id="title"
-					name="title"
-					value={values.title}
+					id={idPrefix + BOOKING_FORM_FIELDS.TITLE}
+					name={BOOKING_FORM_FIELDS.TITLE}
+					value={values[BOOKING_FORM_FIELDS.TITLE]}
 					onChange={onChange}
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor="date">Date</label>
+				<label htmlFor={BOOKING_FORM_FIELDS.DATE}>Date</label>
 				<input
 					type="date"
-					id="booking-date"
-					name="date"
-					value={values.date}
+					id={idPrefix + BOOKING_FORM_FIELDS.DATE}
+					name={BOOKING_FORM_FIELDS.DATE}
+					value={values[BOOKING_FORM_FIELDS.DATE]}
 					onChange={onChange}
 					min={getToday()}
 					required
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor="start">Start</label>
+				<label htmlFor={BOOKING_FORM_FIELDS.START}>Start</label>
 				<input
 					type="time"
-					id="start"
-					name="start"
-					value={values.start}
+					id={idPrefix + BOOKING_FORM_FIELDS.START}
+					name={BOOKING_FORM_FIELDS.START}
+					value={values[BOOKING_FORM_FIELDS.START]}
 					onChange={onChange}
 					min={START_TIME}
 					max={END_TIME}
@@ -65,12 +67,12 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor="end">End</label>
+				<label htmlFor={BOOKING_FORM_FIELDS.END}>End</label>
 				<input
 					type="time"
-					id="end"
-					name="end"
-					value={values.end}
+					id={idPrefix + BOOKING_FORM_FIELDS.END}
+					name={BOOKING_FORM_FIELDS.END}
+					value={values[BOOKING_FORM_FIELDS.END]}
 					onChange={onChange}
 					min={START_TIME}
 					max={END_TIME}

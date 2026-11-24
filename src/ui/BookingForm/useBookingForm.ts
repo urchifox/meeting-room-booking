@@ -11,18 +11,18 @@ import {
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 
-type BookingFormValues = {
-	title: string
-	date: "" | YearMonthDay
-	start: "" | HourMinute
-	end: "" | HourMinute
+export enum BOOKING_FORM_FIELDS {
+	TITLE = "title",
+	DATE = "date",
+	START = "start",
+	END = "end",
 }
 
-const defaultValues: BookingFormValues = {
-	title: "",
-	date: getToday(),
-	start: getCurrentTime(),
-	end: getTimeAfter(getCurrentTime(), MINIMUM_BOOKING_DURATION),
+type BookingFormValues = {
+	[BOOKING_FORM_FIELDS.TITLE]: string
+	[BOOKING_FORM_FIELDS.DATE]: "" | YearMonthDay
+	[BOOKING_FORM_FIELDS.START]: "" | HourMinute
+	[BOOKING_FORM_FIELDS.END]: "" | HourMinute
 }
 
 export function useBookingForm({
@@ -86,6 +86,13 @@ export function useBookingForm({
 }
 
 function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
+	const defaultValues: BookingFormValues = {
+		title: "",
+		date: getToday(),
+		start: getCurrentTime(),
+		end: getTimeAfter(getCurrentTime(), MINIMUM_BOOKING_DURATION),
+	}
+
 	return {
 		title: bookingInfo?.title ?? defaultValues.title,
 		date: bookingInfo?.date ?? defaultValues.date,
@@ -94,6 +101,6 @@ function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
 	}
 }
 
-function isFormField(name: string): name is keyof BookingFormValues {
-	return Object.keys(defaultValues).includes(name)
+function isFormField(name: string): name is BOOKING_FORM_FIELDS {
+	return Object.values(BOOKING_FORM_FIELDS).includes(name as BOOKING_FORM_FIELDS)
 }
