@@ -19,7 +19,7 @@ const defaultValues: BookingFormValues = {
 
 export function useBookingForm(
 	onSubmit: (booking: BookingInfo) => void,
-    showErrorModal: (error: unknown) => void,
+	showErrorModal: (error: unknown) => void,
 	bookingInfo?: BookingInfo
 ) {
 	const [values, setValues] = useState(() => toFormValues(bookingInfo))
@@ -45,12 +45,15 @@ export function useBookingForm(
 	const submitBooking = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
 
-		const {errors, booking} = createBooking({
-			date: values.date,
-			start: values.start,
-			end: values.end,
-			title: values.title,
-		}, bookingInfo?.id)
+		const { errors, booking } = createBooking(
+			{
+				date: values.date,
+				start: values.start,
+				end: values.end,
+				title: values.title,
+			},
+			bookingInfo?.id
+		)
 
 		if (errors !== null) {
 			showErrorModal(errors)
