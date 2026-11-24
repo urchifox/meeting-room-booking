@@ -12,7 +12,7 @@ export function useBookingFormModal() {
 		setBookingInfo(booking)
 		setIsModalFormOpen(true)
 	}
-    
+
 	const closeModalForm = () => {
 		setIsModalFormOpen(false)
 		setBookingInfo(undefined)

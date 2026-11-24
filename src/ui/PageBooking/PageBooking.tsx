@@ -14,6 +14,7 @@ import {
 	selectIsMutationPending,
 	updateBooking,
 } from "../../store/bookings"
+import { selectBookingsForActiveDate } from "../../store/bookings/bookingsSlice"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
@@ -22,7 +23,6 @@ import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useBookingFormModal } from "./useBookingFormModal"
 import { useErrorModal } from "./useErrorModal"
-import { selectBookingsForActiveDate } from "../../store/bookings/bookingsSlice"
 
 export function PageBooking() {
 	const today = getToday()
