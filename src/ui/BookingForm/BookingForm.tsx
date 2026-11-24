@@ -25,13 +25,7 @@ export function BookingForm({
 	)
 
 	return (
-		<form
-			className={styles.bookingForm}
-			onSubmit={(event) => {
-				event.preventDefault()
-				submitBooking()
-			}}
-		>
+		<form className={styles.bookingForm} onSubmit={submitBooking}>
 			<h2>Add Booking</h2>
 			<div className={styles.formGroup}>
 				<label htmlFor="title">Title</label>

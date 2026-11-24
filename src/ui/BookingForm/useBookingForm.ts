@@ -1,6 +1,6 @@
 import { type ChangeEvent, useState } from "react"
 
-import { isHourMinute, isYearMonthDay } from "../../domain/date"
+import { createBooking } from "../../domain/bookings"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 
 type BookingFormValues = {
@@ -42,25 +42,22 @@ export function useBookingForm(
 		}))
 	}
 
-	const submitBooking = () => {
-		if (
-			!isYearMonthDay(values.date) ||
-			!isHourMinute(values.start) ||
-			!isHourMinute(values.end)
-		) {
-			showErrorModal("Invalid date or time. Please check the format and try again.")
+	const submitBooking = (event: React.FormEvent<HTMLFormElement>) => {
+		event.preventDefault()
+
+		const {errors, booking} = createBooking({
+			date: values.date,
+			start: values.start,
+			end: values.end,
+			title: values.title,
+		}, bookingInfo?.id)
+
+		if (errors !== null) {
+			showErrorModal(errors)
 			return
 		}
 
-		onSubmit({
-			id: bookingInfo?.id ?? crypto.randomUUID(),
-			date: values.date,
-			timeRange: {
-				start: values.start,
-				end: values.end,
-			},
-			title: values.title === "" ? undefined : values.title,
-		})
+		onSubmit(booking)
 	}
 
 	return {
