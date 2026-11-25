@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { within, fireEvent } from "@testing-library/react"
+import { fireEvent, within } from "@testing-library/react"
+
 import {
 	bookingOnEvening,
 	bookingOnLunch,
@@ -60,16 +61,16 @@ describe("BookingsList", () => {
 
 	it("provides callbacks to delete and edit bookings", () => {
 		const bookings = [bookingOnMorning, bookingOnLunch, bookingOnEvening]
-        const { onDeleteClick, onEditClick, renderResult } = renderBookingsList({
+		const { onDeleteClick, onEditClick, renderResult } = renderBookingsList({
 			bookings,
 		})
-        const testedBooking = bookings[1]
+		const testedBooking = bookings[1]
 		const bookingItem = renderResult.getByTestId(testedBooking.id)
 		const item = within(bookingItem)
-        const deleteButton = item.getByRole("button", { name: buttonDeleteText })
-        const editButton = item.getByRole("button", { name: buttonEditText })
-		
-        fireEvent.click(deleteButton)
+		const deleteButton = item.getByRole("button", { name: buttonDeleteText })
+		const editButton = item.getByRole("button", { name: buttonEditText })
+
+		fireEvent.click(deleteButton)
 		fireEvent.click(editButton)
 
 		expect(onDeleteClick).toHaveBeenCalledWith(testedBooking.id)

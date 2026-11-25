@@ -18,7 +18,15 @@ import {
 	tryUpdateBooking,
 } from "../../domain/bookings"
 import { createDeferred } from "../../test/helpers"
-import { bookingOnEvening, bookingOnLunch, bookingOnMorning, bookingsOnDefaultDay, defaultDate, makeBookingOnDate, otherDate } from "../../test/mocks"
+import {
+	bookingOnEvening,
+	bookingOnLunch,
+	bookingOnMorning,
+	bookingsOnDefaultDay,
+	defaultDate,
+	makeBookingOnDate,
+	otherDate,
+} from "../../test/mocks"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { selectBookingById } from "./bookingsSlice"
 import type { BookingsState } from "./types"

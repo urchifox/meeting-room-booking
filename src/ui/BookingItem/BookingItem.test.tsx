@@ -3,10 +3,10 @@ import { type RenderResult, act, fireEvent } from "@testing-library/react"
 
 import { store } from "../../store"
 import { deleteBooking } from "../../store/bookings"
+import { bookingOnLunch, bookingOnMorning } from "../../test/mocks"
 import { renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingItem, buttonDeleteText, buttonEditText } from "./BookingItem"
-import { bookingOnLunch, bookingOnMorning } from "../../test/mocks"
 
 function renderBookingItem(
 	props: {
