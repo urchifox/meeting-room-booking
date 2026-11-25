@@ -25,7 +25,7 @@ import type { BookingsState } from "./types"
 
 const { today, currentTime } = vi.hoisted(() => {
 	return {
-		today: defaultDate as YearMonthDay,
+		today: "2026-11-19" as YearMonthDay,
 		currentTime: "09:00" as HourMinute,
 	}
 })
