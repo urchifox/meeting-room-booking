@@ -3,7 +3,7 @@ import { type RenderResult, act, fireEvent } from "@testing-library/react"
 
 import { store } from "../../store"
 import { deleteBooking } from "../../store/bookings"
-import { renderWrapped } from "../../test/helpers"
+import { renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingItem, buttonDeleteText, buttonEditText } from "./BookingItem"
 
