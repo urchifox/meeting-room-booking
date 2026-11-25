@@ -19,7 +19,7 @@ export function BookingItem({
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	return (
-		<li className={styles.bookingItem}>
+		<li className={styles.bookingItem} data-testid={booking.id}>
 			{booking.title && <h2>{booking.title}</h2>}
 			<p>{booking.date}</p>
 			<p>{booking.timeRange.start}</p>
