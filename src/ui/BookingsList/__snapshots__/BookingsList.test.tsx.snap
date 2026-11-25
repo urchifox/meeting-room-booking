@@ -1,0 +1,143 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BookingsList > renders correctly 1`] = `
+<div>
+  <ul
+    class="_bookingsList_f0a158"
+  />
+</div>
+`;
+
+exports[`BookingsList > renders correctly 2`] = `
+<div>
+  <ul
+    class="_bookingsList_f0a158"
+  >
+    <li
+      class="_bookingItem_1bb126"
+      data-testid="1"
+    >
+      <h2>
+        Morning
+      </h2>
+      <p>
+        2026-11-19
+      </p>
+      <p>
+        10:00
+      </p>
+      <p>
+        11:00
+      </p>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Edit
+      </button>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Delete
+      </button>
+    </li>
+  </ul>
+</div>
+`;
+
+exports[`BookingsList > renders correctly 3`] = `
+<div>
+  <ul
+    class="_bookingsList_f0a158"
+  >
+    <li
+      class="_bookingItem_1bb126"
+      data-testid="1"
+    >
+      <h2>
+        Morning
+      </h2>
+      <p>
+        2026-11-19
+      </p>
+      <p>
+        10:00
+      </p>
+      <p>
+        11:00
+      </p>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Edit
+      </button>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Delete
+      </button>
+    </li>
+    <li
+      class="_bookingItem_1bb126"
+      data-testid="2"
+    >
+      <h2>
+        Lunch
+      </h2>
+      <p>
+        2026-11-19
+      </p>
+      <p>
+        13:00
+      </p>
+      <p>
+        14:00
+      </p>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Edit
+      </button>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Delete
+      </button>
+    </li>
+    <li
+      class="_bookingItem_1bb126"
+      data-testid="3"
+    >
+      <h2>
+        Evening
+      </h2>
+      <p>
+        2026-11-19
+      </p>
+      <p>
+        17:00
+      </p>
+      <p>
+        18:00
+      </p>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Edit
+      </button>
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Delete
+      </button>
+    </li>
+  </ul>
+</div>
+`;
