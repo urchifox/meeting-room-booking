@@ -17,14 +17,16 @@ import {
 	tryDeleteBooking,
 	tryUpdateBooking,
 } from "../../domain/bookings"
-import type { BookingInfo, YearMonthDay } from "../../types/types"
+import { createDeferred } from "../../test/helpers"
+import { bookingOnEvening, bookingOnLunch, bookingOnMorning, bookingsOnDefaultDay, defaultDate, makeBookingOnDate, otherDate } from "../../test/mocks"
+import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { selectBookingById } from "./bookingsSlice"
 import type { BookingsState } from "./types"
 
 const { today, currentTime } = vi.hoisted(() => {
 	return {
-		today: "2026-11-19" as const,
-		currentTime: "09:00" as const,
+		today: defaultDate as YearMonthDay,
+		currentTime: "09:00" as HourMinute,
 	}
 })
 
@@ -53,39 +55,6 @@ vi.mock("../../domain/date", async () => {
 		getCurrentTime: vi.fn(() => currentTime),
 	}
 })
-
-const defaultDate = today
-const otherDate = "2026-12-01" satisfies YearMonthDay
-
-const bookingOnMorning = {
-	id: "1",
-	date: defaultDate,
-	timeRange: { start: "10:00", end: "11:00" },
-	title: "Morning",
-} satisfies BookingInfo
-
-const bookingOnLunch = {
-	id: "2",
-	date: defaultDate,
-	timeRange: { start: "13:00", end: "14:00" },
-	title: "Lunch",
-} satisfies BookingInfo
-
-const bookingOnEvening = {
-	id: "3",
-	date: defaultDate,
-	timeRange: { start: "17:00", end: "18:00" },
-	title: "Evening",
-} satisfies BookingInfo
-
-const bookingsOnDefaultDay = [bookingOnMorning] satisfies Array<BookingInfo>
-
-function makeBookingOnDate(
-	booking: BookingInfo,
-	bookingDate: YearMonthDay
-): BookingInfo {
-	return { ...booking, date: bookingDate }
-}
 
 const validationErrors = ["The selected time is already booked"]
 
@@ -137,16 +106,6 @@ async function loadWithError({
 	await load({ error: new Error("offline"), date, setDay })
 		.unwrap()
 		.catch(() => undefined)
-}
-
-function createDeferred<T>() {
-	let resolve: (value: T) => void = () => {}
-	let reject: (reason?: unknown) => void = () => {}
-	const promise = new Promise<T>((res, rej) => {
-		resolve = res
-		reject = rej
-	})
-	return { promise, resolve, reject }
 }
 
 function expectState(expectedState: BookingsState) {
