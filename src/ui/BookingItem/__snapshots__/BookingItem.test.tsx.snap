@@ -6,10 +6,10 @@ exports[`BookingItem > renders correctly with all kinds of bookings 1`] = `
     class="_bookingItem_1bb126"
   >
     <h2>
-      Test Booking
+      Morning
     </h2>
     <p>
-      2026-01-01
+      2026-11-19
     </p>
     <p>
       10:00
@@ -39,13 +39,13 @@ exports[`BookingItem > renders correctly with all kinds of bookings 2`] = `
     class="_bookingItem_1bb126"
   >
     <p>
-      2026-01-01
+      2026-11-19
     </p>
     <p>
-      10:00
+      13:00
     </p>
     <p>
-      11:00
+      14:00
     </p>
     <button
       class="_button_10dcea"

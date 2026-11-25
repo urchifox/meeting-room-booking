@@ -6,13 +6,7 @@ import { deleteBooking } from "../../store/bookings"
 import { renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingItem, buttonDeleteText, buttonEditText } from "./BookingItem"
-
-const defaultBooking = {
-	id: "1",
-	title: "Test Booking",
-	date: "2026-01-01",
-	timeRange: { start: "10:00", end: "11:00" },
-} satisfies BookingInfo
+import { bookingOnLunch, bookingOnMorning } from "../../test/mocks"
 
 function renderBookingItem(
 	props: {
@@ -22,7 +16,7 @@ function renderBookingItem(
 	} = {}
 ) {
 	const {
-		booking = defaultBooking,
+		booking = bookingOnMorning,
 		onDeleteClick = vi.fn(),
 		onEditClick = vi.fn(),
 	} = props
@@ -59,9 +53,9 @@ describe("BookingItem", () => {
 	})
 
 	it.each([
-		defaultBooking,
+		bookingOnMorning,
 		{
-			...defaultBooking,
+			...bookingOnLunch,
 			title: undefined,
 		},
 	])("renders correctly with all kinds of bookings", (booking) => {
