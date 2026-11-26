@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Modal > renders correctly 1`] = `
+<div>
+  <dialog
+    class="_modal_ce8415"
+  >
+    <p>
+      Test content
+    </p>
+    <button
+      class="_button_10dcea"
+      type="button"
+    >
+      Close
+    </button>
+  </dialog>
+</div>
+`;
