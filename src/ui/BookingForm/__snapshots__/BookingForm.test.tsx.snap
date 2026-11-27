@@ -12,7 +12,7 @@ exports[`BookingForm > renders correctly 1`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="title"
+        for="booking-form-title"
       >
         Title
       </label>
@@ -27,7 +27,7 @@ exports[`BookingForm > renders correctly 1`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="date"
+        for="booking-form-date"
       >
         Date
       </label>
@@ -44,36 +44,36 @@ exports[`BookingForm > renders correctly 1`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="start"
+        for="booking-form-start"
       >
         Start
       </label>
       <input
         id="booking-form-start"
-        max="18:00"
+        max="17:30"
         min="09:00"
         name="start"
         required=""
         type="time"
-        value="09:00"
+        value=""
       />
     </div>
     <div
       class="_formGroup_1fd54b"
     >
       <label
-        for="end"
+        for="booking-form-end"
       >
         End
       </label>
       <input
         id="booking-form-end"
         max="18:00"
-        min="09:00"
+        min="09:30"
         name="end"
         required=""
         type="time"
-        value="09:30"
+        value=""
       />
     </div>
     <button
@@ -98,7 +98,7 @@ exports[`BookingForm > renders correctly 2`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="title"
+        for="booking-form-title"
       >
         Title
       </label>
@@ -113,7 +113,7 @@ exports[`BookingForm > renders correctly 2`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="date"
+        for="booking-form-date"
       >
         Date
       </label>
@@ -130,13 +130,13 @@ exports[`BookingForm > renders correctly 2`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="start"
+        for="booking-form-start"
       >
         Start
       </label>
       <input
         id="booking-form-start"
-        max="18:00"
+        max="17:30"
         min="09:00"
         name="start"
         required=""
@@ -148,14 +148,14 @@ exports[`BookingForm > renders correctly 2`] = `
       class="_formGroup_1fd54b"
     >
       <label
-        for="end"
+        for="booking-form-end"
       >
         End
       </label>
       <input
         id="booking-form-end"
         max="18:00"
-        min="09:00"
+        min="09:30"
         name="end"
         required=""
         type="time"
