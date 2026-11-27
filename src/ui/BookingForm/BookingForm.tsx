@@ -1,7 +1,11 @@
 import styles from "./BookingForm.module.css"
 
-import { getToday } from "../../domain/date"
-import { END_TIME, START_TIME } from "../../domain/rules"
+import { getTimeAfter, getTimeBefore, getToday } from "../../domain/date"
+import {
+	END_TIME,
+	MINIMUM_BOOKING_DURATION,
+	START_TIME,
+} from "../../domain/rules"
 import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
@@ -66,7 +70,7 @@ export function BookingForm({
 					value={values[BOOKING_FORM_FIELDS.START]}
 					onChange={onChange}
 					min={START_TIME}
-					max={END_TIME}
+					max={getTimeBefore(END_TIME, MINIMUM_BOOKING_DURATION)}
 					required
 				/>
 			</div>
@@ -78,7 +82,7 @@ export function BookingForm({
 					name={BOOKING_FORM_FIELDS.END}
 					value={values[BOOKING_FORM_FIELDS.END]}
 					onChange={onChange}
-					min={START_TIME}
+					min={getTimeAfter(START_TIME, MINIMUM_BOOKING_DURATION)}
 					max={END_TIME}
 					required
 				/>

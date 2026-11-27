@@ -48,3 +48,9 @@ export function getTimeAfter(time: HourMinute, minutes: number): HourMinute {
 		.add(minutes, "minutes")
 		.format(TIME_FORMAT) as HourMinute
 }
+
+export function getTimeBefore(time: HourMinute, minutes: number): HourMinute {
+	return dayjs(time, TIME_FORMAT)
+		.subtract(minutes, "minutes")
+		.format(TIME_FORMAT) as HourMinute
+}
