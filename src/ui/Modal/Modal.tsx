@@ -6,10 +6,12 @@ import { Button } from "../Button/Button"
 
 export function Modal({
 	children,
+	testId,
 	isOpen,
 	onClose,
 }: {
 	children: React.ReactNode
+	testId?: string
 	isOpen: boolean
 	onClose: () => void
 }) {
@@ -31,7 +33,12 @@ export function Modal({
 	}, [isOpen])
 
 	return (
-		<dialog ref={dialogRef} className={styles.modal} onClose={onClose}>
+		<dialog
+			ref={dialogRef}
+			className={styles.modal}
+			onClose={onClose}
+			data-testid={testId}
+		>
 			{children}
 			<Button
 				onClick={() => {

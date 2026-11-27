@@ -120,7 +120,7 @@ export function PageBooking() {
 					onEditClick={onEditClick}
 				/>
 			)}
-			<Modal isOpen={isModalFormOpen} onClose={closeModalForm}>
+			<Modal isOpen={isModalFormOpen} onClose={closeModalForm} testId="booking-modal">
 				{isModalFormOpen && (
 					<BookingForm
 						bookingInfo={bookingInfo}
@@ -129,7 +129,7 @@ export function PageBooking() {
 					/>
 				)}
 			</Modal>
-			<Modal isOpen={isErrorModalOpen} onClose={closeErrorModal}>
+			<Modal isOpen={isErrorModalOpen} onClose={closeErrorModal} testId="error-modal">
 				<p className={styles.errorMessage}>{errorMessage}</p>
 			</Modal>
 		</section>
