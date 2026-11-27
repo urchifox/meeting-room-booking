@@ -7,10 +7,10 @@ export function getErrorMessage(error: unknown): string {
 	} else if (
 		typeof error === "object" &&
 		error !== null &&
-		"name" in error &&
-		typeof error.name === "string"
+		"message" in error &&
+		typeof error.message === "string"
 	) {
-		errorMessage = error.name
+		errorMessage = error.message
 	}
 	return errorMessage
 }
