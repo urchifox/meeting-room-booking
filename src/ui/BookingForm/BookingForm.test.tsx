@@ -92,7 +92,7 @@ describe("BookingForm", () => {
 
 	it("calls onSuccess when form is submitted", async () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
-		
+
 		fillAndSubmitForm(renderResult, {
 			[BOOKING_FORM_FIELDS.TITLE]: bookingOnMorning.title,
 			[BOOKING_FORM_FIELDS.DATE]: otherDate,
@@ -108,7 +108,7 @@ describe("BookingForm", () => {
 
 	it("calls onError when form is submitted with invalid data", async () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
-		
+
 		fillAndSubmitForm(renderResult, {
 			[BOOKING_FORM_FIELDS.DATE]: otherDate,
 			[BOOKING_FORM_FIELDS.START]: "15:00",

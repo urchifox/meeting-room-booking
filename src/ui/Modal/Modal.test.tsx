@@ -71,7 +71,7 @@ describe("Modal", () => {
 		rerender(false)
 
 		expect(dialog.open).toBe(false)
-        expect(onClose).toHaveBeenCalled()
+		expect(onClose).toHaveBeenCalled()
 	})
 
 	it("opens when isOpen is true", () => {
@@ -83,7 +83,7 @@ describe("Modal", () => {
 		rerender(true)
 
 		expect(dialog.open).toBe(true)
-        expect(onClose).not.toHaveBeenCalled()
+		expect(onClose).not.toHaveBeenCalled()
 	})
 
 	it("calls onClose when close button is clicked", () => {
