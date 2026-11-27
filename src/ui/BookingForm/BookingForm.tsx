@@ -36,7 +36,7 @@ export function BookingForm({
 		<form className={styles.bookingForm} onSubmit={onSubmit}>
 			<h2>{isNewBooking ? titleAddText : titleUpdateText}</h2>
 			<div className={styles.formGroup}>
-				<label htmlFor={BOOKING_FORM_FIELDS.TITLE}>Title</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>Title</label>
 				<input
 					type="text"
 					id={idPrefix + BOOKING_FORM_FIELDS.TITLE}
@@ -46,7 +46,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor={BOOKING_FORM_FIELDS.DATE}>Date</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}>Date</label>
 				<input
 					type="date"
 					id={idPrefix + BOOKING_FORM_FIELDS.DATE}
@@ -58,7 +58,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor={BOOKING_FORM_FIELDS.START}>Start</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}>Start</label>
 				<input
 					type="time"
 					id={idPrefix + BOOKING_FORM_FIELDS.START}
@@ -71,7 +71,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor={BOOKING_FORM_FIELDS.END}>End</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}>End</label>
 				<input
 					type="time"
 					id={idPrefix + BOOKING_FORM_FIELDS.END}
