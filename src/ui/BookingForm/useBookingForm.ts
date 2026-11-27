@@ -1,10 +1,10 @@
 import { type ChangeEvent, useState } from "react"
 
 import { createBooking } from "../../domain/bookings"
-import { getCurrentTime, getTimeAfter, getToday } from "../../domain/date"
-import { MINIMUM_BOOKING_DURATION } from "../../domain/rules"
+import { store } from "../../store"
 import {
 	addBooking,
+	selectActiveDate,
 	selectIsMutationPending,
 	updateBooking,
 } from "../../store/bookings"
@@ -88,9 +88,9 @@ export function useBookingForm({
 function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
 	const defaultValues: BookingFormValues = {
 		title: "",
-		date: getToday(),
-		start: getCurrentTime(),
-		end: getTimeAfter(getCurrentTime(), MINIMUM_BOOKING_DURATION),
+		date: selectActiveDate(store.getState()),
+		start: "",
+		end: "",
 	}
 
 	return {

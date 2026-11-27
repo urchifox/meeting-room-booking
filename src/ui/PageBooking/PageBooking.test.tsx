@@ -15,13 +15,14 @@ import {
 	type MockGetBookingsProps,
 	mockGetBookings,
 } from "../../test/storeHelpers"
-import { getBookingItem, renderWrapped } from "../../test/uiHelpers"
-import type { BookingInfo } from "../../types/types"
 import {
-	buttonAddText,
-	titleAddText,
-	titleUpdateText,
-} from "../BookingForm/BookingForm"
+	fillAndSubmitForm,
+	getBookingItem,
+	renderWrapped,
+} from "../../test/uiHelpers"
+import type { BookingInfo } from "../../types/types"
+import { titleAddText, titleUpdateText } from "../BookingForm/BookingForm"
+import { BOOKING_FORM_FIELDS } from "../BookingForm/useBookingForm"
 import { PageBooking, errorText, loadingText } from "./PageBooking"
 
 vi.mock("../../domain/bookings", async () => {
@@ -169,9 +170,10 @@ describe("PageBooking", () => {
 			) as HTMLDialogElement
 
 			fireEvent.click(addBookingButton)
-			fireEvent.click(
-				within(bookingModal).getByRole("button", { name: buttonAddText })
-			)
+			fillAndSubmitForm(bookingModal, {
+				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+			})
 
 			await within(errorModal).findByText("Failed to add booking")
 			expect(errorModal.open).toBe(true)

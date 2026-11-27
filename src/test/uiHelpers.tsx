@@ -1,9 +1,10 @@
-import { render, within } from "@testing-library/react"
+import { fireEvent, render, within } from "@testing-library/react"
 import { type ReactElement, StrictMode } from "react"
 import { Provider } from "react-redux"
 
 import { store } from "../store"
 import type { BookingInfo } from "../types/types"
+import type { BOOKING_FORM_FIELDS } from "../ui/BookingForm/useBookingForm"
 import { buttonDeleteText, buttonEditText } from "../ui/BookingItem/BookingItem"
 
 type RenderWrappedProps = {
@@ -53,4 +54,26 @@ export function getBookingItem({
 	const deleteButton = item.getByRole("button", { name: buttonDeleteText })
 	const editButton = item.getByRole("button", { name: buttonEditText })
 	return { bookingItem, deleteButton, editButton }
+}
+
+export function getSubmitButton(container: HTMLElement) {
+	return container.querySelector('button[type="submit"]')
+}
+
+export function fillAndSubmitForm(
+	container: HTMLElement,
+	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
+) {
+	for (const [field, value] of Object.entries(values)) {
+		const input = container.querySelector(`input[name="${field}"]`)
+		if (!(input instanceof HTMLInputElement) || value === undefined) {
+			throw new Error(`Input ${field} not found`)
+		}
+
+		fireEvent.change(input, { target: { value } })
+	}
+
+	const submitButton = getSubmitButton(container) as HTMLButtonElement
+
+	fireEvent.click(submitButton)
 }

@@ -1,16 +1,15 @@
 // @vitest-environment happy-dom
-import {
-	type RenderResult,
-	act,
-	fireEvent,
-	waitFor,
-} from "@testing-library/react"
+import { act, waitFor } from "@testing-library/react"
 
 import { ValidationError } from "../../domain/validation"
 import { store } from "../../store"
 import { addBooking } from "../../store/bookings"
 import { bookingOnMorning, mockedTomorrow } from "../../test/mocks"
-import { renderWrapped } from "../../test/uiHelpers"
+import {
+	fillAndSubmitForm,
+	getSubmitButton,
+	renderWrapped,
+} from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingForm } from "./BookingForm"
 import { BOOKING_FORM_FIELDS } from "./useBookingForm"
@@ -38,28 +37,6 @@ function renderBookingForm(
 	return { renderResult, bookingInfo, onSuccess, onError }
 }
 
-function getSubmitButton(renderResult: RenderResult) {
-	return renderResult.container.querySelector('button[type="submit"]')
-}
-
-function fillAndSubmitForm(
-	renderResult: RenderResult,
-	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
-) {
-	for (const [field, value] of Object.entries(values)) {
-		const input = renderResult.container.querySelector(`input[name="${field}"]`)
-		if (!(input instanceof HTMLInputElement) || value === undefined) {
-			throw new Error(`Input ${field} not found`)
-		}
-
-		fireEvent.change(input, { target: { value } })
-	}
-
-	const submitButton = getSubmitButton(renderResult) as HTMLButtonElement
-
-	fireEvent.click(submitButton)
-}
-
 describe("BookingForm", () => {
 	it.each([undefined, bookingOnMorning])("renders correctly", (bookingInfo) => {
 		const { renderResult } = renderBookingForm({ bookingInfo })
@@ -71,7 +48,7 @@ describe("BookingForm", () => {
 		const { renderResult } = renderBookingForm({
 			bookingInfo: bookingOnMorning,
 		})
-		const submitButton = getSubmitButton(renderResult)
+		const submitButton = getSubmitButton(renderResult.container)
 
 		expect(submitButton).toBeEnabled()
 
@@ -93,7 +70,7 @@ describe("BookingForm", () => {
 	it("calls onSuccess when form is submitted", async () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
 
-		fillAndSubmitForm(renderResult, {
+		fillAndSubmitForm(renderResult.container, {
 			[BOOKING_FORM_FIELDS.TITLE]: bookingOnMorning.title,
 			[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
 			[BOOKING_FORM_FIELDS.START]: bookingOnMorning.timeRange.start,
@@ -109,7 +86,7 @@ describe("BookingForm", () => {
 	it("calls onError when form is submitted with invalid data", async () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
 
-		fillAndSubmitForm(renderResult, {
+		fillAndSubmitForm(renderResult.container, {
 			[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
 			[BOOKING_FORM_FIELDS.START]: "15:00",
 			[BOOKING_FORM_FIELDS.END]: "15:10",
