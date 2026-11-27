@@ -82,7 +82,7 @@ export function PageBooking() {
 		}
 
 		const request = dispatch(loadBookingsForDay(activeDate))
-		void request.unwrap().catch()
+		void request.unwrap().catch(() => {})
 
 		return request.abort
 		// eslint-disable-next-line react-hooks/exhaustive-deps
