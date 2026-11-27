@@ -5,8 +5,8 @@ import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
 
-export const buttonDeleteText = "Delete"
-export const buttonEditText = "Edit"
+export const buttonTextDelete = "Delete"
+export const buttonTextEdit = "Edit"
 export const bookingItemTestIdPrefix = "booking-"
 
 export function BookingItem({
@@ -29,13 +29,13 @@ export function BookingItem({
 			<p>{booking.timeRange.start}</p>
 			<p>{booking.timeRange.end}</p>
 			<Button onClick={() => onEditClick(booking)} disabled={isMutationPending}>
-				{buttonEditText}
+				{buttonTextEdit}
 			</Button>
 			<Button
 				onClick={() => onDeleteClick(booking.id)}
 				disabled={isMutationPending}
 			>
-				{buttonDeleteText}
+				{buttonTextDelete}
 			</Button>
 		</li>
 	)

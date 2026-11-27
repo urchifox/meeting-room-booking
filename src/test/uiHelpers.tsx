@@ -6,8 +6,8 @@ import { store } from "../store"
 import type { BookingInfo } from "../types/types"
 import type { BOOKING_FORM_FIELDS } from "../ui/BookingForm/useBookingForm"
 import {
-	buttonDeleteText,
-	buttonEditText,
+	buttonTextDelete,
+	buttonTextEdit,
 	bookingItemTestIdPrefix,
 } from "../ui/BookingItem/BookingItem"
 
@@ -55,8 +55,8 @@ export function getBookingItem({
 }) {
 	const bookingItem = renderResult.getByTestId(`${bookingItemTestIdPrefix}${booking.id}`)
 	const item = within(bookingItem)
-	const deleteButton = item.getByRole("button", { name: buttonDeleteText })
-	const editButton = item.getByRole("button", { name: buttonEditText })
+	const deleteButton = item.getByRole("button", { name: buttonTextDelete })
+	const editButton = item.getByRole("button", { name: buttonTextEdit })
 	return { bookingItem, deleteButton, editButton }
 }
 

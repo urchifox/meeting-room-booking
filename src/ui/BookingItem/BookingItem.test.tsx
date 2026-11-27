@@ -6,7 +6,7 @@ import { deleteBooking } from "../../store/bookings"
 import { bookingOnLunch, bookingOnMorning } from "../../test/mocks"
 import { renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { BookingItem, buttonDeleteText, buttonEditText } from "./BookingItem"
+import { BookingItem, buttonTextDelete, buttonTextEdit } from "./BookingItem"
 
 function renderBookingItem(
 	props: {
@@ -41,10 +41,10 @@ function renderBookingItem(
 }
 
 function getDeleteButton(renderResult: RenderResult) {
-	return renderResult.getByRole("button", { name: buttonDeleteText })
+	return renderResult.getByRole("button", { name: buttonTextDelete })
 }
 function getEditButton(renderResult: RenderResult) {
-	return renderResult.getByRole("button", { name: buttonEditText })
+	return renderResult.getByRole("button", { name: buttonTextEdit })
 }
 
 describe("BookingItem", () => {

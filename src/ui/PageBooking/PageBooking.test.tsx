@@ -21,7 +21,7 @@ import {
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { titleAddText, titleUpdateText } from "../BookingForm/BookingForm"
+import { titleTextAdd, titleTextUpdate } from "../BookingForm/BookingForm"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/useBookingForm"
 import { bookingItemTestIdPrefix } from "../BookingItem/BookingItem"
 import {
@@ -127,7 +127,7 @@ describe("PageBooking", () => {
 
 			expect(modal.open).toBe(true)
 			expect(
-				within(modal).getByRole("heading", { name: titleAddText })
+				within(modal).getByRole("heading", { name: titleTextAdd })
 			).toBeInTheDocument()
 		})
 
@@ -145,7 +145,7 @@ describe("PageBooking", () => {
 
 			expect(modal.open).toBe(true)
 			expect(
-				within(modal).getByRole("heading", { name: titleUpdateText })
+				within(modal).getByRole("heading", { name: titleTextUpdate })
 			).toBeInTheDocument()
 		})
 
@@ -202,7 +202,7 @@ describe("PageBooking", () => {
 
 			fireEvent.click(editButton)
 			fireEvent.click(
-				renderResult.getByRole("button", { name: titleUpdateText })
+				renderResult.getByRole("button", { name: titleTextUpdate })
 			)
 
 			await within(modal).findByText("Failed to update booking")

@@ -13,10 +13,10 @@ import { useAppSelector } from "../hooks/store"
 import { BOOKING_FORM_FIELDS, useBookingForm } from "./useBookingForm"
 
 const idPrefix = "booking-form-"
-export const titleAddText = "Add Booking"
-export const titleUpdateText = "Update Booking"
-export const buttonAddText = "Add Booking"
-export const buttonUpdateText = "Update Booking"
+export const titleTextAdd = "Add Booking"
+export const titleTextUpdate = "Update Booking"
+export const buttonTextAdd = "Add Booking"
+export const buttonTextUpdate = "Update Booking"
 
 export function BookingForm({
 	onSuccess,
@@ -38,7 +38,7 @@ export function BookingForm({
 
 	return (
 		<form className={styles.bookingForm} onSubmit={onSubmit}>
-			<h2>{isNewBooking ? titleAddText : titleUpdateText}</h2>
+			<h2>{isNewBooking ? titleTextAdd : titleTextUpdate}</h2>
 			<div className={styles.formGroup}>
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>Title</label>
 				<input
@@ -89,7 +89,7 @@ export function BookingForm({
 			</div>
 
 			<Button type="submit" disabled={isMutationPending}>
-				{isNewBooking ? buttonAddText : buttonUpdateText}
+				{isNewBooking ? buttonTextAdd : buttonTextUpdate}
 			</Button>
 		</form>
 	)
