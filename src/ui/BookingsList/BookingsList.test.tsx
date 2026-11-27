@@ -5,7 +5,7 @@ import {
 	bookingOnEvening,
 	bookingOnLunch,
 	bookingOnMorning,
-	bookingsOnDefaultDay,
+	bookingsOnMockedToday,
 } from "../../test/mocks"
 import { getBookingItem, renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
@@ -19,7 +19,7 @@ function renderBookingsList(
 	} = {}
 ) {
 	const {
-		bookings = bookingsOnDefaultDay,
+		bookings = bookingsOnMockedToday,
 		onDeleteClick = vi.fn(),
 		onEditClick = vi.fn(),
 	} = props

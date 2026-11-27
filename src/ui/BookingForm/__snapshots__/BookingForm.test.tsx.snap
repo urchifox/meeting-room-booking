@@ -33,11 +33,11 @@ exports[`BookingForm > renders correctly 1`] = `
       </label>
       <input
         id="booking-form-date"
-        min="2026-11-26"
+        min="2026-11-19"
         name="date"
         required=""
         type="date"
-        value="2026-11-26"
+        value="2026-11-19"
       />
     </div>
     <div
@@ -55,7 +55,7 @@ exports[`BookingForm > renders correctly 1`] = `
         name="start"
         required=""
         type="time"
-        value="13:11"
+        value="09:00"
       />
     </div>
     <div
@@ -73,7 +73,7 @@ exports[`BookingForm > renders correctly 1`] = `
         name="end"
         required=""
         type="time"
-        value="13:41"
+        value="09:30"
       />
     </div>
     <button
@@ -119,7 +119,7 @@ exports[`BookingForm > renders correctly 2`] = `
       </label>
       <input
         id="booking-form-date"
-        min="2026-11-26"
+        min="2026-11-19"
         name="date"
         required=""
         type="date"

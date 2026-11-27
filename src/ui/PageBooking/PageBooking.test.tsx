@@ -6,29 +6,23 @@ import { createDeferred } from "../../test/helpers"
 import {
 	bookingOnEvening,
 	bookingOnMorning,
-	bookingsOnDefaultDay,
+	bookingsOnMockedToday,
+	mockedToday,
 	makeBookingOnDate,
-	otherDate,
+	mockedTomorrow,
 } from "../../test/mocks"
 import {
 	type MockGetBookingsProps,
 	mockGetBookings,
 } from "../../test/storeHelpers"
 import { getBookingItem, renderWrapped } from "../../test/uiHelpers"
-import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
+import type { BookingInfo } from "../../types/types"
 import {
 	buttonAddText,
 	titleAddText,
 	titleUpdateText,
 } from "../BookingForm/BookingForm"
 import { PageBooking, errorText, loadingText } from "./PageBooking"
-
-const { today, currentTime } = vi.hoisted(() => {
-	return {
-		today: "2026-11-19" as YearMonthDay,
-		currentTime: "09:00" as HourMinute,
-	}
-})
 
 vi.mock("../../domain/bookings", async () => {
 	const actual = await vi.importActual<typeof import("../../domain/bookings")>(
@@ -39,18 +33,6 @@ vi.mock("../../domain/bookings", async () => {
 		getBookings: vi.fn(),
 		tryAddBooking: vi.fn(),
 		tryUpdateBooking: vi.fn(),
-	}
-})
-
-vi.mock("../../domain/date", async () => {
-	const actual =
-		await vi.importActual<typeof import("../../domain/date")>(
-			"../../domain/date"
-		)
-	return {
-		...actual,
-		getToday: vi.fn(() => today),
-		getCurrentTime: vi.fn(() => currentTime),
 	}
 })
 
@@ -65,7 +47,7 @@ function renderPageBooking(props: MockGetBookingsProps) {
 	return { renderResult }
 }
 
-async function renderAndWaitBookingsLoad(bookings = bookingsOnDefaultDay) {
+async function renderAndWaitBookingsLoad(bookings = bookingsOnMockedToday) {
 	const result = renderPageBooking({
 		bookings,
 	})
@@ -108,13 +90,13 @@ describe("PageBooking", () => {
 	describe("interaction", () => {
 		it("loads new bookings when the date is changed", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
-			const bookingOnOtherDate = makeBookingOnDate(bookingOnEvening, otherDate)
+			const bookingOnOtherDate = makeBookingOnDate(bookingOnEvening, mockedTomorrow)
 			mockGetBookings({
 				bookings: [bookingOnOtherDate],
 			})
-			const dateInput = renderResult.getByDisplayValue(today)
+			const dateInput = renderResult.getByDisplayValue(mockedToday)
 
-			fireEvent.change(dateInput, { target: { value: otherDate } })
+			fireEvent.change(dateInput, { target: { value: mockedTomorrow } })
 
 			await renderResult.findByText(bookingOnOtherDate.title ?? "")
 			expect(renderResult.container).toMatchSnapshot()

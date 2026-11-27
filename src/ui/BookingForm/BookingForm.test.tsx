@@ -9,7 +9,7 @@ import {
 import { ValidationError } from "../../domain/validation"
 import { store } from "../../store"
 import { addBooking } from "../../store/bookings"
-import { bookingOnMorning, otherDate } from "../../test/mocks"
+import { bookingOnMorning, mockedTomorrow } from "../../test/mocks"
 import { renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingForm } from "./BookingForm"
@@ -95,7 +95,7 @@ describe("BookingForm", () => {
 
 		fillAndSubmitForm(renderResult, {
 			[BOOKING_FORM_FIELDS.TITLE]: bookingOnMorning.title,
-			[BOOKING_FORM_FIELDS.DATE]: otherDate,
+			[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
 			[BOOKING_FORM_FIELDS.START]: bookingOnMorning.timeRange.start,
 			[BOOKING_FORM_FIELDS.END]: bookingOnMorning.timeRange.end,
 		})
@@ -110,7 +110,7 @@ describe("BookingForm", () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
 
 		fillAndSubmitForm(renderResult, {
-			[BOOKING_FORM_FIELDS.DATE]: otherDate,
+			[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
 			[BOOKING_FORM_FIELDS.START]: "15:00",
 			[BOOKING_FORM_FIELDS.END]: "15:10",
 		})
