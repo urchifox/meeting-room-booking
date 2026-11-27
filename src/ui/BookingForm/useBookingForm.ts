@@ -37,7 +37,7 @@ export function useBookingForm({
 	const dispatch = useAppDispatch()
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 
-	const [values, setValues] = useState(toFormValues(bookingInfo))
+	const [values, setValues] = useState(() => toFormValues(bookingInfo))
 
 	const onChange = (event: ChangeEvent<HTMLInputElement>) => {
 		const { name, value } = event.target
