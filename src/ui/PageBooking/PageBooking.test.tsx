@@ -7,8 +7,8 @@ import {
 	bookingOnEvening,
 	bookingOnMorning,
 	bookingsOnMockedToday,
-	mockedToday,
 	makeBookingOnDate,
+	mockedToday,
 	mockedTomorrow,
 } from "../../test/mocks"
 import {
@@ -90,7 +90,10 @@ describe("PageBooking", () => {
 	describe("interaction", () => {
 		it("loads new bookings when the date is changed", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
-			const bookingOnOtherDate = makeBookingOnDate(bookingOnEvening, mockedTomorrow)
+			const bookingOnOtherDate = makeBookingOnDate(
+				bookingOnEvening,
+				mockedTomorrow
+			)
 			mockGetBookings({
 				bookings: [bookingOnOtherDate],
 			})

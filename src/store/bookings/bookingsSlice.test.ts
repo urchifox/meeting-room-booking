@@ -23,16 +23,16 @@ import {
 	bookingOnLunch,
 	bookingOnMorning,
 	bookingsOnMockedToday,
-	mockedToday,
 	makeBookingOnDate,
-	mockedTomorrow,
 	mockedCurrentTime,
+	mockedToday,
+	mockedTomorrow,
 } from "../../test/mocks"
 import {
 	type MockGetBookingsProps,
 	mockGetBookings,
 } from "../../test/storeHelpers"
-import type { BookingInfo,  YearMonthDay } from "../../types/types"
+import type { BookingInfo, YearMonthDay } from "../../types/types"
 import { selectBookingById } from "./bookingsSlice"
 import type { BookingsState } from "./types"
 
@@ -209,7 +209,9 @@ describe("bookingsSlice", () => {
 		})
 
 		it("activates the day when an earlier same-day request was aborted", async () => {
-			const bookingsOnOtherDay = [makeBookingOnDate(bookingOnLunch, mockedTomorrow)]
+			const bookingsOnOtherDay = [
+				makeBookingOnDate(bookingOnLunch, mockedTomorrow),
+			]
 			await load({ bookings: bookingsOnMockedToday, setDay: true }).unwrap()
 
 			const { promise, resolve } = createDeferred<Array<BookingInfo>>()
@@ -238,7 +240,9 @@ describe("bookingsSlice", () => {
 		})
 
 		it("keeps earlier days and activates the newly requested day", async () => {
-			const bookingsOnOtherDay = [makeBookingOnDate(bookingOnLunch, mockedTomorrow)]
+			const bookingsOnOtherDay = [
+				makeBookingOnDate(bookingOnLunch, mockedTomorrow),
+			]
 			await load({ bookings: bookingsOnMockedToday, setDay: true }).unwrap()
 			await load({
 				bookings: bookingsOnOtherDay,
@@ -289,7 +293,9 @@ describe("bookingsSlice", () => {
 		})
 
 		it("activates the latest requested day when responses arrive out of order", async () => {
-			const bookingsOnOtherDay = [makeBookingOnDate(bookingOnLunch, mockedTomorrow)]
+			const bookingsOnOtherDay = [
+				makeBookingOnDate(bookingOnLunch, mockedTomorrow),
+			]
 			const defaultDayResponse = createDeferred<Array<BookingInfo>>()
 			const otherDayResponse = createDeferred<Array<BookingInfo>>()
 
@@ -454,7 +460,10 @@ describe("bookingsSlice", () => {
 		})
 
 		it("stores a booking for another day without activating it", async () => {
-			const bookingOnOtherDay = makeBookingOnDate(bookingOnLunch, mockedTomorrow)
+			const bookingOnOtherDay = makeBookingOnDate(
+				bookingOnLunch,
+				mockedTomorrow
+			)
 			vi.mocked(tryAddBooking).mockResolvedValue({ valid: true })
 			await load({ bookings: bookingsOnMockedToday, setDay: true }).unwrap()
 			vi.mocked(getBookings).mockResolvedValueOnce([])
@@ -568,7 +577,10 @@ describe("bookingsSlice", () => {
 				bookingOnMorning,
 				mockedTomorrow
 			)
-			const bookingOnLunchMoved = makeBookingOnDate(bookingOnLunch, mockedTomorrow)
+			const bookingOnLunchMoved = makeBookingOnDate(
+				bookingOnLunch,
+				mockedTomorrow
+			)
 			vi.mocked(tryUpdateBooking).mockResolvedValue({ valid: true })
 			await load({
 				bookings: [bookingOnMorning, bookingOnLunch],
@@ -587,7 +599,10 @@ describe("bookingsSlice", () => {
 			})
 			expectActiveDate(mockedToday)
 			expectBookingsOf(mockedToday, [bookingOnLunch])
-			expectBookingsOf(mockedTomorrow, [bookingOnMorningMoved, bookingOnLunchMoved])
+			expectBookingsOf(mockedTomorrow, [
+				bookingOnMorningMoved,
+				bookingOnLunchMoved,
+			])
 		})
 
 		it("updates a booking on another day", async () => {
@@ -596,7 +611,10 @@ describe("bookingsSlice", () => {
 				bookings: bookingsOnMockedToday,
 				setDay: true,
 			}).unwrap()
-			const bookingOnOtherDay = makeBookingOnDate(bookingOnEvening, mockedTomorrow)
+			const bookingOnOtherDay = makeBookingOnDate(
+				bookingOnEvening,
+				mockedTomorrow
+			)
 			await load({
 				bookings: [bookingOnOtherDay],
 				date: mockedTomorrow,
@@ -678,7 +696,10 @@ describe("bookingsSlice", () => {
 				bookings: bookingsOnMockedToday,
 				setDay: true,
 			}).unwrap()
-			const bookingOnOtherDay = makeBookingOnDate(bookingOnEvening, mockedTomorrow)
+			const bookingOnOtherDay = makeBookingOnDate(
+				bookingOnEvening,
+				mockedTomorrow
+			)
 			await load({
 				bookings: [bookingOnOtherDay],
 				date: mockedTomorrow,
@@ -790,7 +811,10 @@ describe("bookingsSlice", () => {
 				selectBookingById(store.getState(), bookingOnMorning.id, mockedToday)
 			).toBeNull()
 
-			const bookingOnOtherDay = makeBookingOnDate(bookingOnLunch, mockedTomorrow)
+			const bookingOnOtherDay = makeBookingOnDate(
+				bookingOnLunch,
+				mockedTomorrow
+			)
 			await load({
 				bookings: [bookingOnOtherDay],
 				date: mockedTomorrow,
@@ -801,7 +825,11 @@ describe("bookingsSlice", () => {
 			expectBookingsOf(mockedTomorrow, [bookingOnOtherDay])
 			expect(selectBookingsByDay(store.getState(), mockedToday)).toBeNull()
 			expect(
-				selectBookingById(store.getState(), bookingOnOtherDay.id, mockedTomorrow)
+				selectBookingById(
+					store.getState(),
+					bookingOnOtherDay.id,
+					mockedTomorrow
+				)
 			).toEqual(bookingOnOtherDay)
 			expect(
 				selectBookingById(store.getState(), "missing", mockedTomorrow)
@@ -809,7 +837,10 @@ describe("bookingsSlice", () => {
 		})
 
 		it("finds a booking across days when no date is given", async () => {
-			const bookingOnOtherDay = makeBookingOnDate(bookingOnLunch, mockedTomorrow)
+			const bookingOnOtherDay = makeBookingOnDate(
+				bookingOnLunch,
+				mockedTomorrow
+			)
 			await load({ bookings: bookingsOnMockedToday, setDay: true }).unwrap()
 			await load({
 				bookings: [bookingOnOtherDay],
