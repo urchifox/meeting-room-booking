@@ -85,7 +85,7 @@ export function BookingForm({
 			</div>
 
 			<Button type="submit" disabled={isMutationPending}>
-				{isNewBooking ? titleAddText : titleUpdateText}
+				{isNewBooking ? buttonAddText : buttonUpdateText}
 			</Button>
 		</form>
 	)
