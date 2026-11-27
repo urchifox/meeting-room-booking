@@ -1,8 +1,10 @@
-import { render } from "@testing-library/react"
+import { render, within } from "@testing-library/react"
 import { type ReactElement, StrictMode } from "react"
 import { Provider } from "react-redux"
 
 import { store } from "../store"
+import type { BookingInfo } from "../types/types"
+import { buttonDeleteText, buttonEditText } from "../ui/BookingItem/BookingItem"
 
 type RenderWrappedProps = {
 	ui: ReactElement
@@ -37,4 +39,18 @@ function getContent({ ui, isStrictMode, withStore }: RenderWrappedProps) {
 	}
 
 	return component
+}
+
+export function getBookingItem({
+	renderResult,
+	booking,
+}: {
+	renderResult: ReturnType<typeof render>
+	booking: BookingInfo
+}) {
+	const bookingItem = renderResult.getByTestId(booking.id)
+	const item = within(bookingItem)
+	const deleteButton = item.getByRole("button", { name: buttonDeleteText })
+	const editButton = item.getByRole("button", { name: buttonEditText })
+	return { bookingItem, deleteButton, editButton }
 }

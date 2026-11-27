@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { fireEvent, within } from "@testing-library/react"
+import { fireEvent } from "@testing-library/react"
 
 import {
 	bookingOnEvening,
@@ -7,9 +7,8 @@ import {
 	bookingOnMorning,
 	bookingsOnDefaultDay,
 } from "../../test/mocks"
-import { renderWrapped } from "../../test/uiHelpers"
+import { getBookingItem, renderWrapped } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { buttonDeleteText, buttonEditText } from "../BookingItem/BookingItem"
 import { BookingsList } from "./BookingsList"
 
 function renderBookingsList(
@@ -65,10 +64,10 @@ describe("BookingsList", () => {
 			bookings,
 		})
 		const testedBooking = bookings[1]
-		const bookingItem = renderResult.getByTestId(testedBooking.id)
-		const item = within(bookingItem)
-		const deleteButton = item.getByRole("button", { name: buttonDeleteText })
-		const editButton = item.getByRole("button", { name: buttonEditText })
+		const { deleteButton, editButton } = getBookingItem({
+			renderResult,
+			booking: testedBooking,
+		})
 
 		fireEvent.click(deleteButton)
 		fireEvent.click(editButton)
