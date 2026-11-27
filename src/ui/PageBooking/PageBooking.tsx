@@ -24,6 +24,10 @@ import { useModalWithContent } from "../hooks/useModalWithContent"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
+export const bookingModalTestId = "booking-modal"
+export const errorModalTestId = "error-modal"
+export const buttonTextAddBooking = "Add Booking"
+export const buttonTextRetry = "Retry"
 
 export function PageBooking() {
 	const today = getToday()
@@ -95,7 +99,7 @@ export function PageBooking() {
 		<section className={styles.pageBooking}>
 			<h1>Book a meeting room</h1>
 			<Button onClick={onAddClick} disabled={isMutationPending}>
-				Add Booking
+				{buttonTextAddBooking}
 			</Button>
 			<input
 				type="date"
@@ -112,7 +116,7 @@ export function PageBooking() {
 				<>
 					<p>{errorText}</p>
 					<Button onClick={onRetryClick} disabled={isMutationPending}>
-						Retry
+						{buttonTextRetry}
 					</Button>
 				</>
 			)}
@@ -126,7 +130,7 @@ export function PageBooking() {
 			<Modal
 				isOpen={isModalFormOpen}
 				onClose={closeModalForm}
-				testId="booking-modal"
+				testId={bookingModalTestId}
 			>
 				{isModalFormOpen && (
 					<BookingForm
@@ -139,7 +143,7 @@ export function PageBooking() {
 			<Modal
 				isOpen={isErrorModalOpen}
 				onClose={closeErrorModal}
-				testId="error-modal"
+				testId={errorModalTestId}
 			>
 				<p className={styles.errorMessage}>{errorMessage}</p>
 			</Modal>

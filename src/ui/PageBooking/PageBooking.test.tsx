@@ -23,7 +23,14 @@ import {
 import type { BookingInfo } from "../../types/types"
 import { titleAddText, titleUpdateText } from "../BookingForm/BookingForm"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/useBookingForm"
-import { PageBooking, errorText, loadingText } from "./PageBooking"
+import {
+	PageBooking,
+	bookingModalTestId,
+	buttonTextAddBooking,
+	errorModalTestId,
+	errorText,
+	loadingText,
+} from "./PageBooking"
 
 vi.mock("../../domain/bookings", async () => {
 	const actual = await vi.importActual<typeof import("../../domain/bookings")>(
@@ -109,10 +116,10 @@ describe("PageBooking", () => {
 		it("opens the add booking modal when the add booking button is clicked", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
 			const addBookingButton = renderResult.getByRole("button", {
-				name: "Add Booking",
+				name: buttonTextAddBooking,
 			})
 			const modal = renderResult.getByTestId(
-				"booking-modal"
+				bookingModalTestId
 			) as HTMLDialogElement
 
 			fireEvent.click(addBookingButton)
@@ -126,7 +133,7 @@ describe("PageBooking", () => {
 		it("opens the update booking modal when the edit booking button is clicked", async () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 			const modal = renderResult.getByTestId(
-				"booking-modal"
+				bookingModalTestId
 			) as HTMLDialogElement
 			const { editButton } = getBookingItem({
 				renderResult,
@@ -160,13 +167,13 @@ describe("PageBooking", () => {
 			vi.mocked(tryAddBooking).mockRejectedValueOnce(new Error("offline"))
 			const { renderResult } = await renderAndWaitBookingsLoad()
 			const addBookingButton = renderResult.getByRole("button", {
-				name: "Add Booking",
+				name: buttonTextAddBooking,
 			})
 			const bookingModal = renderResult.getByTestId(
-				"booking-modal"
+				bookingModalTestId
 			) as HTMLDialogElement
 			const errorModal = renderResult.getByTestId(
-				"error-modal"
+				errorModalTestId
 			) as HTMLDialogElement
 
 			fireEvent.click(addBookingButton)
@@ -182,7 +189,9 @@ describe("PageBooking", () => {
 		it("shows an error message when the booking update fails", async () => {
 			vi.mocked(tryUpdateBooking).mockRejectedValueOnce(new Error("offline"))
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId("error-modal") as HTMLDialogElement
+			const modal = renderResult.getByTestId(
+				errorModalTestId
+			) as HTMLDialogElement
 			const { editButton } = getBookingItem({
 				renderResult,
 				booking: bookings[0],
