@@ -4,7 +4,7 @@ exports[`BookingItem > renders correctly with all kinds of bookings 1`] = `
 <div>
   <li
     class="_bookingItem_1bb126"
-    data-testid="1"
+    data-testid="booking-1"
   >
     <h2>
       Morning
@@ -38,7 +38,7 @@ exports[`BookingItem > renders correctly with all kinds of bookings 2`] = `
 <div>
   <li
     class="_bookingItem_1bb126"
-    data-testid="2"
+    data-testid="booking-2"
   >
     <p>
       2026-11-19

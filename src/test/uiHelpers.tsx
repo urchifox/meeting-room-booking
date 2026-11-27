@@ -5,7 +5,11 @@ import { Provider } from "react-redux"
 import { store } from "../store"
 import type { BookingInfo } from "../types/types"
 import type { BOOKING_FORM_FIELDS } from "../ui/BookingForm/useBookingForm"
-import { buttonDeleteText, buttonEditText } from "../ui/BookingItem/BookingItem"
+import {
+	buttonDeleteText,
+	buttonEditText,
+	bookingItemTestIdPrefix,
+} from "../ui/BookingItem/BookingItem"
 
 type RenderWrappedProps = {
 	ui: ReactElement
@@ -49,7 +53,7 @@ export function getBookingItem({
 	renderResult: ReturnType<typeof render>
 	booking: BookingInfo
 }) {
-	const bookingItem = renderResult.getByTestId(booking.id)
+	const bookingItem = renderResult.getByTestId(`${bookingItemTestIdPrefix}${booking.id}`)
 	const item = within(bookingItem)
 	const deleteButton = item.getByRole("button", { name: buttonDeleteText })
 	const editButton = item.getByRole("button", { name: buttonEditText })

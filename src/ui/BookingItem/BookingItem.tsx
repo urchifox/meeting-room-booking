@@ -7,6 +7,7 @@ import { useAppSelector } from "../hooks/store"
 
 export const buttonDeleteText = "Delete"
 export const buttonEditText = "Edit"
+export const bookingItemTestIdPrefix = "booking-"
 
 export function BookingItem({
 	booking,
@@ -19,7 +20,10 @@ export function BookingItem({
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	return (
-		<li className={styles.bookingItem} data-testid={booking.id}>
+		<li
+			className={styles.bookingItem}
+			data-testid={`${bookingItemTestIdPrefix}${booking.id}`}
+		>
 			{booking.title && <h2>{booking.title}</h2>}
 			<p>{booking.date}</p>
 			<p>{booking.timeRange.start}</p>

@@ -23,6 +23,7 @@ import {
 import type { BookingInfo } from "../../types/types"
 import { titleAddText, titleUpdateText } from "../BookingForm/BookingForm"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/useBookingForm"
+import { bookingItemTestIdPrefix } from "../BookingItem/BookingItem"
 import {
 	PageBooking,
 	bookingModalTestId,
@@ -159,7 +160,9 @@ describe("PageBooking", () => {
 			fireEvent.click(deleteButton)
 
 			await waitFor(() => {
-				expect(renderResult.queryByTestId(bookingToDelete.id)).toBeNull()
+				expect(
+					renderResult.queryByTestId(`${bookingItemTestIdPrefix}${bookingToDelete.id}`)
+				).toBeNull()
 			})
 		})
 

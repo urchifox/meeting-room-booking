@@ -26,7 +26,7 @@ exports[`PageBooking > interaction > loads new bookings when the date is changed
     >
       <li
         class="_bookingItem_1bb126"
-        data-testid="3"
+        data-testid="booking-3"
       >
         <h2>
           Evening
@@ -109,7 +109,7 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
     >
       <li
         class="_bookingItem_1bb126"
-        data-testid="1"
+        data-testid="booking-1"
       >
         <h2>
           Morning

@@ -15,7 +15,7 @@ exports[`BookingsList > renders correctly 2`] = `
   >
     <li
       class="_bookingItem_1bb126"
-      data-testid="1"
+      data-testid="booking-1"
     >
       <h2>
         Morning
@@ -53,7 +53,7 @@ exports[`BookingsList > renders correctly 3`] = `
   >
     <li
       class="_bookingItem_1bb126"
-      data-testid="1"
+      data-testid="booking-1"
     >
       <h2>
         Morning
@@ -82,7 +82,7 @@ exports[`BookingsList > renders correctly 3`] = `
     </li>
     <li
       class="_bookingItem_1bb126"
-      data-testid="2"
+      data-testid="booking-2"
     >
       <h2>
         Lunch
@@ -111,7 +111,7 @@ exports[`BookingsList > renders correctly 3`] = `
     </li>
     <li
       class="_bookingItem_1bb126"
-      data-testid="3"
+      data-testid="booking-3"
     >
       <h2>
         Evening
