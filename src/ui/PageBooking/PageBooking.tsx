@@ -22,6 +22,9 @@ import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
 
+export const loadingText = "Loading..."
+export const errorText = "Error loading bookings"
+
 export function PageBooking() {
 	const today = getToday()
 	const dispatch = useAppDispatch()
@@ -103,11 +106,11 @@ export function PageBooking() {
 				onChange={onDateChange}
 			/>
 			{(bookings === null || bookings === BookingsStatus.LOADING) && (
-				<p>Loading...</p>
+				<p>{loadingText}</p>
 			)}
 			{bookings === BookingsStatus.ERROR && (
 				<>
-					<p>Error loading bookings</p>
+					<p>{errorText}</p>
 					<Button onClick={onRetryClick} disabled={isMutationPending}>
 						Retry
 					</Button>
