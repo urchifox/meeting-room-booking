@@ -6,9 +6,9 @@ import { store } from "../store"
 import type { BookingInfo } from "../types/types"
 import type { BOOKING_FORM_FIELDS } from "../ui/BookingForm/useBookingForm"
 import {
+	bookingItemTestIdPrefix,
 	buttonTextDelete,
 	buttonTextEdit,
-	bookingItemTestIdPrefix,
 } from "../ui/BookingItem/BookingItem"
 
 type RenderWrappedProps = {
@@ -53,7 +53,9 @@ export function getBookingItem({
 	renderResult: ReturnType<typeof render>
 	booking: BookingInfo
 }) {
-	const bookingItem = renderResult.getByTestId(`${bookingItemTestIdPrefix}${booking.id}`)
+	const bookingItem = renderResult.getByTestId(
+		`${bookingItemTestIdPrefix}${booking.id}`
+	)
 	const item = within(bookingItem)
 	const deleteButton = item.getByRole("button", { name: buttonTextDelete })
 	const editButton = item.getByRole("button", { name: buttonTextEdit })

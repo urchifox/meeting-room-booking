@@ -162,7 +162,9 @@ describe("PageBooking", () => {
 
 			await waitFor(() => {
 				expect(
-					renderResult.queryByTestId(`${bookingItemTestIdPrefix}${bookingToDelete.id}`)
+					renderResult.queryByTestId(
+						`${bookingItemTestIdPrefix}${bookingToDelete.id}`
+					)
 				).toBeNull()
 			})
 		})

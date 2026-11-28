@@ -1,5 +1,3 @@
-vi.unmock("./serverAdapter")
-
 import type { BookingInfo } from "../types/types"
 import {
 	addBookingToServer,
@@ -7,6 +5,8 @@ import {
 	getBookingsFromServer,
 	updateBookingOnServer,
 } from "./serverAdapter"
+
+vi.unmock("./serverAdapter")
 
 const booking = {
 	id: "server-test",
