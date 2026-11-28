@@ -2,7 +2,7 @@ import type { BookingInfo, HourMinute, YearMonthDay } from "../types/types"
 
 export const mockedToday = "2026-11-19" satisfies YearMonthDay
 export const mockedCurrentTime = "09:00" satisfies HourMinute
-export const mockedTomorrow = "2026-12-01" satisfies YearMonthDay
+export const mockedTomorrow = "2026-11-20" satisfies YearMonthDay
 export const mockedYesterday = "2026-11-18" satisfies YearMonthDay
 
 export const bookingOnMorning = {

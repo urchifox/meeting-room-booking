@@ -19,7 +19,7 @@ exports[`PageBooking > interaction > loads new bookings when the date is changed
       min="2026-11-19"
       name="date"
       type="date"
-      value="2026-12-01"
+      value="2026-11-20"
     />
     <ul
       class="_bookingsList_f0a158"
@@ -32,7 +32,7 @@ exports[`PageBooking > interaction > loads new bookings when the date is changed
           Evening
         </h2>
         <p>
-          2026-12-01
+          2026-11-20
         </p>
         <p>
           17:00
