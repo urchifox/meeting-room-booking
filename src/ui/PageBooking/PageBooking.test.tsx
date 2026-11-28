@@ -1,5 +1,10 @@
 // @vitest-environment happy-dom
-import { fireEvent, waitFor, within } from "@testing-library/react"
+import {
+	type RenderResult,
+	fireEvent,
+	waitFor,
+	within,
+} from "@testing-library/react"
 
 import { tryAddBooking, tryUpdateBooking } from "../../domain/bookings"
 import { createDeferred } from "../../test/helpers"
@@ -16,8 +21,9 @@ import {
 	mockGetBookings,
 } from "../../test/storeHelpers"
 import {
+	clickDeleteBookingButton,
+	clickEditBookingButton,
 	fillAndSubmitForm,
-	getBookingItem,
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
@@ -66,31 +72,66 @@ async function renderAndWaitBookingsLoad(bookings = bookingsOnMockedToday) {
 	return { ...result, bookings }
 }
 
+function renderPageBookingWithDeferred() {
+	const { promise, resolve, reject } = createDeferred<Array<BookingInfo>>()
+	const { renderResult } = renderPageBooking({ promise })
+
+	return { resolve, reject, renderResult }
+}
+
+function clickAddBookingButton(renderResult: RenderResult) {
+	fireEvent.click(
+		renderResult.getByRole("button", { name: buttonTextAddBooking })
+	)
+}
+
+function expectModalOpenWithHeading(modal: HTMLDialogElement, heading: string) {
+	expect(modal.open).toBe(true)
+	expect(
+		within(modal).getByRole("heading", { name: heading })
+	).toBeInTheDocument()
+}
+
+async function waitForModalToClose(modal: HTMLDialogElement) {
+	await waitFor(() => {
+		expect(modal.open).toBe(false)
+	})
+}
+
+async function expectErrorModalOpen(
+	renderResult: RenderResult,
+	message: string
+) {
+	const errorModal = renderResult.getByTestId(
+		errorModalTestId
+	) as HTMLDialogElement
+
+	await within(errorModal).findByText(message)
+	expect(errorModal.open).toBe(true)
+}
+
 describe("PageBooking", () => {
 	describe("rendering", () => {
 		it("renders correctly when loading", () => {
-			const deferred = createDeferred<Array<BookingInfo>>()
-			const { renderResult } = renderPageBooking({ promise: deferred.promise })
+			const { renderResult } = renderPageBookingWithDeferred()
 
 			renderResult.getByText(loadingText)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
 		it("renders correctly when bookings are loaded", async () => {
-			const deferred = createDeferred<Array<BookingInfo>>()
-			const { renderResult } = renderPageBooking({ promise: deferred.promise })
+			const { resolve, renderResult } = renderPageBookingWithDeferred()
 
-			deferred.resolve([bookingOnMorning])
+			resolve([bookingOnMorning])
 
 			await renderResult.findByText(bookingOnMorning.title)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
 		it("renders correctly when error", async () => {
-			const deferred = createDeferred<Array<BookingInfo>>()
-			const { renderResult } = renderPageBooking({ promise: deferred.promise })
+			const { reject, renderResult } = renderPageBookingWithDeferred()
 
-			deferred.reject(new Error("offline"))
+			reject(new Error("offline"))
 
 			await renderResult.findByText(errorText)
 			expect(renderResult.container).toMatchSnapshot()
@@ -119,19 +160,13 @@ describe("PageBooking", () => {
 	describe("add", () => {
 		it("opens the add booking modal when the add booking button is clicked", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
-			const addBookingButton = renderResult.getByRole("button", {
-				name: buttonTextAddBooking,
-			})
 			const modal = renderResult.getByTestId(
 				bookingModalTestId
 			) as HTMLDialogElement
 
-			fireEvent.click(addBookingButton)
+			clickAddBookingButton(renderResult)
 
-			expect(modal.open).toBe(true)
-			expect(
-				within(modal).getByRole("heading", { name: titleTextAdd })
-			).toBeInTheDocument()
+			expectModalOpenWithHeading(modal, titleTextAdd)
 		})
 
 		it("closes the modal and updates the list when a booking is added", async () => {
@@ -141,18 +176,14 @@ describe("PageBooking", () => {
 			) as HTMLDialogElement
 			const list = renderResult.getByRole("list")
 
-			fireEvent.click(
-				renderResult.getByRole("button", { name: buttonTextAddBooking })
-			)
+			clickAddBookingButton(renderResult)
 			fillAndSubmitForm(modal, {
 				[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
 				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
 				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
 			})
 
-			await waitFor(() => {
-				expect(modal.open).toBe(false)
-			})
+			await waitForModalToClose(modal)
 			expect(
 				within(list).getByRole("heading", { name: bookingOnMorning.title })
 			).toBeInTheDocument()
@@ -161,24 +192,17 @@ describe("PageBooking", () => {
 		it("shows an error message when the booking add fails", async () => {
 			vi.mocked(tryAddBooking).mockRejectedValueOnce(new Error("offline"))
 			const { renderResult } = await renderAndWaitBookingsLoad()
-			const addBookingButton = renderResult.getByRole("button", {
-				name: buttonTextAddBooking,
-			})
 			const bookingModal = renderResult.getByTestId(
 				bookingModalTestId
 			) as HTMLDialogElement
-			const errorModal = renderResult.getByTestId(
-				errorModalTestId
-			) as HTMLDialogElement
 
-			fireEvent.click(addBookingButton)
+			clickAddBookingButton(renderResult)
 			fillAndSubmitForm(bookingModal, {
 				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
 				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
 			})
 
-			await within(errorModal).findByText("Failed to add booking")
-			expect(errorModal.open).toBe(true)
+			await expectErrorModalOpen(renderResult, "Failed to add booking")
 		})
 	})
 
@@ -188,17 +212,10 @@ describe("PageBooking", () => {
 			const modal = renderResult.getByTestId(
 				bookingModalTestId
 			) as HTMLDialogElement
-			const { editButton } = getBookingItem({
-				renderResult,
-				booking: bookings[0],
-			})
 
-			fireEvent.click(editButton)
+			clickEditBookingButton(renderResult, bookings[0])
 
-			expect(modal.open).toBe(true)
-			expect(
-				within(modal).getByRole("heading", { name: titleTextUpdate })
-			).toBeInTheDocument()
+			expectModalOpenWithHeading(modal, titleTextUpdate)
 		})
 
 		it("closes the modal and updates the list when a booking is edited", async () => {
@@ -208,19 +225,13 @@ describe("PageBooking", () => {
 				bookingModalTestId
 			) as HTMLDialogElement
 			const list = renderResult.getByRole("list")
-			const { editButton } = getBookingItem({
-				renderResult,
-				booking: bookingOnMorning,
-			})
 
-			fireEvent.click(editButton)
+			clickEditBookingButton(renderResult, bookingOnMorning)
 			fillAndSubmitForm(modal, {
 				[BOOKING_FORM_FIELDS.TITLE]: updatedTitle,
 			})
 
-			await waitFor(() => {
-				expect(modal.open).toBe(false)
-			})
+			await waitForModalToClose(modal)
 			expect(
 				within(list).queryByRole("heading", {
 					name: bookingOnMorning.title,
@@ -231,21 +242,13 @@ describe("PageBooking", () => {
 		it("shows an error message when the booking update fails", async () => {
 			vi.mocked(tryUpdateBooking).mockRejectedValueOnce(new Error("offline"))
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId(
-				errorModalTestId
-			) as HTMLDialogElement
-			const { editButton } = getBookingItem({
-				renderResult,
-				booking: bookings[0],
-			})
 
-			fireEvent.click(editButton)
+			clickEditBookingButton(renderResult, bookings[0])
 			fireEvent.click(
 				renderResult.getByRole("button", { name: titleTextUpdate })
 			)
 
-			await within(modal).findByText("Failed to update booking")
-			expect(modal.open).toBe(true)
+			await expectErrorModalOpen(renderResult, "Failed to update booking")
 		})
 	})
 
@@ -253,12 +256,8 @@ describe("PageBooking", () => {
 		it("deletes a booking when the delete button is clicked", async () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 			const bookingToDelete = bookings[0]
-			const { deleteButton } = getBookingItem({
-				renderResult,
-				booking: bookingToDelete,
-			})
 
-			fireEvent.click(deleteButton)
+			clickDeleteBookingButton(renderResult, bookingToDelete)
 
 			await waitFor(() => {
 				expect(

@@ -62,6 +62,24 @@ export function getBookingItem({
 	return { bookingItem, deleteButton, editButton }
 }
 
+export function clickEditBookingButton(
+	renderResult: ReturnType<typeof render>,
+	booking: BookingInfo
+) {
+	const { editButton } = getBookingItem({ renderResult, booking })
+
+	fireEvent.click(editButton)
+}
+
+export function clickDeleteBookingButton(
+	renderResult: ReturnType<typeof render>,
+	booking: BookingInfo
+) {
+	const { deleteButton } = getBookingItem({ renderResult, booking })
+
+	fireEvent.click(deleteButton)
+}
+
 export function getSubmitButton(container: HTMLElement) {
 	return container.querySelector('button[type="submit"]')
 }

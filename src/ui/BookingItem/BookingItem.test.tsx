@@ -1,10 +1,14 @@
 // @vitest-environment happy-dom
-import { type RenderResult, act, fireEvent } from "@testing-library/react"
+import { type RenderResult, act } from "@testing-library/react"
 
 import { store } from "../../store"
 import { deleteBooking } from "../../store/bookings"
 import { bookingOnLunch, bookingOnMorning } from "../../test/mocks"
-import { renderWrapped } from "../../test/uiHelpers"
+import {
+	clickDeleteBookingButton,
+	clickEditBookingButton,
+	renderWrapped,
+} from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingItem, buttonTextDelete, buttonTextEdit } from "./BookingItem"
 
@@ -91,19 +95,17 @@ describe("BookingItem", () => {
 	})
 
 	it("calls onDeleteClick when delete button is clicked", () => {
-		const { renderResult, onDeleteClick } = renderBookingItem()
-		const deleteButton = getDeleteButton(renderResult)
+		const { renderResult, onDeleteClick, booking } = renderBookingItem()
 
-		fireEvent.click(deleteButton)
+		clickDeleteBookingButton(renderResult, booking)
 
-		expect(onDeleteClick).toHaveBeenCalledWith("1")
+		expect(onDeleteClick).toHaveBeenCalledWith(booking.id)
 	})
 
 	it("calls onEditClick when edit button is clicked", () => {
 		const { renderResult, onEditClick, booking } = renderBookingItem()
-		const editButton = getEditButton(renderResult)
 
-		fireEvent.click(editButton)
+		clickEditBookingButton(renderResult, booking)
 
 		expect(onEditClick).toHaveBeenCalledWith(booking)
 	})
