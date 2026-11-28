@@ -39,9 +39,10 @@ vi.mock("../../domain/bookings", async () => {
 	)
 	return {
 		...actual,
-		getBookings: vi.fn(),
-		tryAddBooking: vi.fn(),
-		tryUpdateBooking: vi.fn(),
+		getBookings: vi.fn(() => Promise.resolve([])),
+		tryAddBooking: vi.fn(() => Promise.resolve({ valid: true as const })),
+		tryUpdateBooking: vi.fn(() => Promise.resolve({ valid: true as const })),
+		tryDeleteBooking: vi.fn(() => Promise.resolve({ valid: true as const })),
 	}
 })
 

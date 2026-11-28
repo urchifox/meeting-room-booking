@@ -1,4 +1,8 @@
-import { getBookingsFromServer } from "../services/serverAdapter"
+import {
+	addBookingToServer,
+	deleteBookingFromServer,
+	updateBookingOnServer,
+} from "../services/serverAdapter"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../types/types"
 import {
 	excludeBooking,
@@ -19,10 +23,6 @@ const today = "2026-11-18" satisfies YearMonthDay
 const currentTime = "09:00" satisfies HourMinute
 
 describe("bookings server errors", () => {
-	afterEach(async () => {
-		await tryDeleteBooking(booking.id)
-	})
-
 	it.each([
 		{
 			bookings: [
@@ -165,6 +165,13 @@ describe("bookings server errors", () => {
 	})
 
 	it("does not add a booking when the server rejects it", async () => {
+		vi.mocked(addBookingToServer)
+			.mockResolvedValueOnce({ statusCode: 200, body: booking })
+			.mockResolvedValueOnce({
+				statusCode: 409,
+				message: "A booking with this id already exists",
+			})
+
 		const created = await tryAddBooking({
 			booking,
 			otherBookings: [],
@@ -183,12 +190,15 @@ describe("bookings server errors", () => {
 			valid: false,
 			errors: ["A booking with this id already exists"],
 		})
-
-		const stored = await getBookingsFromServer(booking.date)
-		expect(stored.body.filter((item) => item.id === booking.id)).toHaveLength(1)
+		expect(addBookingToServer).toHaveBeenCalledTimes(2)
 	})
 
 	it("does not update a booking when the server cannot find it", async () => {
+		vi.mocked(updateBookingOnServer).mockResolvedValueOnce({
+			statusCode: 404,
+			message: "Booking was not found",
+		})
+
 		const result = await tryUpdateBooking({
 			booking: { ...booking, id: "missing-booking" },
 			otherBookings: [],
@@ -200,23 +210,23 @@ describe("bookings server errors", () => {
 			valid: false,
 			errors: ["Booking was not found"],
 		})
-
-		const stored = await getBookingsFromServer(booking.date)
-		expect(stored.body.some((item) => item.id === "missing-booking")).toBe(
-			false
-		)
+		expect(updateBookingOnServer).toHaveBeenCalledOnce()
 	})
 
 	it("does not delete a booking when the server cannot find it", async () => {
-		const before = await getBookingsFromServer("2026-10-28")
+		vi.mocked(deleteBookingFromServer).mockResolvedValueOnce({
+			statusCode: 404,
+			message: "Booking was not found",
+		})
+
 		const result = await tryDeleteBooking("missing-booking")
 
 		expect(result).toEqual({
 			valid: false,
 			errors: ["Booking was not found"],
 		})
-
-		const after = await getBookingsFromServer("2026-10-28")
-		expect(after.body).toEqual(before.body)
+		expect(deleteBookingFromServer).toHaveBeenCalledExactlyOnceWith(
+			"missing-booking"
+		)
 	})
 })

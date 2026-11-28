@@ -1,3 +1,5 @@
+vi.unmock("./serverAdapter")
+
 import type { BookingInfo } from "../types/types"
 import {
 	addBookingToServer,
