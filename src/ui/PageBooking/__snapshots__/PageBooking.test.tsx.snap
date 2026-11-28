@@ -1,6 +1,89 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`PageBooking > interaction > loads new bookings when the date is changed 1`] = `
+exports[`PageBooking > interaction > load > loads new bookings when the date is changed 1`] = `
+<div>
+  <section
+    class="_pageBooking_9ff1ef"
+  >
+    <h1>
+      Book a meeting room
+    </h1>
+    <button
+      class="_button_10dcea"
+      type="button"
+    >
+      Add Booking
+    </button>
+    <input
+      id="bookings-list-date"
+      min="2026-11-19"
+      name="date"
+      type="date"
+      value="2026-11-20"
+    />
+    <ul
+      class="_bookingsList_f0a158"
+    >
+      <li
+        class="_bookingItem_1bb126"
+        data-testid="booking-3"
+      >
+        <h2>
+          Evening
+        </h2>
+        <p>
+          2026-11-20
+        </p>
+        <p>
+          17:00
+        </p>
+        <p>
+          18:00
+        </p>
+        <button
+          class="_button_10dcea"
+          type="button"
+        >
+          Edit
+        </button>
+        <button
+          class="_button_10dcea"
+          type="button"
+        >
+          Delete
+        </button>
+      </li>
+    </ul>
+    <dialog
+      class="_modal_ce8415"
+      data-testid="booking-modal"
+    >
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Close
+      </button>
+    </dialog>
+    <dialog
+      class="_modal_ce8415"
+      data-testid="error-modal"
+    >
+      <p
+        class="_errorMessage_9ff1ef"
+      />
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Close
+      </button>
+    </dialog>
+  </section>
+</div>
+`;
+
+exports[`PageBooking > load > loads new bookings when the date is changed 1`] = `
 <div>
   <section
     class="_pageBooking_9ff1ef"
