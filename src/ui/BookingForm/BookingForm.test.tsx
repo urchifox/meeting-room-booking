@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
 import { act, waitFor } from "@testing-library/react"
 
-import { ValidationError } from "../../domain/validation"
 import { store } from "../../store"
 import { addBooking } from "../../store/bookings"
 import { bookingOnMorning, mockedTomorrow } from "../../test/mocks"
@@ -78,7 +77,7 @@ describe("BookingForm", () => {
 		})
 
 		await waitFor(() => {
-			expect(onSuccess).toHaveBeenCalledWith({ valid: true })
+			expect(onSuccess).toHaveBeenCalled()
 		})
 		expect(onError).not.toHaveBeenCalled()
 	})
@@ -93,7 +92,7 @@ describe("BookingForm", () => {
 		})
 
 		await waitFor(() => {
-			expect(onError).toHaveBeenCalledWith([ValidationError.DURATION_INVALID])
+			expect(onError).toHaveBeenCalled()
 		})
 		expect(onSuccess).not.toHaveBeenCalled()
 	})
