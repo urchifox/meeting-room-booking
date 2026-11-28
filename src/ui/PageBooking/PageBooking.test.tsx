@@ -169,6 +169,55 @@ describe("PageBooking", () => {
 			})
 		})
 
+		it("closes the modal and updates the list when a booking is added", async () => {
+			const { renderResult } = await renderAndWaitBookingsLoad()
+			const modal = renderResult.getByTestId(
+				bookingModalTestId
+			) as HTMLDialogElement
+			const list = renderResult.getByRole("list")
+
+			fireEvent.click(
+				renderResult.getByRole("button", { name: buttonTextAddBooking })
+			)
+			fillAndSubmitForm(modal, {
+				[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
+				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+			})
+
+			await waitFor(() => {
+				expect(modal.open).toBe(false)
+			})
+			expect(
+				within(list).getByRole("heading", { name: bookingOnMorning.title })
+			).toBeInTheDocument()
+		})
+
+		it("closes the modal and updates the list when a booking is edited", async () => {
+			const { renderResult } = await renderAndWaitBookingsLoad()
+			const updatedTitle = "Updated morning"
+			const modal = renderResult.getByTestId(
+				bookingModalTestId
+			) as HTMLDialogElement
+			const list = renderResult.getByRole("list")
+			const { editButton } = getBookingItem({
+				renderResult,
+				booking: bookingOnMorning,
+			})
+
+			fireEvent.click(editButton)
+			fillAndSubmitForm(modal, {
+				[BOOKING_FORM_FIELDS.TITLE]: updatedTitle,
+			})
+
+			await waitFor(() => {
+				expect(modal.open).toBe(false)
+			})
+			expect(
+				within(list).queryByRole("heading", { name: bookingOnMorning.title })
+			).toBeNull()
+		})
+
 		it("shows an error message when the booking add fails", async () => {
 			vi.mocked(tryAddBooking).mockRejectedValueOnce(new Error("offline"))
 			const { renderResult } = await renderAndWaitBookingsLoad()
