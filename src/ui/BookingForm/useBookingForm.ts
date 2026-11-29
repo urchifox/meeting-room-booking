@@ -85,7 +85,7 @@ export function useBookingForm({
 	}
 }
 
-function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
+export function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
 	const defaultValues: BookingFormValues = {
 		title: "",
 		date: selectActiveDate(store.getState()),

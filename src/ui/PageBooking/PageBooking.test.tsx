@@ -23,7 +23,9 @@ import {
 import {
 	clickDeleteBookingButton,
 	clickEditBookingButton,
-	fillAndSubmitForm,
+	closeModalByButton,
+	expectBookingFormValues,
+	fillForm,
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
@@ -169,6 +171,32 @@ describe("PageBooking", () => {
 			expectModalOpenWithHeading(modal, titleTextAdd)
 		})
 
+		it("shows default values when add is opened after an edit is closed", async () => {
+			const booking = bookingOnMorning
+			const { renderResult } = await renderAndWaitBookingsLoad()
+			const modal = renderResult.getByTestId(
+				bookingModalTestId
+			) as HTMLDialogElement
+
+			clickEditBookingButton(renderResult, booking)
+			fillForm({
+				container: modal,
+				values: {
+					[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
+					[BOOKING_FORM_FIELDS.DATE]: mockedToday,
+					[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+					[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+				},
+			})
+			closeModalByButton(modal)
+			await waitForModalToClose(modal)
+
+			clickAddBookingButton(renderResult)
+
+			expectModalOpenWithHeading(modal, titleTextAdd)
+			expectBookingFormValues(modal)
+		})
+
 		it("closes the modal and updates the list when a booking is added", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
 			const modal = renderResult.getByTestId(
@@ -177,10 +205,14 @@ describe("PageBooking", () => {
 			const list = renderResult.getByRole("list")
 
 			clickAddBookingButton(renderResult)
-			fillAndSubmitForm(modal, {
-				[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
-				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
-				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+			fillForm({
+				container: modal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
+					[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+					[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+				},
 			})
 
 			await waitForModalToClose(modal)
@@ -197,9 +229,13 @@ describe("PageBooking", () => {
 			) as HTMLDialogElement
 
 			clickAddBookingButton(renderResult)
-			fillAndSubmitForm(bookingModal, {
-				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
-				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+			fillForm({
+				container: bookingModal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+					[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+				},
 			})
 
 			await expectErrorModalOpen(renderResult, "Failed to add booking")
@@ -218,6 +254,32 @@ describe("PageBooking", () => {
 			expectModalOpenWithHeading(modal, titleTextUpdate)
 		})
 
+		it("shows the booking values when edit is opened after an add is closed", async () => {
+			const booking = bookingOnMorning
+			const { renderResult } = await renderAndWaitBookingsLoad()
+			const modal = renderResult.getByTestId(
+				bookingModalTestId
+			) as HTMLDialogElement
+
+			clickAddBookingButton(renderResult)
+			fillForm({
+				container: modal,
+				values: {
+					[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
+					[BOOKING_FORM_FIELDS.DATE]: mockedToday,
+					[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+					[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+				},
+			})
+			closeModalByButton(modal)
+			await waitForModalToClose(modal)
+
+			clickEditBookingButton(renderResult, booking)
+
+			expectModalOpenWithHeading(modal, titleTextUpdate)
+			expectBookingFormValues(modal, booking)
+		})
+
 		it("closes the modal and updates the list when a booking is edited", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
 			const updatedTitle = "Updated morning"
@@ -227,8 +289,12 @@ describe("PageBooking", () => {
 			const list = renderResult.getByRole("list")
 
 			clickEditBookingButton(renderResult, bookingOnMorning)
-			fillAndSubmitForm(modal, {
-				[BOOKING_FORM_FIELDS.TITLE]: updatedTitle,
+			fillForm({
+				container: modal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.TITLE]: updatedTitle,
+				},
 			})
 
 			await waitForModalToClose(modal)

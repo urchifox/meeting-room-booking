@@ -4,7 +4,10 @@ import { Provider } from "react-redux"
 
 import { store } from "../store"
 import type { BookingInfo } from "../types/types"
-import type { BOOKING_FORM_FIELDS } from "../ui/BookingForm/useBookingForm"
+import {
+	BOOKING_FORM_FIELDS,
+	toFormValues,
+} from "../ui/BookingForm/useBookingForm"
 import {
 	bookingItemTestIdPrefix,
 	buttonTextDelete,
@@ -80,24 +83,58 @@ export function clickDeleteBookingButton(
 	fireEvent.click(deleteButton)
 }
 
+export function closeModalByButton(modal: HTMLElement) {
+	fireEvent.click(within(modal).getByRole("button", { name: "Close" }))
+}
+
 export function getSubmitButton(container: HTMLElement) {
 	return container.querySelector('button[type="submit"]')
 }
 
-export function fillAndSubmitForm(
+export function getBookingFormInput(
 	container: HTMLElement,
-	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
+	field: BOOKING_FORM_FIELDS
 ) {
+	const input = container.querySelector(`input[name="${field}"]`)
+	if (!(input instanceof HTMLInputElement)) {
+		throw new Error(`Input ${field} not found`)
+	}
+
+	return input
+}
+
+export function expectBookingFormValues(
+	container: HTMLElement,
+	bookingInfo?: BookingInfo
+) {
+	const values = toFormValues(bookingInfo)
+
+	for (const field of Object.values(BOOKING_FORM_FIELDS)) {
+		expect(getBookingFormInput(container, field).value).toBe(values[field])
+	}
+}
+
+export function fillForm({
+	container,
+	values,
+	submit,
+}: {
+	container: HTMLElement
+	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
+	submit?: boolean
+}) {
 	for (const [field, value] of Object.entries(values)) {
-		const input = container.querySelector(`input[name="${field}"]`)
-		if (!(input instanceof HTMLInputElement) || value === undefined) {
+		if (value === undefined) {
 			throw new Error(`Input ${field} not found`)
 		}
+
+		const input = getBookingFormInput(container, field as BOOKING_FORM_FIELDS)
 
 		fireEvent.change(input, { target: { value } })
 	}
 
-	const submitButton = getSubmitButton(container) as HTMLButtonElement
-
-	fireEvent.click(submitButton)
+	if (submit) {
+		const submitButton = getSubmitButton(container) as HTMLButtonElement
+		fireEvent.click(submitButton)
+	}
 }

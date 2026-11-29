@@ -5,7 +5,8 @@ import { store } from "../../store"
 import { addBooking } from "../../store/bookings"
 import { bookingOnMorning, mockedTomorrow } from "../../test/mocks"
 import {
-	fillAndSubmitForm,
+	expectBookingFormValues,
+	fillForm,
 	getSubmitButton,
 	renderWrapped,
 } from "../../test/uiHelpers"
@@ -40,6 +41,7 @@ describe("BookingForm", () => {
 	it.each([undefined, bookingOnMorning])("renders correctly", (bookingInfo) => {
 		const { renderResult } = renderBookingForm({ bookingInfo })
 
+		expectBookingFormValues(renderResult.container, bookingInfo)
 		expect(renderResult.container).toMatchSnapshot()
 	})
 
@@ -69,11 +71,15 @@ describe("BookingForm", () => {
 	it("calls onSuccess when form is submitted", async () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
 
-		fillAndSubmitForm(renderResult.container, {
-			[BOOKING_FORM_FIELDS.TITLE]: bookingOnMorning.title,
-			[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
-			[BOOKING_FORM_FIELDS.START]: bookingOnMorning.timeRange.start,
-			[BOOKING_FORM_FIELDS.END]: bookingOnMorning.timeRange.end,
+		fillForm({
+			container: renderResult.container,
+			submit: true,
+			values: {
+				[BOOKING_FORM_FIELDS.TITLE]: bookingOnMorning.title,
+				[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
+				[BOOKING_FORM_FIELDS.START]: bookingOnMorning.timeRange.start,
+				[BOOKING_FORM_FIELDS.END]: bookingOnMorning.timeRange.end,
+			},
 		})
 
 		await waitFor(() => {
@@ -85,10 +91,14 @@ describe("BookingForm", () => {
 	it("calls onError when form is submitted with invalid data", async () => {
 		const { renderResult, onSuccess, onError } = renderBookingForm()
 
-		fillAndSubmitForm(renderResult.container, {
-			[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
-			[BOOKING_FORM_FIELDS.START]: "15:00",
-			[BOOKING_FORM_FIELDS.END]: "15:10",
+		fillForm({
+			container: renderResult.container,
+			submit: true,
+			values: {
+				[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
+				[BOOKING_FORM_FIELDS.START]: "15:00",
+				[BOOKING_FORM_FIELDS.END]: "15:10",
+			},
 		})
 
 		await waitFor(() => {

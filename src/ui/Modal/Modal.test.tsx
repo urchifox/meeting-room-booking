@@ -1,7 +1,11 @@
 // @vitest-environment happy-dom
-import { type RenderResult, fireEvent } from "@testing-library/react"
+import { type RenderResult } from "@testing-library/react"
 
-import { renderWrapped, rerenderWrapped } from "../../test/uiHelpers"
+import {
+	closeModalByButton,
+	renderWrapped,
+	rerenderWrapped,
+} from "../../test/uiHelpers"
 import { Modal } from "./Modal"
 
 function renderModal(
@@ -47,15 +51,6 @@ function getDialog(renderResult: RenderResult) {
 	return dialog
 }
 
-function getCloseButton(renderResult: RenderResult) {
-	return renderResult.getByRole("button", { name: "Close" })
-}
-
-function closeByButton(renderResult: RenderResult) {
-	const closeButton = getCloseButton(renderResult)
-	fireEvent.click(closeButton)
-}
-
 describe("Modal", () => {
 	it("renders correctly", () => {
 		const { renderResult } = renderModal()
@@ -89,7 +84,7 @@ describe("Modal", () => {
 	it("calls onClose when close button is clicked", () => {
 		const { renderResult, onClose } = renderModal({ isOpen: true })
 
-		closeByButton(renderResult)
+		closeModalByButton(renderResult.container)
 
 		expect(onClose).toHaveBeenCalled()
 	})
