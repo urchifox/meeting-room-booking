@@ -75,13 +75,6 @@ async function renderAndWaitBookingsLoad(bookings = bookingsOnMockedToday) {
 	return { ...result, bookings }
 }
 
-function renderPageBookingWithDeferred() {
-	const { promise, resolve, reject } = createDeferred<Array<BookingInfo>>()
-	const { renderResult } = renderPageBooking({ promise })
-
-	return { resolve, reject, renderResult }
-}
-
 function clickAddBookingButton(renderResult: RenderResult) {
 	fireEvent.click(
 		renderResult.getByRole("button", { name: buttonTextAddBooking })
@@ -116,14 +109,17 @@ async function expectErrorModalOpen(
 describe("PageBooking", () => {
 	describe("rendering", () => {
 		it("renders correctly when loading", () => {
-			const { renderResult } = renderPageBookingWithDeferred()
+			const { renderResult } = renderPageBooking({
+				promise: new Promise(() => []),
+			})
 
 			renderResult.getByText(loadingText)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
 		it("renders correctly when bookings are loaded", async () => {
-			const { resolve, renderResult } = renderPageBookingWithDeferred()
+			const { promise, resolve } = createDeferred<Array<BookingInfo>>()
+			const { renderResult } = renderPageBooking({ promise })
 
 			resolve([bookingOnMorning])
 
@@ -132,9 +128,9 @@ describe("PageBooking", () => {
 		})
 
 		it("renders correctly when error", async () => {
-			const { reject, renderResult } = renderPageBookingWithDeferred()
-
-			reject(new Error("offline"))
+			const { renderResult } = renderPageBooking({
+				error: new Error("offline"),
+			})
 
 			await renderResult.findByText(errorText)
 			expect(renderResult.container).toMatchSnapshot()
