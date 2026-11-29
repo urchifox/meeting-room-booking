@@ -6,7 +6,11 @@ import {
 	within,
 } from "@testing-library/react"
 
-import { tryAddBooking, tryUpdateBooking } from "../../domain/bookings"
+import {
+	tryAddBooking,
+	tryDeleteBooking,
+	tryUpdateBooking,
+} from "../../domain/bookings"
 import { createDeferred } from "../../test/helpers"
 import {
 	bookingOnEvening,
@@ -346,6 +350,15 @@ describe("PageBooking", () => {
 					)
 				).toBeNull()
 			})
+		})
+
+		it("shows an error message when the booking delete fails", async () => {
+			vi.mocked(tryDeleteBooking).mockRejectedValueOnce(new Error("offline"))
+			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
+
+			clickDeleteBookingButton(renderResult, bookings[0])
+
+			await expectErrorModalOpen(renderResult, "Failed to delete booking")
 		})
 	})
 })
