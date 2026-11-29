@@ -115,9 +115,7 @@ export function PageBooking() {
 			{bookings === BookingsStatus.ERROR && (
 				<>
 					<p>{errorText}</p>
-					<Button onClick={onRetryClick}>
-						{buttonTextRetry}
-					</Button>
+					<Button onClick={onRetryClick}>{buttonTextRetry}</Button>
 				</>
 			)}
 			{Array.isArray(bookings) && (
