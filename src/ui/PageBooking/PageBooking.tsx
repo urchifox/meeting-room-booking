@@ -115,7 +115,7 @@ export function PageBooking() {
 			{bookings === BookingsStatus.ERROR && (
 				<>
 					<p>{errorText}</p>
-					<Button onClick={onRetryClick} disabled={isMutationPending}>
+					<Button onClick={onRetryClick}>
 						{buttonTextRetry}
 					</Button>
 				</>
