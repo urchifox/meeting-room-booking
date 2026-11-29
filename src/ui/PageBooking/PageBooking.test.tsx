@@ -36,6 +36,7 @@ import {
 	PageBooking,
 	bookingModalTestId,
 	buttonTextAddBooking,
+	buttonTextRetry,
 	errorModalTestId,
 	errorText,
 	loadingText,
@@ -156,6 +157,23 @@ describe("PageBooking", () => {
 
 			await renderResult.findByText(bookingOnOtherDate.title ?? "")
 			expect(renderResult.container).toMatchSnapshot()
+		})
+
+		it("reloads bookings when the retry button is clicked after a load error", async () => {
+			const { renderResult } = renderPageBooking({
+				error: new Error("offline"),
+			})
+
+			await renderResult.findByText(errorText)
+			mockGetBookings({
+				bookings: bookingsOnMockedToday,
+			})
+
+			fireEvent.click(
+				renderResult.getByRole("button", { name: buttonTextRetry })
+			)
+
+			await renderResult.findByText(bookingsOnMockedToday[0].title)
 		})
 	})
 
