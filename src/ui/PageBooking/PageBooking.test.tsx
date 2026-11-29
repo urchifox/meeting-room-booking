@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import {
 	type RenderResult,
+	act,
 	fireEvent,
 	waitFor,
 	within,
@@ -267,6 +268,30 @@ describe("PageBooking", () => {
 			})
 
 			await expectErrorModalOpen(renderResult, errors)
+		})
+
+		it("disables the add booking while a mutation is pending", async () => {
+			const { promise, resolve } = createDeferred<{ valid: true }>()
+			vi.mocked(tryDeleteBooking).mockReturnValueOnce(promise)
+			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
+			const addButton = renderResult.getByRole("button", {
+				name: buttonTextAddBooking,
+			})
+
+			clickDeleteBookingButton(renderResult, bookings[0])
+
+			await waitFor(() => {
+				expect(addButton).toBeDisabled()
+			})
+
+			await act(async () => {
+				resolve({ valid: true })
+				await promise
+			})
+
+			await waitFor(() => {
+				expect(addButton).toBeEnabled()
+			})
 		})
 	})
 
