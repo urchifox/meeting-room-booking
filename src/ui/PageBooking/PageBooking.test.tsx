@@ -100,14 +100,20 @@ async function waitForModalToClose(modal: HTMLDialogElement) {
 
 async function expectErrorModalOpen(
 	renderResult: RenderResult,
-	message: string
+	errors: string | Array<string>
 ) {
 	const errorModal = renderResult.getByTestId(
 		errorModalTestId
 	) as HTMLDialogElement
+	const messages = Array.isArray(errors) ? errors : [errors]
 
-	await within(errorModal).findByText(message)
-	expect(errorModal.open).toBe(true)
+	await waitFor(() => {
+		expect(errorModal.open).toBe(true)
+		const errorParagraph = within(errorModal).getByRole("paragraph")
+		for (const error of messages) {
+			expect(errorParagraph).toHaveTextContent(error)
+		}
+	})
 }
 
 describe("PageBooking", () => {
@@ -240,7 +246,11 @@ describe("PageBooking", () => {
 		})
 
 		it("shows an error message when the booking add fails", async () => {
-			vi.mocked(tryAddBooking).mockRejectedValueOnce(new Error("offline"))
+			const errors = ["Date is in the past", "Time is in the past"]
+			vi.mocked(tryAddBooking).mockResolvedValueOnce({
+				valid: false,
+				errors,
+			})
 			const { renderResult } = await renderAndWaitBookingsLoad()
 			const bookingModal = renderResult.getByTestId(
 				bookingModalTestId
@@ -256,7 +266,7 @@ describe("PageBooking", () => {
 				},
 			})
 
-			await expectErrorModalOpen(renderResult, "Failed to add booking")
+			await expectErrorModalOpen(renderResult, errors)
 		})
 	})
 
@@ -324,7 +334,11 @@ describe("PageBooking", () => {
 		})
 
 		it("shows an error message when the booking update fails", async () => {
-			vi.mocked(tryUpdateBooking).mockRejectedValueOnce(new Error("offline"))
+			const errors = ["Date is in the past", "Time is in the past"]
+			vi.mocked(tryUpdateBooking).mockResolvedValueOnce({
+				valid: false,
+				errors,
+			})
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
 			clickEditBookingButton(renderResult, bookings[0])
@@ -332,7 +346,7 @@ describe("PageBooking", () => {
 				renderResult.getByRole("button", { name: titleTextUpdate })
 			)
 
-			await expectErrorModalOpen(renderResult, "Failed to update booking")
+			await expectErrorModalOpen(renderResult, errors)
 		})
 	})
 
@@ -353,12 +367,16 @@ describe("PageBooking", () => {
 		})
 
 		it("shows an error message when the booking delete fails", async () => {
-			vi.mocked(tryDeleteBooking).mockRejectedValueOnce(new Error("offline"))
+			const errors = ["Booking was not found"]
+			vi.mocked(tryDeleteBooking).mockResolvedValueOnce({
+				valid: false,
+				errors,
+			})
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
 			clickDeleteBookingButton(renderResult, bookings[0])
 
-			await expectErrorModalOpen(renderResult, "Failed to delete booking")
+			await expectErrorModalOpen(renderResult, errors)
 		})
 	})
 })
