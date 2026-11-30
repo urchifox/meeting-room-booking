@@ -1,5 +1,3 @@
-import { store } from "../../store"
-import { selectActiveDate } from "../../store/bookings"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 
 export enum BOOKING_FORM_FIELDS {
@@ -23,8 +21,14 @@ export type BookingFormValues = {
 	[BOOKING_FORM_FIELDS.END]: "" | HourMinute
 }
 
-export function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
-	const defaultValues = getDefaultFormValues()
+export function toFormValues({
+	activeDate,
+	bookingInfo,
+}: {
+	activeDate: YearMonthDay
+	bookingInfo?: BookingInfo
+}): BookingFormValues {
+	const defaultValues = getDefaultFormValues(activeDate)
 
 	return {
 		title: bookingInfo?.title ?? defaultValues.title,
@@ -34,10 +38,12 @@ export function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
 	}
 }
 
-export function getDefaultFormValues(): BookingFormValues {
+export function getDefaultFormValues(
+	activeDate: YearMonthDay
+): BookingFormValues {
 	return {
 		title: "",
-		date: selectActiveDate(store.getState()),
+		date: activeDate,
 		start: "",
 		end: "",
 	}

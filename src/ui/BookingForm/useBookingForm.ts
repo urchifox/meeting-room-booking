@@ -3,6 +3,7 @@ import { type ChangeEvent, useState } from "react"
 import { createBooking } from "../../domain/bookings"
 import {
 	addBooking,
+	selectActiveDate,
 	selectIsMutationPending,
 	updateBooking,
 } from "../../store/bookings"
@@ -20,9 +21,12 @@ export function useBookingForm({
 	bookingInfo?: BookingInfo
 }) {
 	const dispatch = useAppDispatch()
+	const activeDate = useAppSelector(selectActiveDate)
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 
-	const [values, setValues] = useState(() => toFormValues(bookingInfo))
+	const [values, setValues] = useState(() =>
+		toFormValues({ activeDate, bookingInfo })
+	)
 
 	const onChange = (event: ChangeEvent<HTMLInputElement>) => {
 		const { name, value } = event.target

@@ -3,12 +3,12 @@ import { type ReactElement, StrictMode } from "react"
 import { Provider } from "react-redux"
 
 import { store } from "../store"
+import { selectActiveDate } from "../store/bookings"
 import type { BookingInfo } from "../types/types"
 import { buttonTextAdd, buttonTextUpdate } from "../ui/BookingForm/BookingForm"
 import {
 	BOOKING_FORM_FIELDS,
 	bookingFormFieldLabels,
-	getDefaultFormValues,
 	toFormValues,
 } from "../ui/BookingForm/helpers"
 import {
@@ -109,7 +109,10 @@ export function expectBookingFormValues(
 	container: HTMLElement,
 	bookingInfo?: BookingInfo
 ) {
-	const values = toFormValues(bookingInfo)
+	const values = toFormValues({
+		activeDate: selectActiveDate(store.getState()),
+		bookingInfo,
+	})
 
 	for (const field of Object.values(BOOKING_FORM_FIELDS)) {
 		expect(getBookingFormInput(container, field).value).toBe(values[field])
@@ -125,14 +128,10 @@ export function fillForm({
 	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
 	submit?: boolean
 }) {
-	const defaultValues = getDefaultFormValues()
-
 	for (const [field, value] of Object.entries(values)) {
-		const fieldName = field as BOOKING_FORM_FIELDS
-		const fieldValue = value ?? defaultValues[fieldName]
-		const input = getBookingFormInput(container, fieldName)
+		const input = getBookingFormInput(container, field as BOOKING_FORM_FIELDS)
 		fireEvent.change(input, {
-			target: { value: fieldValue },
+			target: { value },
 		})
 	}
 
