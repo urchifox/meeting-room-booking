@@ -15,6 +15,7 @@ import {
 import { createDeferred } from "../../test/helpers"
 import {
 	bookingOnEvening,
+	bookingOnLunch,
 	bookingOnMorning,
 	bookingsOnMockedToday,
 	makeBookingOnDate,
@@ -358,6 +359,35 @@ describe("PageBooking", () => {
 			).toBeNull()
 			expect(
 				within(list).getByRole("heading", { name: updatedTitle })
+			).toBeInTheDocument()
+		})
+
+		it("removes the booking from the current list when it is edited to another date", async () => {
+			const bookings: Array<BookingInfo> = [bookingOnMorning, bookingOnLunch]
+			const { renderResult } = await renderAndWaitBookingsLoad(bookings)
+			const modal = renderResult.getByTestId(
+				bookingModalTestId
+			) as HTMLDialogElement
+			const list = renderResult.getByRole("list")
+			mockGetBookings({ bookings: [] })
+
+			clickEditBookingButton(renderResult, bookingOnMorning)
+			fillForm({
+				container: modal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
+				},
+			})
+
+			await waitForModalToClose(modal)
+			expect(
+				within(list).queryByRole("heading", {
+					name: bookingOnMorning.title,
+				})
+			).toBeNull()
+			expect(
+				within(list).getByRole("heading", { name: bookingOnLunch.title })
 			).toBeInTheDocument()
 		})
 
