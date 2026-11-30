@@ -121,7 +121,7 @@ describe("PageBooking", () => {
 	describe("rendering", () => {
 		it("renders correctly when loading", () => {
 			const { renderResult } = renderPageBooking({
-				promise: new Promise(() => []),
+				promise: new Promise(() => {}),
 			})
 
 			renderResult.getByText(loadingText)
@@ -242,7 +242,7 @@ describe("PageBooking", () => {
 
 			await waitForModalToClose(modal)
 			expect(
-				within(list).getByRole("heading", { name: bookingOnMorning.title })
+				within(list).getByRole("heading", { name: bookingOnEvening.title })
 			).toBeInTheDocument()
 		})
 
@@ -356,6 +356,9 @@ describe("PageBooking", () => {
 					name: bookingOnMorning.title,
 				})
 			).toBeNull()
+			expect(
+				within(list).getByRole("heading", { name: updatedTitle })
+			).toBeInTheDocument()
 		})
 
 		it("shows an error message when the booking update fails", async () => {
