@@ -24,6 +24,8 @@ import { useModalWithContent } from "../hooks/useModalWithContent"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
+export const activeDateLabelText = "Date"
+export const activeDateInputId = "bookings-list-date"
 export const bookingModalTestId = "booking-modal"
 export const errorModalTestId = "error-modal"
 export const buttonTextAddBooking = "Add Booking"
@@ -101,10 +103,11 @@ export function PageBooking() {
 			<Button onClick={onAddClick} disabled={isMutationPending}>
 				{buttonTextAddBooking}
 			</Button>
+			<label htmlFor={activeDateInputId}>{activeDateLabelText}</label>
 			<input
 				type="date"
-				id="bookings-list-date"
-				name="date"
+				id={activeDateInputId}
+				name="active date"
 				min={today}
 				value={activeDate}
 				onChange={onDateChange}

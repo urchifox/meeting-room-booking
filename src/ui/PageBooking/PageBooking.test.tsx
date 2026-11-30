@@ -40,6 +40,7 @@ import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
 import { bookingItemTestIdPrefix } from "../BookingItem/BookingItem"
 import {
 	PageBooking,
+	activeDateLabelText,
 	bookingModalTestId,
 	buttonTextAddBooking,
 	buttonTextRetry,
@@ -159,7 +160,7 @@ describe("PageBooking", () => {
 			mockGetBookings({
 				bookings: [bookingOnOtherDate],
 			})
-			const dateInput = renderResult.getByDisplayValue(mockedToday)
+			const dateInput = renderResult.getByLabelText(activeDateLabelText)
 
 			fireEvent.change(dateInput, { target: { value: mockedTomorrow } })
 
