@@ -75,7 +75,7 @@ async function renderAndWaitBookingsLoad(bookings = bookingsOnMockedToday) {
 	const result = renderPageBooking({
 		bookings,
 	})
-	await result.renderResult.findByText(bookings[0].title)
+	await result.renderResult.findByText(bookings[0].title ?? "")
 
 	return { ...result, bookings }
 }
@@ -134,7 +134,7 @@ describe("PageBooking", () => {
 
 			resolve([bookingOnMorning])
 
-			await renderResult.findByText(bookingOnMorning.title)
+			await renderResult.findByText(bookingOnMorning.title ?? "")
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
@@ -180,7 +180,7 @@ describe("PageBooking", () => {
 				renderResult.getByRole("button", { name: buttonTextRetry })
 			)
 
-			await renderResult.findByText(bookingsOnMockedToday[0].title)
+			await renderResult.findByText(bookingsOnMockedToday[0].title ?? "")
 		})
 	})
 
