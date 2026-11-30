@@ -80,7 +80,7 @@ export function PageBooking() {
 	}
 
 	const onRetryClick = () => {
-		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(onError)
+		dispatch(retryLoadBookingsForDay(activeDate)).unwrap().catch(() => {})
 	}
 
 	useEffect(() => {

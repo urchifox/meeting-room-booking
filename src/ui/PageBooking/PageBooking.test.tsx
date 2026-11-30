@@ -183,6 +183,33 @@ describe("PageBooking", () => {
 
 			await renderResult.findByText(bookingsOnMockedToday[0].title ?? "")
 		})
+
+		it("shows the retry button again when the retried load fails", async () => {
+			const { promise, reject } = createDeferred<Array<BookingInfo>>()
+			const { renderResult } = renderPageBooking({
+				error: new Error("offline"),
+			})
+
+			await renderResult.findByRole("button", { name: buttonTextRetry })
+			mockGetBookings({ promise })
+
+			fireEvent.click(
+				renderResult.getByRole("button", { name: buttonTextRetry })
+			)
+
+			await renderResult.findByText(loadingText)
+			expect(
+				renderResult.queryByRole("button", { name: buttonTextRetry })
+			).toBeNull()
+
+			await act(async () => {
+				reject(new Error("still offline"))
+				await promise.catch(() => undefined)
+			})
+
+			await renderResult.findByRole("button", { name: buttonTextRetry })
+			expect(renderResult.getByText(errorText)).toBeInTheDocument()
+		})
 	})
 
 	describe("add", () => {
