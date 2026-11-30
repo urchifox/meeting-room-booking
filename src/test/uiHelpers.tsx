@@ -7,7 +7,7 @@ import type { BookingInfo } from "../types/types"
 import {
 	BOOKING_FORM_FIELDS,
 	toFormValues,
-} from "../ui/BookingForm/useBookingForm"
+} from "../ui/BookingForm/helpers"
 import {
 	bookingItemTestIdPrefix,
 	buttonTextDelete,

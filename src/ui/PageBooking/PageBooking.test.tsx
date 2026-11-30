@@ -35,7 +35,7 @@ import {
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { titleTextAdd, titleTextUpdate } from "../BookingForm/BookingForm"
-import { BOOKING_FORM_FIELDS } from "../BookingForm/useBookingForm"
+import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
 import { bookingItemTestIdPrefix } from "../BookingItem/BookingItem"
 import {
 	PageBooking,

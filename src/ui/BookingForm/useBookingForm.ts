@@ -1,29 +1,14 @@
 import { type ChangeEvent, useState } from "react"
 
 import { createBooking } from "../../domain/bookings"
-import { store } from "../../store"
 import {
 	addBooking,
-	selectActiveDate,
 	selectIsMutationPending,
 	updateBooking,
 } from "../../store/bookings"
-import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
+import type { BookingInfo } from "../../types/types"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
-
-export enum BOOKING_FORM_FIELDS {
-	TITLE = "title",
-	DATE = "date",
-	START = "start",
-	END = "end",
-}
-
-type BookingFormValues = {
-	[BOOKING_FORM_FIELDS.TITLE]: string
-	[BOOKING_FORM_FIELDS.DATE]: "" | YearMonthDay
-	[BOOKING_FORM_FIELDS.START]: "" | HourMinute
-	[BOOKING_FORM_FIELDS.END]: "" | HourMinute
-}
+import { isFormField, toFormValues } from "./helpers"
 
 export function useBookingForm({
 	onSuccess,
@@ -83,26 +68,4 @@ export function useBookingForm({
 		onChange,
 		onSubmit,
 	}
-}
-
-export function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
-	const defaultValues: BookingFormValues = {
-		title: "",
-		date: selectActiveDate(store.getState()),
-		start: "",
-		end: "",
-	}
-
-	return {
-		title: bookingInfo?.title ?? defaultValues.title,
-		date: bookingInfo?.date ?? defaultValues.date,
-		start: bookingInfo?.timeRange.start ?? defaultValues.start,
-		end: bookingInfo?.timeRange.end ?? defaultValues.end,
-	}
-}
-
-function isFormField(name: string): name is BOOKING_FORM_FIELDS {
-	return Object.values(BOOKING_FORM_FIELDS).includes(
-		name as BOOKING_FORM_FIELDS
-	)
 }
