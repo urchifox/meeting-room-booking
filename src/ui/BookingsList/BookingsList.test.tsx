@@ -46,10 +46,6 @@ function renderBookingsList(
 }
 
 describe("BookingsList", () => {
-	beforeEach(() => {
-		vi.resetAllMocks()
-	})
-
 	it.for<Array<BookingInfo>>([
 		[],
 		[bookingOnMorning],

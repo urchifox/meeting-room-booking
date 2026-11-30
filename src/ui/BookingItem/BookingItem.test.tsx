@@ -52,10 +52,6 @@ function getEditButton(renderResult: RenderResult) {
 }
 
 describe("BookingItem", () => {
-	beforeEach(() => {
-		vi.resetAllMocks()
-	})
-
 	it.each([
 		bookingOnMorning,
 		{
