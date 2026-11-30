@@ -11,7 +11,7 @@ import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
 import { useBookingForm } from "./useBookingForm"
-import { BOOKING_FORM_FIELDS } from "./helpers"
+import { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./helpers"
 
 const idPrefix = "booking-form-"
 export const titleTextAdd = "Add Booking"
@@ -41,7 +41,7 @@ export function BookingForm({
 		<form className={styles.bookingForm} onSubmit={onSubmit}>
 			<h2>{isNewBooking ? titleTextAdd : titleTextUpdate}</h2>
 			<div className={styles.formGroup}>
-				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>Title</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>{bookingFormFieldLabels[BOOKING_FORM_FIELDS.TITLE]}</label>
 				<input
 					type="text"
 					id={idPrefix + BOOKING_FORM_FIELDS.TITLE}
@@ -51,7 +51,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}>Date</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}>{bookingFormFieldLabels[BOOKING_FORM_FIELDS.DATE]}</label>
 				<input
 					type="date"
 					id={idPrefix + BOOKING_FORM_FIELDS.DATE}
@@ -63,7 +63,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}>Start</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}>{bookingFormFieldLabels[BOOKING_FORM_FIELDS.START]}</label>
 				<input
 					type="time"
 					id={idPrefix + BOOKING_FORM_FIELDS.START}
@@ -76,7 +76,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}>End</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}>{bookingFormFieldLabels[BOOKING_FORM_FIELDS.END]}</label>
 				<input
 					type="time"
 					id={idPrefix + BOOKING_FORM_FIELDS.END}

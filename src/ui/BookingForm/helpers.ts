@@ -9,6 +9,13 @@ export enum BOOKING_FORM_FIELDS {
 	END = "end",
 }
 
+export const bookingFormFieldLabels: Record<BOOKING_FORM_FIELDS, string> = {
+	[BOOKING_FORM_FIELDS.TITLE]: "Title",
+	[BOOKING_FORM_FIELDS.DATE]: "Date",
+	[BOOKING_FORM_FIELDS.START]: "Start",
+	[BOOKING_FORM_FIELDS.END]: "End",
+}
+
 export type BookingFormValues = {
 	[BOOKING_FORM_FIELDS.TITLE]: string
 	[BOOKING_FORM_FIELDS.DATE]: "" | YearMonthDay

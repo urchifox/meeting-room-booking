@@ -4,8 +4,10 @@ import { Provider } from "react-redux"
 
 import { store } from "../store"
 import type { BookingInfo } from "../types/types"
+import { buttonTextAdd, buttonTextUpdate } from "../ui/BookingForm/BookingForm"
 import {
 	BOOKING_FORM_FIELDS,
+	bookingFormFieldLabels,
 	getDefaultFormValues,
 	toFormValues,
 } from "../ui/BookingForm/helpers"
@@ -14,6 +16,8 @@ import {
 	buttonTextDelete,
 	buttonTextEdit,
 } from "../ui/BookingItem/BookingItem"
+
+const submitButtonNameRegExp = new RegExp(`^(${buttonTextAdd}|${buttonTextUpdate})$`)
 
 type RenderWrappedProps = {
 	ui: ReactElement
@@ -89,19 +93,16 @@ export function closeModalByButton(modal: HTMLElement) {
 }
 
 export function getSubmitButton(container: HTMLElement) {
-	return container.querySelector('button[type="submit"]')
+	return within(container).getByRole("button", { name: submitButtonNameRegExp })
 }
 
 export function getBookingFormInput(
 	container: HTMLElement,
 	field: BOOKING_FORM_FIELDS
 ) {
-	const input = container.querySelector(`input[name="${field}"]`)
-	if (!(input instanceof HTMLInputElement)) {
-		throw new Error(`Input ${field} not found`)
-	}
-
-	return input
+	return within(container).getByLabelText<HTMLInputElement>(
+		bookingFormFieldLabels[field]
+	)
 }
 
 export function expectBookingFormValues(
@@ -136,7 +137,6 @@ export function fillForm({
 	}
 
 	if (submit) {
-		const submitButton = getSubmitButton(container) as HTMLButtonElement
-		fireEvent.click(submitButton)
+		fireEvent.click(getSubmitButton(container))
 	}
 }
