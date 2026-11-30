@@ -6,6 +6,7 @@ import { store } from "../store"
 import type { BookingInfo } from "../types/types"
 import {
 	BOOKING_FORM_FIELDS,
+	getDefaultFormValues,
 	toFormValues,
 } from "../ui/BookingForm/helpers"
 import {
@@ -123,14 +124,15 @@ export function fillForm({
 	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
 	submit?: boolean
 }) {
+	const defaultValues = getDefaultFormValues()
+
 	for (const [field, value] of Object.entries(values)) {
-		if (value === undefined) {
-			throw new Error(`Input ${field} not found`)
-		}
-
-		const input = getBookingFormInput(container, field as BOOKING_FORM_FIELDS)
-
-		fireEvent.change(input, { target: { value } })
+		const fieldName = field as BOOKING_FORM_FIELDS
+		const fieldValue = value ?? defaultValues[fieldName]
+		const input = getBookingFormInput(container, fieldName)
+		fireEvent.change(input, {
+			target: { value: fieldValue },
+		})
 	}
 
 	if (submit) {
