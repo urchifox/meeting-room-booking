@@ -1,4 +1,4 @@
-import { type ChangeEvent, useState } from "react"
+import { type ChangeEvent, type FormEvent, useState } from "react"
 
 import { createBooking } from "../../domain/bookings"
 import {
@@ -40,7 +40,7 @@ export function useBookingForm({
 		}))
 	}
 
-	const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+	const onSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
 		if (isMutationPending) {
 			return
