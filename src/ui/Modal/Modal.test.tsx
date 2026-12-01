@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { fireEvent, type RenderResult } from "@testing-library/react"
+import { type RenderResult, fireEvent } from "@testing-library/react"
 
 import {
 	closeModalByButton,

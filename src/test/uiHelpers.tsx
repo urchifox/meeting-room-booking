@@ -17,7 +17,9 @@ import {
 	buttonTextEdit,
 } from "../ui/BookingItem/BookingItem"
 
-const submitButtonNameRegExp = new RegExp(`^(${buttonTextAdd}|${buttonTextUpdate})$`)
+const submitButtonNameRegExp = new RegExp(
+	`^(${buttonTextAdd}|${buttonTextUpdate})$`
+)
 
 type RenderWrappedProps = {
 	ui: ReactElement
