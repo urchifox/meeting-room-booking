@@ -32,6 +32,7 @@ import {
 	closeModalByButton,
 	expectBookingFormValues,
 	fillForm,
+	getBookingFormInput,
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
@@ -324,6 +325,45 @@ describe("PageBooking", () => {
 			})
 
 			await expectErrorModalOpen(renderResult, errors)
+		})
+
+		it("keeps the typed values in the booking dialog when a failed save is dismissed", async () => {
+			const errors = ["Date is in the past", "Time is in the past"]
+			const values = {
+				[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
+				[BOOKING_FORM_FIELDS.DATE]: mockedTomorrow,
+				[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+				[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+			}
+			vi.mocked(tryAddBooking).mockResolvedValueOnce({
+				valid: false,
+				errors,
+			})
+			const { renderResult } = await renderAndWaitBookingsLoad()
+			const bookingModal = renderResult.getByTestId(
+				bookingModalTestId
+			) as HTMLDialogElement
+			const errorModal = renderResult.getByTestId(
+				errorModalTestId
+			) as HTMLDialogElement
+
+			clickAddBookingButton(renderResult)
+			fillForm({
+				container: bookingModal,
+				submit: true,
+				values,
+			})
+
+			await expectErrorModalOpen(renderResult, errors)
+			closeModalByButton(errorModal)
+			await waitForModalToClose(errorModal)
+
+			expectModalOpenWithHeading(bookingModal, titleTextAdd)
+			for (const field of Object.values(BOOKING_FORM_FIELDS)) {
+				expect(getBookingFormInput(bookingModal, field).value).toBe(
+					values[field]
+				)
+			}
 		})
 
 		it("disables the add booking while a mutation is pending", async () => {
