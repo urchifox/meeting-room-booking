@@ -195,6 +195,23 @@ describe("PageBooking", () => {
 			await renderResult.findByText(bookingsOnMockedToday[0].title ?? "")
 		})
 
+		it("keeps the retry button when the date input is cleared after a load error", async () => {
+			const { renderResult } = renderPageBooking({
+				error: new Error("offline"),
+			})
+
+			await renderResult.findByRole("button", { name: buttonTextRetry })
+
+			fireEvent.change(renderResult.getByLabelText(activeDateLabelText), {
+				target: { value: "" },
+			})
+
+			await renderResult.findByRole("button", { name: buttonTextRetry })
+			expect(renderResult.getByLabelText(activeDateLabelText)).toHaveValue(
+				mockedToday
+			)
+		})
+
 		it("shows the retry button again when the retried load fails", async () => {
 			const { promise, reject } = createDeferred<Array<BookingInfo>>()
 			const { renderResult } = renderPageBooking({
