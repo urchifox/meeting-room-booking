@@ -14,13 +14,13 @@ import {
 	selectIsMutationPending,
 } from "../../store/bookings"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
-import { getErrorMessage } from "../utils/error"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
+import { getErrorMessage } from "../utils/error"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
