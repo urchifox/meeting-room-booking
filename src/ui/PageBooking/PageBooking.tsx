@@ -14,7 +14,7 @@ import {
 	selectIsMutationPending,
 } from "../../store/bookings"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
-import { getErrorMessage } from "../../utils/error"
+import { getErrorMessage } from "../utils/error"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
