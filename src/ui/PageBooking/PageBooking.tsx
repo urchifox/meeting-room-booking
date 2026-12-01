@@ -24,6 +24,7 @@ import { useModalWithContent } from "../hooks/useModalWithContent"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
+export const noBookingsText = "No bookings found"
 export const activeDateLabelText = "Date"
 export const activeDateInputId = "bookings-list-date"
 export const bookingModalTestId = "booking-modal"
@@ -121,7 +122,10 @@ export function PageBooking() {
 					<Button onClick={onRetryClick}>{buttonTextRetry}</Button>
 				</>
 			)}
-			{Array.isArray(bookings) && (
+			{Array.isArray(bookings) && bookings.length === 0 && (
+				<p>{noBookingsText}</p>
+			)}
+			{Array.isArray(bookings) && bookings.length > 0 && (
 				<BookingsList
 					bookings={bookings}
 					onDeleteClick={onDeleteClick}

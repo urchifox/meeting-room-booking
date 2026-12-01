@@ -47,6 +47,7 @@ import {
 	errorModalTestId,
 	errorText,
 	loadingText,
+	noBookingsText,
 } from "./PageBooking"
 
 vi.mock("../../domain/bookings", async () => {
@@ -137,6 +138,15 @@ describe("PageBooking", () => {
 			resolve([bookingOnMorning])
 
 			await renderResult.findByText(bookingOnMorning.title ?? "")
+			expect(renderResult.container).toMatchSnapshot()
+		})
+
+		it("renders correctly when there are no bookings", async () => {
+			const { renderResult } = renderPageBooking({
+				bookings: [],
+			})
+
+			await renderResult.findByText(noBookingsText)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 

@@ -277,3 +277,61 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
   </section>
 </div>
 `;
+
+exports[`PageBooking > rendering > renders correctly when there are no bookings 1`] = `
+<div>
+  <section
+    class="_pageBooking_9ff1ef"
+  >
+    <h1>
+      Book a meeting room
+    </h1>
+    <button
+      class="_button_10dcea"
+      type="button"
+    >
+      Add Booking
+    </button>
+    <label
+      for="bookings-list-date"
+    >
+      Date
+    </label>
+    <input
+      id="bookings-list-date"
+      min="2026-11-19"
+      name="active date"
+      type="date"
+      value="2026-11-19"
+    />
+    <p>
+      No bookings found
+    </p>
+    <dialog
+      class="_modal_ce8415"
+      data-testid="booking-modal"
+    >
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Close
+      </button>
+    </dialog>
+    <dialog
+      class="_modal_ce8415"
+      data-testid="error-modal"
+    >
+      <p
+        class="_errorMessage_9ff1ef"
+      />
+      <button
+        class="_button_10dcea"
+        type="button"
+      >
+        Close
+      </button>
+    </dialog>
+  </section>
+</div>
+`;
