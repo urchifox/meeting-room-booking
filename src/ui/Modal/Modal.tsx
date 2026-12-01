@@ -32,11 +32,27 @@ export function Modal({
 		}
 	}, [isOpen])
 
+	const onDialogClose = () => {
+		if (isOpen) {
+			onClose()
+		}
+	}
+
+	const onDialogKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+		if (event.key !== "Escape") {
+			return
+		}
+
+		event.preventDefault()
+		dialogRef.current?.close()
+	}
+
 	return (
 		<dialog
 			ref={dialogRef}
 			className={styles.modal}
-			onClose={onClose}
+			onClose={onDialogClose}
+			onKeyDown={onDialogKeyDown}
 			data-testid={testId}
 		>
 			{children}

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { type RenderResult } from "@testing-library/react"
+import { fireEvent, type RenderResult } from "@testing-library/react"
 
 import {
 	closeModalByButton,
@@ -66,7 +66,7 @@ describe("Modal", () => {
 		rerender(false)
 
 		expect(dialog.open).toBe(false)
-		expect(onClose).toHaveBeenCalled()
+		expect(onClose).not.toHaveBeenCalled()
 	})
 
 	it("opens when isOpen is true", () => {
@@ -86,6 +86,16 @@ describe("Modal", () => {
 
 		closeModalByButton(renderResult.container)
 
-		expect(onClose).toHaveBeenCalled()
+		expect(onClose).toHaveBeenCalledTimes(1)
+	})
+
+	it("calls onClose when Escape is pressed", () => {
+		const { renderResult, onClose } = renderModal({ isOpen: true })
+		const dialog = getDialog(renderResult)
+
+		fireEvent.keyDown(dialog, { key: "Escape" })
+
+		expect(dialog.open).toBe(false)
+		expect(onClose).toHaveBeenCalledTimes(1)
 	})
 })
