@@ -5,12 +5,13 @@ import {
 	updateBookingOnServer,
 } from "../services/serverAdapter"
 import type {
+	BookingCreationInfo,
 	BookingInfo,
 	HourMinute,
 	ValidationResult,
 	YearMonthDay,
 } from "../types/types"
-import { isValidForBooking } from "./validation"
+import { isValidDateFormat, isValidForBooking } from "./validation"
 
 function convertServerResponceToValidationResult(
 	response: { statusCode: 200 } | { statusCode: 404 | 409; message: string }
@@ -44,6 +45,35 @@ export function excludeBooking(
 	id: BookingInfo["id"]
 ): Array<BookingInfo> {
 	return [...bookings].filter((booking) => booking.id !== id)
+}
+
+export function createBooking(
+	data: BookingCreationInfo,
+	id?: BookingInfo["id"]
+):
+	| { errors: string[]; booking: null }
+	| { errors: null; booking: BookingInfo } {
+	const validationResult = isValidDateFormat({
+		date: data.date,
+		start: data.start,
+		end: data.end,
+	})
+
+	if (!validationResult.valid) {
+		return { errors: validationResult.errors, booking: null }
+	}
+
+	const booking: BookingInfo = {
+		id: id ?? crypto.randomUUID(),
+		date: data.date as YearMonthDay,
+		timeRange: {
+			start: data.start as HourMinute,
+			end: data.end as HourMinute,
+		},
+		title: data.title === "" ? undefined : data.title,
+	}
+
+	return { errors: null, booking }
 }
 
 export async function tryAddBooking({

@@ -1,150 +1,104 @@
 import styles from "./BookingForm.module.css"
 
-import { type ChangeEvent, useState } from "react"
-
-import { getToday, isHourMinute, isYearMonthDay } from "../../domain/date"
-import { END_TIME, START_TIME } from "../../domain/rules"
+import { getTimeAfter, getTimeBefore, getToday } from "../../domain/date"
+import {
+	END_TIME,
+	MINIMUM_BOOKING_DURATION,
+	START_TIME,
+} from "../../domain/rules"
 import { selectIsMutationPending } from "../../store/bookings"
-import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
+import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
+import { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./helpers"
+import { useBookingForm } from "./useBookingForm"
 
-type BookingFormValues = {
-	title: string
-	date: "" | YearMonthDay
-	start: "" | HourMinute
-	end: "" | HourMinute
-}
-
-const defaultValues: BookingFormValues = {
-	title: "",
-	date: "",
-	start: "",
-	end: "",
-}
-
-function toFormValues(bookingInfo?: BookingInfo): BookingFormValues {
-	return {
-		title: bookingInfo?.title ?? defaultValues.title,
-		date: bookingInfo?.date ?? defaultValues.date,
-		start: bookingInfo?.timeRange.start ?? defaultValues.start,
-		end: bookingInfo?.timeRange.end ?? defaultValues.end,
-	}
-}
-
-function isFormField(name: string): name is keyof BookingFormValues {
-	return Object.keys(defaultValues).includes(name)
-}
+const idPrefix = "booking-form-"
+export const titleTextAdd = "Add Booking"
+export const titleTextUpdate = "Update Booking"
+export const buttonTextAdd = "Add Booking"
+export const buttonTextUpdate = "Update Booking"
 
 export function BookingForm({
+	onSuccess,
+	onError,
 	bookingInfo,
-	onSubmit,
 }: {
+	onSuccess: () => void
+	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
-	onSubmit: (booking: BookingInfo) => void
 }) {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
-	const [values, setValues] = useState(() => toFormValues(bookingInfo))
-	const [sourceBooking, setSourceBooking] = useState(bookingInfo)
+	const { values, onChange, onSubmit } = useBookingForm({
+		onSuccess,
+		onError,
+		bookingInfo,
+	})
 
-	if (bookingInfo !== sourceBooking) {
-		setSourceBooking(bookingInfo)
-		setValues(toFormValues(bookingInfo))
-	}
-
-	const onChange = (event: ChangeEvent<HTMLInputElement>) => {
-		const { name, value } = event.target
-		if (!isFormField(name)) {
-			return
-		}
-
-		setValues((current) => ({
-			...current,
-			[name]: value,
-		}))
-	}
-
-	const submitBooking = () => {
-		if (
-			!isYearMonthDay(values.date) ||
-			!isHourMinute(values.start) ||
-			!isHourMinute(values.end)
-		) {
-			alert("Invalid date or time. Please check the format and try again.")
-			return
-		}
-
-		onSubmit({
-			id: bookingInfo?.id ?? crypto.randomUUID(),
-			date: values.date,
-			timeRange: {
-				start: values.start,
-				end: values.end,
-			},
-			title: values.title === "" ? undefined : values.title,
-		})
-	}
+	const isNewBooking = bookingInfo === undefined
 
 	return (
-		<form
-			className={styles.bookingForm}
-			onSubmit={(event) => {
-				event.preventDefault()
-				submitBooking()
-			}}
-		>
-			<h2>Add Booking</h2>
+		<form className={styles.bookingForm} onSubmit={onSubmit}>
+			<h2>{isNewBooking ? titleTextAdd : titleTextUpdate}</h2>
 			<div className={styles.formGroup}>
-				<label htmlFor="title">Title</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>
+					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.TITLE]}
+				</label>
 				<input
 					type="text"
-					id="title"
-					name="title"
-					value={values.title}
+					id={idPrefix + BOOKING_FORM_FIELDS.TITLE}
+					name={BOOKING_FORM_FIELDS.TITLE}
+					value={values[BOOKING_FORM_FIELDS.TITLE]}
 					onChange={onChange}
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor="date">Date</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}>
+					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.DATE]}
+				</label>
 				<input
 					type="date"
-					id="booking-date"
-					name="date"
-					value={values.date}
+					id={idPrefix + BOOKING_FORM_FIELDS.DATE}
+					name={BOOKING_FORM_FIELDS.DATE}
+					value={values[BOOKING_FORM_FIELDS.DATE]}
 					onChange={onChange}
 					min={getToday()}
 					required
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor="start">Start</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}>
+					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.START]}
+				</label>
 				<input
 					type="time"
-					id="start"
-					name="start"
-					value={values.start}
+					id={idPrefix + BOOKING_FORM_FIELDS.START}
+					name={BOOKING_FORM_FIELDS.START}
+					value={values[BOOKING_FORM_FIELDS.START]}
 					onChange={onChange}
 					min={START_TIME}
-					max={END_TIME}
+					max={getTimeBefore(END_TIME, MINIMUM_BOOKING_DURATION)}
 					required
 				/>
 			</div>
 			<div className={styles.formGroup}>
-				<label htmlFor="end">End</label>
+				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}>
+					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.END]}
+				</label>
 				<input
 					type="time"
-					id="end"
-					name="end"
-					value={values.end}
+					id={idPrefix + BOOKING_FORM_FIELDS.END}
+					name={BOOKING_FORM_FIELDS.END}
+					value={values[BOOKING_FORM_FIELDS.END]}
 					onChange={onChange}
-					min={START_TIME}
+					min={getTimeAfter(START_TIME, MINIMUM_BOOKING_DURATION)}
 					max={END_TIME}
 					required
 				/>
 			</div>
 
-			<Button onClick={submitBooking} disabled={isMutationPending}>
-				{bookingInfo ? "Update Booking" : "Add Booking"}
+			<Button type="submit" disabled={isMutationPending}>
+				{isNewBooking ? buttonTextAdd : buttonTextUpdate}
 			</Button>
 		</form>
 	)

@@ -10,7 +10,7 @@ import type {
 	ValidationResult,
 	YearMonthDay,
 } from "../types/types"
-import { getDayjs } from "./date"
+import { getDayjs, isHourMinute, isYearMonthDay } from "./date"
 import {
 	END_TIME,
 	MAXIMUM_BOOKING_DURATION,
@@ -25,6 +25,23 @@ dayjs.extend(isSameOrBefore)
 export type DateTimeRange = {
 	start: Dayjs
 	end: Dayjs
+}
+
+export function isValidDateFormat({
+	date,
+	start,
+	end,
+}: {
+	date: string
+	start: string
+	end: string
+}): ValidationResult {
+	const isValid =
+		isYearMonthDay(date) && isHourMinute(start) && isHourMinute(end)
+	if (!isValid) {
+		return { valid: false, errors: [ValidationError.WRONG_DATE_FORMAT] }
+	}
+	return { valid: true }
 }
 
 function isPastDate({
@@ -147,6 +164,7 @@ export function isValidForBooking({
 }
 
 export enum ValidationError {
+	WRONG_DATE_FORMAT = "Date format is wrong",
 	PAST_DATE = "Date is in the past",
 	PAST_TIME = "Time is in the past",
 	TIME_RANGE_INVALID = "Time range is invalid, the start time must be before the end time",

@@ -1,23 +1,25 @@
 import styles from "./Modal.module.css"
 
-import { useEffect, useRef } from "react"
+import { useLayoutEffect, useRef } from "react"
 
 import { Button } from "../Button/Button"
 
 export function Modal({
 	children,
+	testId,
 	isOpen,
 	onClose,
 }: {
 	children: React.ReactNode
+	testId?: string
 	isOpen: boolean
 	onClose: () => void
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null)
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const dialog = dialogRef.current
-		if (!dialog) {
+		if (dialog === null) {
 			return
 		}
 
@@ -30,8 +32,29 @@ export function Modal({
 		}
 	}, [isOpen])
 
+	const onDialogClose = () => {
+		if (isOpen) {
+			onClose()
+		}
+	}
+
+	const onDialogKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+		if (event.key !== "Escape") {
+			return
+		}
+
+		event.preventDefault()
+		dialogRef.current?.close()
+	}
+
 	return (
-		<dialog ref={dialogRef} className={styles.modal} onClose={onClose}>
+		<dialog
+			ref={dialogRef}
+			className={styles.modal}
+			onClose={onDialogClose}
+			onKeyDown={onDialogKeyDown}
+			data-testid={testId}
+		>
 			{children}
 			<Button
 				onClick={() => {

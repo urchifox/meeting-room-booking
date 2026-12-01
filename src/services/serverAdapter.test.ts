@@ -6,6 +6,8 @@ import {
 	updateBookingOnServer,
 } from "./serverAdapter"
 
+vi.unmock("./serverAdapter")
+
 const booking = {
 	id: "server-test",
 	date: "2026-10-28",

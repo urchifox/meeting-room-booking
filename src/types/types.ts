@@ -13,6 +13,13 @@ export type BookingInfo = {
 	title?: string
 }
 
+export type BookingCreationInfo = {
+	date: string
+	start: string
+	end: string
+	title?: string
+}
+
 export type TimeRange = {
 	start: HourMinute
 	end: HourMinute

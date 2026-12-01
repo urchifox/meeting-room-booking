@@ -155,6 +155,8 @@ export const bookingsSlice = createSlice({
 		selectIsMutationPending: isMutationPending,
 		selectActiveDate: getActiveDate,
 		selectBookingsByDay: getBookingsByDay,
+		selectBookingsForActiveDate: (state: BookingsState) =>
+			getBookingsByDay(state, state.activeDate),
 		selectBookingById: getBookingById,
 	},
 })
@@ -207,5 +209,6 @@ export const {
 	selectIsMutationPending,
 	selectActiveDate,
 	selectBookingsByDay,
+	selectBookingsForActiveDate,
 	selectBookingById,
 } = bookingsSlice.selectors

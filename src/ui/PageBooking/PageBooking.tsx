@@ -1,101 +1,94 @@
 import styles from "./PageBooking.module.css"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 
 import { getToday } from "../../domain/date"
 import {
 	BookingsStatus,
 	activateDate,
-	addBooking,
 	deleteBooking,
 	loadBookingsForDay,
 	retryLoadBookingsForDay,
 	selectActiveDate,
-	selectBookingsByDay,
+	selectBookingsForActiveDate,
 	selectIsMutationPending,
-	updateBooking,
 } from "../../store/bookings"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
+import { getErrorMessage } from "../../utils/error"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
+import { useModalWithContent } from "../hooks/useModalWithContent"
+
+export const loadingText = "Loading..."
+export const errorText = "Error loading bookings"
+export const noBookingsText = "No bookings found"
+export const activeDateLabelText = "Date"
+export const activeDateInputId = "bookings-list-date"
+export const bookingModalTestId = "booking-modal"
+export const errorModalTestId = "error-modal"
+export const buttonTextAddBooking = "Add Booking"
+export const buttonTextRetry = "Retry"
 
 export function PageBooking() {
 	const today = getToday()
 	const dispatch = useAppDispatch()
-	const date = useAppSelector(selectActiveDate)
+	const activeDate = useAppSelector(selectActiveDate)
 	const isMutationPending = useAppSelector(selectIsMutationPending)
-	const bookings = useAppSelector((state) => selectBookingsByDay(state, date))
-	const [isModalFormOpen, setIsModalFormOpen] = useState(false)
-	const [bookingInfo, setBookingInfo] = useState<BookingInfo | undefined>(
-		undefined
-	)
-	const [errorMessage, setErrorMessage] = useState("")
-	const [isErrorModalOpen, setIsErrorModalOpen] = useState(false)
+	const bookings = useAppSelector(selectBookingsForActiveDate)
+	const {
+		open: openModalForm,
+		close: closeModalForm,
+		isOpen: isModalFormOpen,
+		content: bookingInfo,
+	} = useModalWithContent<BookingInfo | undefined>(undefined)
+	const {
+		open: openErrorModal,
+		close: closeErrorModal,
+		isOpen: isErrorModalOpen,
+		content: errorMessage,
+	} = useModalWithContent<string>("")
+
+	const onError = (error: unknown) => {
+		const errorMessage = getErrorMessage(error)
+		openErrorModal(errorMessage)
+	}
 
 	const onAddClick = () => {
 		if (isMutationPending) {
 			return
 		}
-		setBookingInfo(undefined)
-		setIsModalFormOpen(true)
+		openModalForm(undefined)
 	}
 
 	const onEditClick = (booking: BookingInfo) => {
 		if (isMutationPending) {
 			return
 		}
-		setBookingInfo(booking)
-		setIsModalFormOpen(true)
-	}
-
-	const showErrorMessage = (error: unknown) => {
-		let errorMessage = "Unknown error"
-		if (Array.isArray(error)) {
-			errorMessage = error.join("\n")
-		} else if (typeof error === "string") {
-			errorMessage = error
-		} else if (
-			typeof error === "object" &&
-			error !== null &&
-			"name" in error &&
-			typeof error.name === "string"
-		) {
-			errorMessage = error.name
-		}
-		setErrorMessage(errorMessage)
-		setIsErrorModalOpen(true)
-	}
-
-	const onSubmit = (booking: BookingInfo) => {
-		if (isMutationPending) {
-			return
-		}
-		const isNewBooking = bookingInfo === undefined
-		const action = isNewBooking ? addBooking : updateBooking
-
-		dispatch(action(booking))
-			.unwrap()
-			.then(() => setIsModalFormOpen(false))
-			.catch(showErrorMessage)
+		openModalForm(booking)
 	}
 
 	const onDeleteClick = (id: string) => {
 		if (isMutationPending) {
 			return
 		}
-		dispatch(deleteBooking(id)).unwrap().catch(showErrorMessage)
+		dispatch(deleteBooking(id)).unwrap().catch(onError)
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const newDate = event.target.value ?? today
-		dispatch(activateDate(newDate as YearMonthDay))
+		const newDate = (event.target.value || today) as YearMonthDay
+		if (newDate === activeDate) {
+			return
+		}
+		dispatch(activateDate(newDate))
 	}
 
 	const onRetryClick = () => {
-		dispatch(retryLoadBookingsForDay(date)).unwrap().catch(showErrorMessage)
+		dispatch(retryLoadBookingsForDay(activeDate))
+			.unwrap()
+			.catch(() => {})
 	}
 
 	useEffect(() => {
@@ -103,53 +96,64 @@ export function PageBooking() {
 			return
 		}
 
-		const request = dispatch(loadBookingsForDay(date))
+		const request = dispatch(loadBookingsForDay(activeDate))
 		void request.unwrap().catch(() => {})
 
-		return () => {
-			request.abort()
-		}
+		return request.abort
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [date, dispatch])
+	}, [activeDate, dispatch])
 
 	return (
 		<section className={styles.pageBooking}>
 			<h1>Book a meeting room</h1>
 			<Button onClick={onAddClick} disabled={isMutationPending}>
-				Add Booking
+				{buttonTextAddBooking}
 			</Button>
+			<label htmlFor={activeDateInputId}>{activeDateLabelText}</label>
 			<input
 				type="date"
-				id="bookings-list-date"
-				name="date"
+				id={activeDateInputId}
+				name="active date"
 				min={today}
-				value={date}
+				value={activeDate}
 				onChange={onDateChange}
 			/>
 			{(bookings === null || bookings === BookingsStatus.LOADING) && (
-				<p>Loading...</p>
+				<p>{loadingText}</p>
 			)}
 			{bookings === BookingsStatus.ERROR && (
 				<>
-					<p>Error loading bookings</p>
-					<Button onClick={onRetryClick} disabled={isMutationPending}>
-						Retry
-					</Button>
+					<p>{errorText}</p>
+					<Button onClick={onRetryClick}>{buttonTextRetry}</Button>
 				</>
 			)}
-			{Array.isArray(bookings) && (
+			{Array.isArray(bookings) && bookings.length === 0 && (
+				<p>{noBookingsText}</p>
+			)}
+			{Array.isArray(bookings) && bookings.length > 0 && (
 				<BookingsList
 					bookings={bookings}
 					onDeleteClick={onDeleteClick}
 					onEditClick={onEditClick}
 				/>
 			)}
-			<Modal isOpen={isModalFormOpen} onClose={() => setIsModalFormOpen(false)}>
-				<BookingForm bookingInfo={bookingInfo} onSubmit={onSubmit} />
+			<Modal
+				isOpen={isModalFormOpen}
+				onClose={closeModalForm}
+				testId={bookingModalTestId}
+			>
+				{isModalFormOpen && (
+					<BookingForm
+						bookingInfo={bookingInfo}
+						onSuccess={closeModalForm}
+						onError={onError}
+					/>
+				)}
 			</Modal>
 			<Modal
 				isOpen={isErrorModalOpen}
-				onClose={() => setIsErrorModalOpen(false)}
+				onClose={closeErrorModal}
+				testId={errorModalTestId}
 			>
 				<p className={styles.errorMessage}>{errorMessage}</p>
 			</Modal>

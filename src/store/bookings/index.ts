@@ -6,6 +6,7 @@ export {
 	selectActiveDate,
 	selectBookingsByDay,
 	selectIsMutationPending,
+	selectBookingsForActiveDate,
 } from "./bookingsSlice"
 export {
 	addBooking,
