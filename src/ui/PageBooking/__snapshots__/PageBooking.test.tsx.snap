@@ -14,10 +14,15 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
     >
       Add Booking
     </button>
+    <label
+      for="bookings-list-date"
+    >
+      Date
+    </label>
     <input
       id="bookings-list-date"
       min="2026-11-19"
-      name="date"
+      name="active date"
       type="date"
       value="2026-11-20"
     />
@@ -97,10 +102,15 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
     >
       Add Booking
     </button>
+    <label
+      for="bookings-list-date"
+    >
+      Date
+    </label>
     <input
       id="bookings-list-date"
       min="2026-11-19"
-      name="date"
+      name="active date"
       type="date"
       value="2026-11-19"
     />
@@ -180,10 +190,15 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
     >
       Add Booking
     </button>
+    <label
+      for="bookings-list-date"
+    >
+      Date
+    </label>
     <input
       id="bookings-list-date"
       min="2026-11-19"
-      name="date"
+      name="active date"
       type="date"
       value="2026-11-19"
     />
@@ -239,10 +254,15 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
     >
       Add Booking
     </button>
+    <label
+      for="bookings-list-date"
+    >
+      Date
+    </label>
     <input
       id="bookings-list-date"
       min="2026-11-19"
-      name="date"
+      name="active date"
       type="date"
       value="2026-11-19"
     />
