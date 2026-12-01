@@ -15,8 +15,8 @@ export function Button({
 		<button
 			className={styles.button}
 			type={type}
-			onClick={onClick ?? undefined}
-			disabled={disabled ?? false}
+			onClick={onClick}
+			disabled={disabled}
 		>
 			{children}
 		</button>
