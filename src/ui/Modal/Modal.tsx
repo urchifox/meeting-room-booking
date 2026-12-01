@@ -1,6 +1,6 @@
 import styles from "./Modal.module.css"
 
-import { useEffect, useRef } from "react"
+import { useLayoutEffect, useRef } from "react"
 
 import { Button } from "../Button/Button"
 
@@ -17,7 +17,7 @@ export function Modal({
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null)
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const dialog = dialogRef.current
 		if (dialog === null) {
 			return
