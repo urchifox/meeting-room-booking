@@ -1,16 +1,49 @@
 # Meeting room booking
 
-A single-page app for booking a meeting room. This is a draft made in about 6 hours. It is built with React, TypeScript, and Vite.
+A single-page app for booking one meeting room. You pick a day, see that day's bookings, and add, edit, or delete a slot from a modal form. There is no backend: a mocked server adapter keeps bookings in memory, and they reset when the page reloads.
 
-## Architecture
+## Structure
 
-The code is split into three layers:
+```
+src/
+  types/       shared models (booking, time range, validation result)
+  domain/      booking rules, date helpers, validation, and booking use cases
+  services/    in-memory server adapter
+  store/       Redux store and the bookings feature (slice, thunks, selectors)
+  ui/          React page and components (CSS Modules)
+  test/        Vitest setup, mocks, and test helpers
+```
 
-- **domain** — booking rules, date helpers, and validation
-- **ui** — the page, booking list, form, and related components
-- **services** — a mocked server adapter that stands in for a real API
+Data flows in one direction. The page dispatches a thunk, the thunk calls a domain use case, the use case validates and then calls the server adapter, and the slice stores the result. Components read state only through selectors.
 
-The adapter keeps bookings in memory. They reset when the page is reloaded. There is no real backend.
+## Tools
+
+- **React 19** and **TypeScript** for the UI
+- **Vite** for the dev server and production build
+- **Redux Toolkit** and **React Redux** for application state
+- **dayjs** for dates and times
+- **CSS Modules** and **PostCSS** with Autoprefixer for styles
+- **Vitest**, **Testing Library**, and **happy-dom** for tests
+- **ESLint** (typescript-eslint, React Hooks) and **Prettier** for format and lint
+- **GitHub Actions** runs format, lint, typecheck, tests, and a production build on pull requests, and deploys `main` to GitHub Pages
+
+## Architectural patterns
+
+**Layered architecture.** `domain` owns the rules and does not import React or Redux. `services` is the only place that stores bookings. `store` orchestrates loading and mutations. `ui` renders state and dispatches actions.
+
+**Adapter.** `serverAdapter` stands in for an HTTP API. It returns status-style results (`200`, `404`, `409`) and copies bookings on the way in and out, so callers cannot mutate the stored records. Domain use cases (`tryAddBooking`, `tryUpdateBooking`, `tryDeleteBooking`) translate those results into a `ValidationResult`.
+
+**Redux Toolkit feature slice.** `bookingsSlice` holds the active date, bookings keyed by day, and a mutation-pending flag. Selectors live on the slice. Async work uses `createAsyncThunk`:
+
+- Loads for the same day share one in-flight promise, so a second request does not hit the adapter again.
+- Add, update, and delete are blocked with a thunk `condition` while another mutation is pending.
+- `extraReducers` matchers set and clear `isMutationPending` from those thunks.
+
+**Typed hooks.** `useAppDispatch` and `useAppSelector` are bound to `AppDispatch` and `RootState`, so components do not repeat store types.
+
+**UI composition.** `PageBooking` is the container: it selects state, loads the active day, and opens modals. `BookingsList`, `BookingItem`, `Button`, and `Modal` are presentational. Form state lives in `useBookingForm`; modal open state and payload live in `useModalWithContent`.
+
+**Validation as pure functions.** Rules (working hours 09:00–18:00, duration 30 minutes to 2 hours, no past slots, no overlap) sit in `domain/validation.ts` and return a discriminated union: `{ valid: true }` or `{ valid: false, errors }`. Dates and times are template-literal types (`YYYY-MM-DD`, `HH:mm`), checked at runtime with dayjs before they are treated as those types.
 
 ## Features
 
@@ -22,28 +55,7 @@ The adapter keeps bookings in memory. They reset when the page is reloaded. Ther
   - the slot is inside working hours, 09:00–18:00
   - the duration is between 30 minutes and 2 hours
   - the slot does not overlap another booking that day
-- A mocked server adapter for create, read, update, and delete
-
-## How I worked on it
-
-I built the app in this order:
-
-1. A basic UI
-2. Mock CRUD methods
-3. Validation logic
-4. A mock server adapter
-
-## Planned, not done
-
-These were in the plan and are not finished yet:
-
-- Add tests for UI components
-- Fix tests and refactor, especially the server adapter and the bookings module
-- Add the current date and time as initial values in the form
-- Replace the alert with a modal message (I just forgot about that...)
-- Disable buttons for past bookings
-- Check accessibility
-- Styles for errors and success messages
+- Loading and error states for a day, with a retry action
 
 ## How to run
 
@@ -62,6 +74,4 @@ Run the tests with:
 npm test
 ```
 
-## Chat with Cursor
-
-You can review the correspondence with the Cursor AI agent in [`cursorChat.md`](cursorChat.md). That file combines the exported chats in chronological order, from the first UI components through form state, TypeScript fixes, the time range change, date and time validation, and the booking modal flow.
+`npm run ready` formats the code, typechecks, and runs the test suite once. `npm run format-check` is what CI uses to verify formatting and lint without writing files.
