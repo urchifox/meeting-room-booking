@@ -1,5 +1,10 @@
 # Meeting room booking
 
+[![Tests & badges](https://github.com/urchifox/meeting-room-booking/actions/workflows/badges.yml/badge.svg?branch=main)](https://github.com/urchifox/meeting-room-booking/actions/workflows/badges.yml)
+![Tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/tests.json)
+![Coverage lines](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/lines.json)
+![Coverage branches](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/branches.json)
+
 A single-page app for booking one meeting room. You pick a day, see that day's bookings, and add, edit, or delete a slot from a modal form. There is no backend: a mocked server adapter keeps bookings in memory, and they reset when the page reloads.
 
 ## Structure
