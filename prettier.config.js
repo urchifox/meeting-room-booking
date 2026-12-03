@@ -7,6 +7,7 @@ export default {
 	arrowParens: "always",
 	semi: false,
 	singleQuote: false,
+	tailwindStylesheet: "./src/index.css",
 	importOrder: [
 		"^.+\\.css$",
 		"^.+\\.(svg|png|jpg)$",
@@ -18,6 +19,6 @@ export default {
 	importOrderGroupNamespaceSpecifiers: true,
 	plugins: [
 		"@trivago/prettier-plugin-sort-imports",
-		"prettier-plugin-tailwindcss",
+		"prettier-plugin-tailwindcss", // must be last
 	],
 }
