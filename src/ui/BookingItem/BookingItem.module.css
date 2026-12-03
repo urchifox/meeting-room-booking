@@ -1,8 +1,0 @@
-.bookingItem {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 2rem;
-	border: 1px solid #ccc;
-	padding: 0.5rem 2rem;
-}

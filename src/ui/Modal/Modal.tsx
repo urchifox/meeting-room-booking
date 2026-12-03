@@ -1,5 +1,3 @@
-import styles from "./Modal.module.css"
-
 import { useLayoutEffect, useRef } from "react"
 
 import { Button } from "../Button/Button"
@@ -50,7 +48,7 @@ export function Modal({
 	return (
 		<dialog
 			ref={dialogRef}
-			className={styles.modal}
+			className="w-80% max-w-600px m-auto p-m"
 			onClose={onDialogClose}
 			onKeyDown={onDialogKeyDown}
 			data-testid={testId}

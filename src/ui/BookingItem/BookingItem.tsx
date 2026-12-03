@@ -1,5 +1,3 @@
-import styles from "./BookingItem.module.css"
-
 import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
@@ -21,7 +19,7 @@ export function BookingItem({
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	return (
 		<li
-			className={styles.bookingItem}
+			className="flex flex-row flex-wrap items-center gap-s rounded-m border border-line bg-surface p-m"
 			data-testid={`${bookingItemTestIdPrefix}${booking.id}`}
 		>
 			{booking.title && <h2>{booking.title}</h2>}

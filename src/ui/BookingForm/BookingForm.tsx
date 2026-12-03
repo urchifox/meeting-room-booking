@@ -1,5 +1,3 @@
-import styles from "./BookingForm.module.css"
-
 import { getTimeAfter, getTimeBefore, getToday } from "../../domain/date"
 import {
 	END_TIME,
@@ -38,9 +36,9 @@ export function BookingForm({
 	const isNewBooking = bookingInfo === undefined
 
 	return (
-		<form className={styles.bookingForm} onSubmit={onSubmit}>
+		<form className="grid gap-m" onSubmit={onSubmit}>
 			<h2>{isNewBooking ? titleTextAdd : titleTextUpdate}</h2>
-			<div className={styles.formGroup}>
+			<div className="flex gap-s">
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.TITLE]}
 				</label>
@@ -52,7 +50,7 @@ export function BookingForm({
 					onChange={onChange}
 				/>
 			</div>
-			<div className={styles.formGroup}>
+			<div className="flex gap-s">
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.DATE]}
 				</label>
@@ -66,7 +64,7 @@ export function BookingForm({
 					required
 				/>
 			</div>
-			<div className={styles.formGroup}>
+			<div className="flex gap-s">
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.START]}
 				</label>
@@ -81,7 +79,7 @@ export function BookingForm({
 					required
 				/>
 			</div>
-			<div className={styles.formGroup}>
+			<div className="flex gap-s">
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.END]}
 				</label>

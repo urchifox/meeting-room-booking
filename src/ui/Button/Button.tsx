@@ -1,5 +1,3 @@
-import styles from "./Button.module.css"
-
 export function Button({
 	children,
 	onClick,
@@ -13,7 +11,7 @@ export function Button({
 }) {
 	return (
 		<button
-			className={styles.button}
+			className="rounded-m bg-accent p-s text-m font-bold text-surface"
 			type={type}
 			onClick={onClick}
 			disabled={disabled}

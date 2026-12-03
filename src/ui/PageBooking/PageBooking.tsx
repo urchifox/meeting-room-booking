@@ -1,5 +1,3 @@
-import styles from "./PageBooking.module.css"
-
 import { useEffect } from "react"
 
 import { getToday } from "../../domain/date"
@@ -104,20 +102,22 @@ export function PageBooking() {
 	}, [activeDate, dispatch])
 
 	return (
-		<section className={styles.pageBooking}>
-			<h1>Book a meeting room</h1>
+		<section className="flex min-h-dvh flex-col gap-m bg-canvas p-l text-m text-ink">
+			<h1 className="text-xl font-bold">Book a meeting room</h1>
 			<Button onClick={onAddClick} disabled={isMutationPending}>
 				{buttonTextAddBooking}
 			</Button>
-			<label htmlFor={activeDateInputId}>{activeDateLabelText}</label>
-			<input
-				type="date"
-				id={activeDateInputId}
-				name="active date"
-				min={today}
-				value={activeDate}
-				onChange={onDateChange}
-			/>
+			<div className="flex flex-row gap-s">
+				<label htmlFor={activeDateInputId}>{activeDateLabelText}</label>
+				<input
+					type="date"
+					id={activeDateInputId}
+					name="active date"
+					min={today}
+					value={activeDate}
+					onChange={onDateChange}
+				/>
+			</div>
 			{(bookings === null || bookings === BookingsStatus.LOADING) && (
 				<p>{loadingText}</p>
 			)}
@@ -155,7 +155,7 @@ export function PageBooking() {
 				onClose={closeErrorModal}
 				testId={errorModalTestId}
 			>
-				<p className={styles.errorMessage}>{errorMessage}</p>
+				<p className="whitespace-pre-line">{errorMessage}</p>
 			</Modal>
 		</section>
 	)

@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+@theme {
+	--size-7: 3.8rem;
+	--size-6: 3rem;
+	--size-5: 2.4rem;
+	--size-4: 1.9rem;
+	--size-3: 1.5rem;
+	--size-2: 1.25rem;
+	--size-1: 1rem;
+	--size-s1: 0.8rem;
+	--size-s2: 0.64rem;
+	--size-s3: 0.5rem;
+
+	--color-canvas: #fafaf7;
+	--color-surface: #ffffff;
+	--color-ink: #1f2328;
+	--color-muted: #5f6670;
+	--color-line: #eceae4;
+	--color-line-strong: #dddbd3;
+	--color-hover: #f1f0ea;
+	--color-accent: #3f6b5a;
+
+	--text-xl: var(--size-7);
+	--text-l: var(--size-3);
+	--text-m: var(--size-1);
+	--text-s: var(--size-s2);
+
+	--spacing-l: var(--size-4);
+	--spacing-m: var(--size-2);
+	--spacing-s: var(--size-s1);
+
+	--radius-m: var(--size-s2);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+*:focus-visible {
+	outline: 3px solid black;
+	outline-offset: 0.25rem;
+	border-radius: 0.15rem;
+}
+
+body {
+	margin: 0;
+
+	scrollbar-gutter: stable;
+
+	font-family: "Trebuchet MS", "sans-serif";
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
