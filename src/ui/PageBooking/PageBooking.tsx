@@ -19,6 +19,7 @@ import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
 import { getErrorMessage } from "../utils/error"
+import { Input } from "../Input/Input"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
@@ -109,7 +110,7 @@ export function PageBooking() {
 			</Button>
 			<div className="flex flex-row gap-s">
 				<label htmlFor={activeDateInputId}>{activeDateLabelText}</label>
-				<input
+				<Input
 					type="date"
 					id={activeDateInputId}
 					name="active date"

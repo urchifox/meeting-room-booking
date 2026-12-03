@@ -8,6 +8,7 @@ import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
+import { Input } from "../Input/Input"
 import { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./helpers"
 import { useBookingForm } from "./useBookingForm"
 
@@ -42,7 +43,7 @@ export function BookingForm({
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.TITLE]}
 				</label>
-				<input
+				<Input
 					type="text"
 					id={idPrefix + BOOKING_FORM_FIELDS.TITLE}
 					name={BOOKING_FORM_FIELDS.TITLE}
@@ -54,7 +55,7 @@ export function BookingForm({
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.DATE]}
 				</label>
-				<input
+				<Input
 					type="date"
 					id={idPrefix + BOOKING_FORM_FIELDS.DATE}
 					name={BOOKING_FORM_FIELDS.DATE}
@@ -68,7 +69,7 @@ export function BookingForm({
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.START]}
 				</label>
-				<input
+				<Input
 					type="time"
 					id={idPrefix + BOOKING_FORM_FIELDS.START}
 					name={BOOKING_FORM_FIELDS.START}
@@ -83,7 +84,7 @@ export function BookingForm({
 				<label htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.END]}
 				</label>
-				<input
+				<Input
 					type="time"
 					id={idPrefix + BOOKING_FORM_FIELDS.END}
 					name={BOOKING_FORM_FIELDS.END}
