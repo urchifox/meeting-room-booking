@@ -1,4 +1,6 @@
 /** @type {import("prettier").Config} */
+/** @type {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} */
+
 export default {
 	trailingComma: "es5",
 	useTabs: true,
@@ -14,5 +16,8 @@ export default {
 	importOrderSeparation: true,
 	importOrderSortSpecifiers: true,
 	importOrderGroupNamespaceSpecifiers: true,
-	plugins: ["@trivago/prettier-plugin-sort-imports"],
+	plugins: [
+		"@trivago/prettier-plugin-sort-imports",
+		"prettier-plugin-tailwindcss",
+	],
 }

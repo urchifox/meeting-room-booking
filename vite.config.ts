@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import autoprefixer from "autoprefixer"
 import dynamicImport from "vite-plugin-dynamic-import"
@@ -6,7 +7,7 @@ import { defineConfig } from "vitest/config"
 // https://vite.dev/config/
 export default defineConfig({
 	base: "/meeting-room-booking/",
-	plugins: [react(), dynamicImport()],
+	plugins: [react(), dynamicImport(), tailwindcss()],
 	build: {
 		assetsInlineLimit: 0,
 	},
