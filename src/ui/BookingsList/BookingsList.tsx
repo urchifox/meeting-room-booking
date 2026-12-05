@@ -21,5 +21,5 @@ export function BookingsList({
 		)
 	})
 
-	return <ul className="flex flex-col gap-m">{items}</ul>
+	return <ul className="mx-auto flex w-full flex-col gap-3">{items}</ul>
 }

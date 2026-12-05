@@ -1,17 +1,21 @@
+import closeIcon from "./close.svg"
+
 import { useLayoutEffect, useRef } from "react"
 
-import { Button } from "../Button/Button"
+import { ButtonWithIcon } from "../ButtonWithIcon/ButtonWithIcon"
 
 export function Modal({
 	children,
 	testId,
 	isOpen,
 	onClose,
+	title,
 }: {
 	children: React.ReactNode
 	testId?: string
 	isOpen: boolean
 	onClose: () => void
+	title?: string
 }) {
 	const dialogRef = useRef<HTMLDialogElement>(null)
 
@@ -48,19 +52,25 @@ export function Modal({
 	return (
 		<dialog
 			ref={dialogRef}
-			className="w-80% max-w-600px m-auto p-m"
+			className="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
 			onClose={onDialogClose}
 			onKeyDown={onDialogKeyDown}
 			data-testid={testId}
 		>
+			<div className="mb-5 grid grid-cols-[1fr_auto] items-center gap-3">
+				{title && (
+					<h2 className="col-1 row-1 text-l font-bold text-accent">{title}</h2>
+				)}
+				<ButtonWithIcon
+					className="col-2 row-1"
+					iconUrl={closeIcon}
+					label="Close"
+					onClick={() => {
+						dialogRef.current?.close()
+					}}
+				/>
+			</div>
 			{children}
-			<Button
-				onClick={() => {
-					dialogRef.current?.close()
-				}}
-			>
-				Close
-			</Button>
 		</dialog>
 	)
 }

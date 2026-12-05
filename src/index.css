@@ -1,16 +1,42 @@
 @import "tailwindcss";
 
+:root {
+	--_min-screen-width: 640px;
+	--_max-screen-width: 1024px;
+	--_min-text-ratio: 1.25;
+	--_max-text-ratio: 1.414;
+	--_min-text-base-size: 1rem;
+	--_max-text-base-size: 1rem;
+
+	--_progress: clamp(
+		0,
+		tan(
+			atan2(
+				100vw - var(--_min-screen-width),
+				var(--_max-screen-width) - var(--_min-screen-width)
+			)
+		),
+		1
+	);
+	--_text-ratio: calc(
+		var(--_min-text-ratio) + (var(--_max-text-ratio) - var(--_min-text-ratio)) *
+			var(--_progress)
+	);
+	--_text-base: calc(
+		var(--_min-text-base-size) +
+			(var(--_max-text-base-size) - var(--_min-text-base-size)) *
+			var(--_progress)
+	);
+
+	--_spacing-base: calc(var(--_text-base) * 0.25);
+
+	--_base-radius: calc(var(--_text-base) * 0.5);
+}
+
 @theme {
-	--size-7: 3.8rem;
-	--size-6: 3rem;
-	--size-5: 2.4rem;
-	--size-4: 1.9rem;
-	--size-3: 1.5rem;
-	--size-2: 1.25rem;
-	--size-1: 1rem;
-	--size-s1: 0.8rem;
-	--size-s2: 0.64rem;
-	--size-s3: 0.5rem;
+	--text-*: initial;
+	--radius-*: initial;
+	--color-*: initial;
 
 	--color-canvas: #fafaf7;
 	--color-surface: #ffffff;
@@ -21,16 +47,16 @@
 	--color-hover: #f1f0ea;
 	--color-accent: #3f6b5a;
 
-	--text-xl: var(--size-7);
-	--text-l: var(--size-3);
-	--text-m: var(--size-1);
-	--text-s: var(--size-s2);
+	--text-s: var(--_text-base);
+	--text-m: calc(var(--text-s) * var(--_text-ratio));
+	--text-l: calc(var(--text-m) * var(--_text-ratio));
+	--text-xl: calc(var(--text-l) * var(--_text-ratio));
 
-	--spacing-l: var(--size-4);
-	--spacing-m: var(--size-2);
-	--spacing-s: var(--size-s1);
+	--spacing: var(--_spacing-base);
 
-	--radius-m: var(--size-s2);
+	--radius-s: calc(var(--_base-radius) * 0.75);
+	--radius-m: var(--_base-radius);
+	--radius-l: calc(var(--_base-radius) * 2);
 }
 
 *,
@@ -62,4 +88,14 @@ img {
 a {
 	text-decoration: none;
 	color: inherit;
+}
+
+@utility touch-target {
+	min-height: 44px;
+	min-width: 44px;
+
+	@media (width >= theme(--breakpoint-md)) {
+		min-height: auto;
+		min-width: auto;
+	}
 }

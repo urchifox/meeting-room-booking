@@ -14,12 +14,12 @@ import {
 import type { BookingInfo, YearMonthDay } from "../../types/types"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
-import { Button } from "../Button/Button"
+import { ButtonWithText } from "../ButtonWithText/ButtonWithText"
+import { Input } from "../Input/Input"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
 import { getErrorMessage } from "../utils/error"
-import { Input } from "../Input/Input"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
@@ -103,45 +103,62 @@ export function PageBooking() {
 	}, [activeDate, dispatch])
 
 	return (
-		<section className="flex min-h-dvh flex-col gap-m bg-canvas p-l text-m text-ink">
-			<h1 className="text-xl font-bold">Book a meeting room</h1>
-			<Button onClick={onAddClick} disabled={isMutationPending}>
-				{buttonTextAddBooking}
-			</Button>
-			<div className="flex flex-row gap-s">
-				<label htmlFor={activeDateInputId}>{activeDateLabelText}</label>
-				<Input
-					type="date"
-					id={activeDateInputId}
-					name="active date"
-					min={today}
-					value={activeDate}
-					onChange={onDateChange}
-				/>
+		<section className="flex min-h-dvh flex-col gap-5 bg-canvas px-3 py-6 text-m text-ink sm:px-10 md:px-20 md:py-15">
+			<div className="mx-auto w-full max-w-200">
+				<h1 className="mb-[1em] text-xl font-bold text-balance text-accent">
+					Book a&#160;meeting room
+				</h1>
+				<div className="mx-auto mb-5 grid grid-cols-[auto_1fr] grid-rows-[auto_auto] flex-row items-center gap-3 gap-y-8 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto]">
+					<label className="text-m text-muted" htmlFor={activeDateInputId}>
+						{activeDateLabelText}
+					</label>
+					<Input
+						className="mr-auto"
+						type="date"
+						id={activeDateInputId}
+						name="active date"
+						min={today}
+						value={activeDate}
+						onChange={onDateChange}
+					/>
+					<ButtonWithText
+						className="col-span-full row-1 sm:col-3"
+						text={buttonTextAddBooking}
+						onClick={onAddClick}
+						disabled={isMutationPending}
+					/>
+				</div>
+				{(bookings === null || bookings === BookingsStatus.LOADING) && (
+					<p className="mt-10 text-l text-muted">{loadingText}</p>
+				)}
+				{bookings === BookingsStatus.ERROR && (
+					<>
+						<p className="mt-10 mb-2 text-center text-l text-muted">
+							{errorText}
+						</p>
+						<ButtonWithText
+							className="mx-auto block"
+							text={buttonTextRetry}
+							onClick={onRetryClick}
+						/>
+					</>
+				)}
+				{Array.isArray(bookings) && bookings.length === 0 && (
+					<p>{noBookingsText}</p>
+				)}
+				{Array.isArray(bookings) && bookings.length > 0 && (
+					<BookingsList
+						bookings={bookings}
+						onDeleteClick={onDeleteClick}
+						onEditClick={onEditClick}
+					/>
+				)}
 			</div>
-			{(bookings === null || bookings === BookingsStatus.LOADING) && (
-				<p>{loadingText}</p>
-			)}
-			{bookings === BookingsStatus.ERROR && (
-				<>
-					<p>{errorText}</p>
-					<Button onClick={onRetryClick}>{buttonTextRetry}</Button>
-				</>
-			)}
-			{Array.isArray(bookings) && bookings.length === 0 && (
-				<p>{noBookingsText}</p>
-			)}
-			{Array.isArray(bookings) && bookings.length > 0 && (
-				<BookingsList
-					bookings={bookings}
-					onDeleteClick={onDeleteClick}
-					onEditClick={onEditClick}
-				/>
-			)}
 			<Modal
 				isOpen={isModalFormOpen}
 				onClose={closeModalForm}
 				testId={bookingModalTestId}
+				title={bookingInfo === undefined ? "Add Booking" : "Edit Booking"}
 			>
 				{isModalFormOpen && (
 					<BookingForm
@@ -155,6 +172,7 @@ export function PageBooking() {
 				isOpen={isErrorModalOpen}
 				onClose={closeErrorModal}
 				testId={errorModalTestId}
+				title="Error"
 			>
 				<p className="whitespace-pre-line">{errorMessage}</p>
 			</Modal>

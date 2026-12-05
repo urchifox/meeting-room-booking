@@ -13,6 +13,7 @@ const seedBookings: Array<BookingInfo> = [
 		id: "2",
 		date: getToday(),
 		timeRange: { start: "11:00", end: "12:00" },
+		title: "Meeting with Jane, John and Jim, topic: Project X",
 	},
 	{
 		id: "3",
