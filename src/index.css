@@ -57,37 +57,19 @@
 	--radius-s: calc(var(--_base-radius) * 0.75);
 	--radius-m: var(--_base-radius);
 	--radius-l: calc(var(--_base-radius) * 2);
+
+	--font-sans: "Trebuchet MS", sans-serif;
 }
 
-*,
-*::before,
-*::after {
-	box-sizing: border-box;
-}
+@layer base {
+	html {
+		scrollbar-gutter: stable;
+	}
 
-*:focus-visible {
-	outline: 3px solid black;
-	outline-offset: 0.25rem;
-	border-radius: 0.15rem;
-}
-
-body {
-	margin: 0;
-
-	scrollbar-gutter: stable;
-
-	font-family: "Trebuchet MS", "sans-serif";
-}
-
-img {
-	max-width: 100%;
-	height: auto;
-	object-fit: contain;
-}
-
-a {
-	text-decoration: none;
-	color: inherit;
+	:focus-visible {
+		outline: 3px solid var(--color-accent);
+		outline-offset: 3px;
+	}
 }
 
 @utility touch-target {
