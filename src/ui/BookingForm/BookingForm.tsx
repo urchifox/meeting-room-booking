@@ -13,8 +13,6 @@ import { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./helpers"
 import { useBookingForm } from "./useBookingForm"
 
 const idPrefix = "booking-form-"
-export const titleTextAdd = "Add Booking"
-export const titleTextUpdate = "Update Booking"
 export const buttonTextAdd = "Add Booking"
 export const buttonTextUpdate = "Update Booking"
 

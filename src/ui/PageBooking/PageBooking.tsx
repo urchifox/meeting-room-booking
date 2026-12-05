@@ -30,6 +30,8 @@ export const bookingModalTestId = "booking-modal"
 export const errorModalTestId = "error-modal"
 export const buttonTextAddBooking = "Add Booking"
 export const buttonTextRetry = "Retry"
+export const modalTitleTextAdd = "Add Booking"
+export const modalTitleTextUpdate = "Edit Booking"
 
 export function PageBooking() {
 	const today = getToday()
@@ -158,7 +160,9 @@ export function PageBooking() {
 				isOpen={isModalFormOpen}
 				onClose={closeModalForm}
 				testId={bookingModalTestId}
-				title={bookingInfo === undefined ? "Add Booking" : "Edit Booking"}
+				title={
+					bookingInfo === undefined ? modalTitleTextAdd : modalTitleTextUpdate
+				}
 			>
 				{isModalFormOpen && (
 					<BookingForm

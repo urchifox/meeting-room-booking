@@ -3,17 +3,24 @@
 exports[`Modal > renders correctly 1`] = `
 <div>
   <dialog
-    class="_modal_ce8415"
+    class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
   >
+    <div
+      class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
+    >
+      <button
+        aria-label="Close"
+        class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
+        style="--icon: url(close.svg);"
+      >
+        <span
+          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+        />
+      </button>
+    </div>
     <p>
       Test content
     </p>
-    <button
-      class="_button_10dcea"
-      type="button"
-    >
-      Close
-    </button>
   </dialog>
 </div>
 `;

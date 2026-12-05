@@ -3,33 +3,47 @@
 exports[`BookingItem > renders correctly with all kinds of bookings 1`] = `
 <div>
   <li
-    class="_bookingItem_1bb126"
+    class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
     data-testid="booking-1"
   >
-    <h2>
+    <p
+      class="col-1 row-1 text-m text-muted tabular-nums"
+    >
+      <span>
+        10:00
+      </span>
+      –
+      <span>
+        11:00
+      </span>
+    </p>
+    <h2
+      class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+    >
       Morning
     </h2>
-    <p>
-      2026-11-19
-    </p>
-    <p>
-      10:00
-    </p>
-    <p>
-      11:00
-    </p>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <div
+      class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
     >
-      Edit
-    </button>
-    <button
-      class="_button_10dcea"
-      type="button"
-    >
-      Delete
-    </button>
+      <button
+        aria-label="Edit"
+        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
+        style="--icon: url(edit.svg);"
+      >
+        <span
+          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+        />
+      </button>
+      <button
+        aria-label="Delete"
+        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
+        style="--icon: url(delete.svg);"
+      >
+        <span
+          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+        />
+      </button>
+    </div>
   </li>
 </div>
 `;
@@ -37,30 +51,47 @@ exports[`BookingItem > renders correctly with all kinds of bookings 1`] = `
 exports[`BookingItem > renders correctly with all kinds of bookings 2`] = `
 <div>
   <li
-    class="_bookingItem_1bb126"
+    class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
     data-testid="booking-2"
   >
-    <p>
-      2026-11-19
-    </p>
-    <p>
-      13:00
-    </p>
-    <p>
-      14:00
-    </p>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <p
+      class="col-1 row-1 text-m text-muted tabular-nums"
     >
-      Edit
-    </button>
-    <button
-      class="_button_10dcea"
-      type="button"
+      <span>
+        13:00
+      </span>
+      –
+      <span>
+        14:00
+      </span>
+    </p>
+    <h2
+      class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 text-muted"
     >
-      Delete
-    </button>
+      No name
+    </h2>
+    <div
+      class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
+    >
+      <button
+        aria-label="Edit"
+        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
+        style="--icon: url(edit.svg);"
+      >
+        <span
+          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+        />
+      </button>
+      <button
+        aria-label="Delete"
+        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
+        style="--icon: url(delete.svg);"
+      >
+        <span
+          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+        />
+      </button>
+    </div>
   </li>
 </div>
 `;
