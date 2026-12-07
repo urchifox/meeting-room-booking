@@ -44,8 +44,17 @@
 	--color-muted: #5f6670;
 	--color-line: #eceae4;
 	--color-line-strong: #dddbd3;
-	--color-hover: #f1f0ea;
 	--color-accent: #3f6b5a;
+	--color-hover: #365C4D;
+	--color-active: #2E4F42;
+	--color-tint: #EEF3F0;
+	--color-tint-active: #E0E9E4;
+	--color-disabled: #DCE5E0;
+	--color-disabled-text: #7E8C85;
+
+	--color-danger: #B3412F;
+	--color-danger-tint: #FBEEEC;
+	--color-danger-tint-active: #F6DDD9;
 
 	--text-s: var(--_text-base);
 	--text-m: calc(var(--text-s) * var(--_text-ratio));
@@ -59,16 +68,35 @@
 	--radius-l: calc(var(--_base-radius) * 2);
 
 	--font-sans: "Trebuchet MS", sans-serif;
+
+	--default-transition-duration: 300ms;
+	--default-transition-timing-function: ease-in-out;
 }
 
 @layer base {
 	html {
 		scrollbar-gutter: stable;
+		color-scheme: light;
+	}
+
+	:focus {
+		outline: none;
 	}
 
 	:focus-visible {
 		outline: 3px solid var(--color-accent);
 		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			scroll-behavior: auto !important;
+		}
 	}
 }
 
