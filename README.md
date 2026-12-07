@@ -15,7 +15,7 @@ src/
   domain/      booking rules, date helpers, validation, and booking use cases
   services/    in-memory server adapter
   store/       Redux store and the bookings feature (slice, thunks, selectors)
-  ui/          React page and components (CSS Modules)
+  ui/          React page and components (Tailwind CSS)
   test/        Vitest setup, mocks, and test helpers
 ```
 
@@ -27,7 +27,7 @@ Data flows in one direction. The page dispatches a thunk, the thunk calls a doma
 - **Vite** for the dev server and production build
 - **Redux Toolkit** and **React Redux** for application state
 - **dayjs** for dates and times
-- **CSS Modules** and **PostCSS** with Autoprefixer for styles
+- **Tailwind CSS 4** (`@tailwindcss/vite`) for styles. The theme lives in `src/index.css`. **clsx** joins class names, and **prettier-plugin-tailwindcss** sorts them inside `clsx` and `tw`. **PostCSS** with Autoprefixer prefixes the built CSS
 - **Vitest**, **Testing Library**, and **happy-dom** for tests
 - **ESLint** (typescript-eslint, React Hooks) and **Prettier** for format and lint
 - **GitHub Actions** runs format, lint, typecheck, tests, and a production build on pull requests, and deploys `main` to GitHub Pages
