@@ -1,4 +1,3 @@
-/** @type {import("prettier").Config} */
 /** @type {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} */
 
 export default {
@@ -8,6 +7,7 @@ export default {
 	semi: false,
 	singleQuote: false,
 	tailwindStylesheet: "./src/index.css",
+	tailwindFunctions: ["tw", "clsx"],
 	importOrder: [
 		"^.+\\.css$",
 		"^.+\\.(svg|png|jpg)$",
