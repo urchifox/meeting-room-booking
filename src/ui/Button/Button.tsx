@@ -103,10 +103,7 @@ export function Button({
 			)}
 			{text !== undefined && (
 				<span
-					className={clsx(
-						styles.text,
-						"text-m font-bold transition-colors",
-					)}
+					className={clsx(styles.text, "text-m font-bold transition-colors")}
 				>
 					{text}
 				</span>

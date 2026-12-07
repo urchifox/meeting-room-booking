@@ -45,16 +45,16 @@
 	--color-line: #eceae4;
 	--color-line-strong: #dddbd3;
 	--color-accent: #3f6b5a;
-	--color-hover: #365C4D;
-	--color-active: #2E4F42;
-	--color-tint: #EEF3F0;
-	--color-tint-active: #E0E9E4;
-	--color-disabled: #DCE5E0;
-	--color-disabled-text: #7E8C85;
+	--color-hover: #365c4d;
+	--color-active: #2e4f42;
+	--color-tint: #eef3f0;
+	--color-tint-active: #e0e9e4;
+	--color-disabled: #dce5e0;
+	--color-disabled-text: #7e8c85;
 
-	--color-danger: #B3412F;
-	--color-danger-tint: #FBEEEC;
-	--color-danger-tint-active: #F6DDD9;
+	--color-danger: #b3412f;
+	--color-danger-tint: #fbeeec;
+	--color-danger-tint-active: #f6ddd9;
 
 	--text-s: var(--_text-base);
 	--text-m: calc(var(--text-s) * var(--_text-ratio));
