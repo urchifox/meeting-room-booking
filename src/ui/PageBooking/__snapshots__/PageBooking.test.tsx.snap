@@ -3,86 +3,143 @@
 exports[`PageBooking > load > loads new bookings when the date is changed 1`] = `
 <div>
   <section
-    class="_pageBooking_9ff1ef"
+    class="flex min-h-dvh flex-col gap-5 bg-canvas px-3 py-6 text-m text-ink sm:px-10 md:px-20 md:py-15"
   >
-    <h1>
-      Book a meeting room
-    </h1>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <div
+      class="mx-auto w-full max-w-200"
     >
-      Add Booking
-    </button>
-    <label
-      for="bookings-list-date"
-    >
-      Date
-    </label>
-    <input
-      id="bookings-list-date"
-      min="2026-11-19"
-      name="active date"
-      type="date"
-      value="2026-11-20"
-    />
-    <ul
-      class="_bookingsList_f0a158"
-    >
-      <li
-        class="_bookingItem_1bb126"
-        data-testid="booking-3"
+      <h1
+        class="mb-[1em] text-xl font-bold text-balance text-accent"
       >
-        <h2>
-          Evening
-        </h2>
-        <p>
-          2026-11-20
-        </p>
-        <p>
-          17:00
-        </p>
-        <p>
-          18:00
-        </p>
-        <button
-          class="_button_10dcea"
-          type="button"
+        Book a meeting room
+      </h1>
+      <div
+        class="mx-auto mb-5 grid grid-cols-[auto_1fr] grid-rows-[auto_auto] flex-row items-center gap-3 gap-y-8 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto]"
+      >
+        <label
+          class="text-m text-muted"
+          for="bookings-list-date"
         >
-          Edit
-        </button>
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          id="bookings-list-date"
+          min="2026-11-19"
+          name="active date"
+          type="date"
+          value="2026-11-20"
+        />
         <button
-          class="_button_10dcea"
-          type="button"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Delete
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
-      </li>
-    </ul>
+      </div>
+      <ul
+        class="mx-auto flex w-full flex-col gap-3"
+      >
+        <li
+          class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
+          data-testid="booking-3"
+        >
+          <p
+            class="col-1 row-1 text-m text-muted tabular-nums"
+          >
+            <span>
+              17:00
+            </span>
+            –
+            <span>
+              18:00
+            </span>
+          </p>
+          <h2
+            class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+          >
+            Evening
+          </h2>
+          <div
+            class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
+          >
+            <button
+              aria-label="Edit"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+            >
+              <span
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("edit.svg");"
+              />
+            </button>
+            <button
+              aria-label="Delete"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+            >
+              <span
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("delete.svg");"
+              />
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Add Booking
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
     </dialog>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
-      <p
-        class="_errorMessage_9ff1ef"
-      />
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Error
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
+      <p
+        class="whitespace-pre-line"
+      />
     </dialog>
   </section>
 </div>
@@ -91,86 +148,143 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
 exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`] = `
 <div>
   <section
-    class="_pageBooking_9ff1ef"
+    class="flex min-h-dvh flex-col gap-5 bg-canvas px-3 py-6 text-m text-ink sm:px-10 md:px-20 md:py-15"
   >
-    <h1>
-      Book a meeting room
-    </h1>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <div
+      class="mx-auto w-full max-w-200"
     >
-      Add Booking
-    </button>
-    <label
-      for="bookings-list-date"
-    >
-      Date
-    </label>
-    <input
-      id="bookings-list-date"
-      min="2026-11-19"
-      name="active date"
-      type="date"
-      value="2026-11-19"
-    />
-    <ul
-      class="_bookingsList_f0a158"
-    >
-      <li
-        class="_bookingItem_1bb126"
-        data-testid="booking-1"
+      <h1
+        class="mb-[1em] text-xl font-bold text-balance text-accent"
       >
-        <h2>
-          Morning
-        </h2>
-        <p>
-          2026-11-19
-        </p>
-        <p>
-          10:00
-        </p>
-        <p>
-          11:00
-        </p>
-        <button
-          class="_button_10dcea"
-          type="button"
+        Book a meeting room
+      </h1>
+      <div
+        class="mx-auto mb-5 grid grid-cols-[auto_1fr] grid-rows-[auto_auto] flex-row items-center gap-3 gap-y-8 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto]"
+      >
+        <label
+          class="text-m text-muted"
+          for="bookings-list-date"
         >
-          Edit
-        </button>
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          id="bookings-list-date"
+          min="2026-11-19"
+          name="active date"
+          type="date"
+          value="2026-11-19"
+        />
         <button
-          class="_button_10dcea"
-          type="button"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Delete
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
-      </li>
-    </ul>
+      </div>
+      <ul
+        class="mx-auto flex w-full flex-col gap-3"
+      >
+        <li
+          class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
+          data-testid="booking-1"
+        >
+          <p
+            class="col-1 row-1 text-m text-muted tabular-nums"
+          >
+            <span>
+              10:00
+            </span>
+            –
+            <span>
+              11:00
+            </span>
+          </p>
+          <h2
+            class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+          >
+            Morning
+          </h2>
+          <div
+            class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
+          >
+            <button
+              aria-label="Edit"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+            >
+              <span
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("edit.svg");"
+              />
+            </button>
+            <button
+              aria-label="Delete"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+            >
+              <span
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("delete.svg");"
+              />
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Add Booking
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
     </dialog>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
-      <p
-        class="_errorMessage_9ff1ef"
-      />
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Error
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
+      <p
+        class="whitespace-pre-line"
+      />
     </dialog>
   </section>
 </div>
@@ -179,62 +293,110 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
 exports[`PageBooking > rendering > renders correctly when error 1`] = `
 <div>
   <section
-    class="_pageBooking_9ff1ef"
+    class="flex min-h-dvh flex-col gap-5 bg-canvas px-3 py-6 text-m text-ink sm:px-10 md:px-20 md:py-15"
   >
-    <h1>
-      Book a meeting room
-    </h1>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <div
+      class="mx-auto w-full max-w-200"
     >
-      Add Booking
-    </button>
-    <label
-      for="bookings-list-date"
-    >
-      Date
-    </label>
-    <input
-      id="bookings-list-date"
-      min="2026-11-19"
-      name="active date"
-      type="date"
-      value="2026-11-19"
-    />
-    <p>
-      Error loading bookings
-    </p>
-    <button
-      class="_button_10dcea"
-      type="button"
-    >
-      Retry
-    </button>
+      <h1
+        class="mb-[1em] text-xl font-bold text-balance text-accent"
+      >
+        Book a meeting room
+      </h1>
+      <div
+        class="mx-auto mb-5 grid grid-cols-[auto_1fr] grid-rows-[auto_auto] flex-row items-center gap-3 gap-y-8 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto]"
+      >
+        <label
+          class="text-m text-muted"
+          for="bookings-list-date"
+        >
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          id="bookings-list-date"
+          min="2026-11-19"
+          name="active date"
+          type="date"
+          value="2026-11-19"
+        />
+        <button
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
+        >
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
+        </button>
+      </div>
+      <p
+        class="mt-10 mb-2 text-center text-l text-muted"
+      >
+        Error loading bookings
+      </p>
+      <button
+        class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 mx-auto"
+      >
+        <span
+          class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+        >
+          Retry
+        </span>
+      </button>
+    </div>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Add Booking
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
     </dialog>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
-      <p
-        class="_errorMessage_9ff1ef"
-      />
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Error
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
+      <p
+        class="whitespace-pre-line"
+      />
     </dialog>
   </section>
 </div>
@@ -243,56 +405,101 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
 exports[`PageBooking > rendering > renders correctly when loading 1`] = `
 <div>
   <section
-    class="_pageBooking_9ff1ef"
+    class="flex min-h-dvh flex-col gap-5 bg-canvas px-3 py-6 text-m text-ink sm:px-10 md:px-20 md:py-15"
   >
-    <h1>
-      Book a meeting room
-    </h1>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <div
+      class="mx-auto w-full max-w-200"
     >
-      Add Booking
-    </button>
-    <label
-      for="bookings-list-date"
-    >
-      Date
-    </label>
-    <input
-      id="bookings-list-date"
-      min="2026-11-19"
-      name="active date"
-      type="date"
-      value="2026-11-19"
-    />
-    <p>
-      Loading...
-    </p>
+      <h1
+        class="mb-[1em] text-xl font-bold text-balance text-accent"
+      >
+        Book a meeting room
+      </h1>
+      <div
+        class="mx-auto mb-5 grid grid-cols-[auto_1fr] grid-rows-[auto_auto] flex-row items-center gap-3 gap-y-8 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto]"
+      >
+        <label
+          class="text-m text-muted"
+          for="bookings-list-date"
+        >
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          id="bookings-list-date"
+          min="2026-11-19"
+          name="active date"
+          type="date"
+          value="2026-11-19"
+        />
+        <button
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
+        >
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
+        </button>
+      </div>
+      <p
+        class="mt-10 text-l text-muted"
+      >
+        Loading...
+      </p>
+    </div>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Add Booking
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
     </dialog>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
-      <p
-        class="_errorMessage_9ff1ef"
-      />
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Error
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
+      <p
+        class="whitespace-pre-line"
+      />
     </dialog>
   </section>
 </div>
@@ -301,56 +508,99 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
 exports[`PageBooking > rendering > renders correctly when there are no bookings 1`] = `
 <div>
   <section
-    class="_pageBooking_9ff1ef"
+    class="flex min-h-dvh flex-col gap-5 bg-canvas px-3 py-6 text-m text-ink sm:px-10 md:px-20 md:py-15"
   >
-    <h1>
-      Book a meeting room
-    </h1>
-    <button
-      class="_button_10dcea"
-      type="button"
+    <div
+      class="mx-auto w-full max-w-200"
     >
-      Add Booking
-    </button>
-    <label
-      for="bookings-list-date"
-    >
-      Date
-    </label>
-    <input
-      id="bookings-list-date"
-      min="2026-11-19"
-      name="active date"
-      type="date"
-      value="2026-11-19"
-    />
-    <p>
-      No bookings found
-    </p>
+      <h1
+        class="mb-[1em] text-xl font-bold text-balance text-accent"
+      >
+        Book a meeting room
+      </h1>
+      <div
+        class="mx-auto mb-5 grid grid-cols-[auto_1fr] grid-rows-[auto_auto] flex-row items-center gap-3 gap-y-8 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto]"
+      >
+        <label
+          class="text-m text-muted"
+          for="bookings-list-date"
+        >
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          id="bookings-list-date"
+          min="2026-11-19"
+          name="active date"
+          type="date"
+          value="2026-11-19"
+        />
+        <button
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
+        >
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
+        </button>
+      </div>
+      <p>
+        No bookings found
+      </p>
+    </div>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Add Booking
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
     </dialog>
     <dialog
-      class="_modal_ce8415"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
-      <p
-        class="_errorMessage_9ff1ef"
-      />
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
       >
-        Close
-      </button>
+        <h2
+          class="col-1 row-1 text-l font-bold text-accent"
+        >
+          Error
+        </h2>
+        <button
+          aria-label="Close"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
+          />
+        </button>
+      </div>
+      <p
+        class="whitespace-pre-line"
+      />
     </dialog>
   </section>
 </div>

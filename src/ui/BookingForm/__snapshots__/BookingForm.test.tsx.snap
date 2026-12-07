@@ -3,20 +3,19 @@
 exports[`BookingForm > renders correctly 1`] = `
 <div>
   <form
-    class="_bookingForm_1fd54b"
+    class="grid gap-5"
   >
-    <h2>
-      Add Booking
-    </h2>
     <div
-      class="_formGroup_1fd54b"
+      class="flex flex-col gap-1"
     >
       <label
+        class="text-muted"
         for="booking-form-title"
       >
         Title
       </label>
       <input
+        class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
         id="booking-form-title"
         name="title"
         type="text"
@@ -24,63 +23,77 @@ exports[`BookingForm > renders correctly 1`] = `
       />
     </div>
     <div
-      class="_formGroup_1fd54b"
+      class="grid grid-cols-[1fr_1fr] grid-rows-[auto_auto] gap-5 sm:grid-cols-[1fr_1fr_1fr] sm:grid-rows-[auto]"
     >
-      <label
-        for="booking-form-date"
+      <div
+        class="col-span-full flex flex-col gap-1 sm:col-1"
       >
-        Date
-      </label>
-      <input
-        id="booking-form-date"
-        min="2026-11-19"
-        name="date"
-        required=""
-        type="date"
-        value="2026-11-19"
-      />
-    </div>
-    <div
-      class="_formGroup_1fd54b"
-    >
-      <label
-        for="booking-form-start"
+        <label
+          class="text-muted"
+          for="booking-form-date"
+        >
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          id="booking-form-date"
+          min="2026-11-19"
+          name="date"
+          required=""
+          type="date"
+          value="2026-11-19"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-1"
       >
-        Start
-      </label>
-      <input
-        id="booking-form-start"
-        max="17:30"
-        min="09:00"
-        name="start"
-        required=""
-        type="time"
-        value=""
-      />
-    </div>
-    <div
-      class="_formGroup_1fd54b"
-    >
-      <label
-        for="booking-form-end"
+        <label
+          class="text-muted"
+          for="booking-form-start"
+        >
+          Start
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          id="booking-form-start"
+          max="17:30"
+          min="09:00"
+          name="start"
+          required=""
+          type="time"
+          value=""
+        />
+      </div>
+      <div
+        class="flex flex-col gap-1"
       >
-        End
-      </label>
-      <input
-        id="booking-form-end"
-        max="18:00"
-        min="09:30"
-        name="end"
-        required=""
-        type="time"
-        value=""
-      />
+        <label
+          class="text-muted"
+          for="booking-form-end"
+        >
+          End
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          id="booking-form-end"
+          max="18:00"
+          min="09:30"
+          name="end"
+          required=""
+          type="time"
+          value=""
+        />
+      </div>
     </div>
     <button
-      class="_button_10dcea"
+      class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3"
       type="submit"
     >
-      Add Booking
+      <span
+        class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+      >
+        Add Booking
+      </span>
     </button>
   </form>
 </div>
@@ -89,20 +102,19 @@ exports[`BookingForm > renders correctly 1`] = `
 exports[`BookingForm > renders correctly 2`] = `
 <div>
   <form
-    class="_bookingForm_1fd54b"
+    class="grid gap-5"
   >
-    <h2>
-      Update Booking
-    </h2>
     <div
-      class="_formGroup_1fd54b"
+      class="flex flex-col gap-1"
     >
       <label
+        class="text-muted"
         for="booking-form-title"
       >
         Title
       </label>
       <input
+        class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
         id="booking-form-title"
         name="title"
         type="text"
@@ -110,63 +122,77 @@ exports[`BookingForm > renders correctly 2`] = `
       />
     </div>
     <div
-      class="_formGroup_1fd54b"
+      class="grid grid-cols-[1fr_1fr] grid-rows-[auto_auto] gap-5 sm:grid-cols-[1fr_1fr_1fr] sm:grid-rows-[auto]"
     >
-      <label
-        for="booking-form-date"
+      <div
+        class="col-span-full flex flex-col gap-1 sm:col-1"
       >
-        Date
-      </label>
-      <input
-        id="booking-form-date"
-        min="2026-11-19"
-        name="date"
-        required=""
-        type="date"
-        value="2026-11-19"
-      />
-    </div>
-    <div
-      class="_formGroup_1fd54b"
-    >
-      <label
-        for="booking-form-start"
+        <label
+          class="text-muted"
+          for="booking-form-date"
+        >
+          Date
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          id="booking-form-date"
+          min="2026-11-19"
+          name="date"
+          required=""
+          type="date"
+          value="2026-11-19"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-1"
       >
-        Start
-      </label>
-      <input
-        id="booking-form-start"
-        max="17:30"
-        min="09:00"
-        name="start"
-        required=""
-        type="time"
-        value="10:00"
-      />
-    </div>
-    <div
-      class="_formGroup_1fd54b"
-    >
-      <label
-        for="booking-form-end"
+        <label
+          class="text-muted"
+          for="booking-form-start"
+        >
+          Start
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          id="booking-form-start"
+          max="17:30"
+          min="09:00"
+          name="start"
+          required=""
+          type="time"
+          value="10:00"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-1"
       >
-        End
-      </label>
-      <input
-        id="booking-form-end"
-        max="18:00"
-        min="09:30"
-        name="end"
-        required=""
-        type="time"
-        value="11:00"
-      />
+        <label
+          class="text-muted"
+          for="booking-form-end"
+        >
+          End
+        </label>
+        <input
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          id="booking-form-end"
+          max="18:00"
+          min="09:30"
+          name="end"
+          required=""
+          type="time"
+          value="11:00"
+        />
+      </div>
     </div>
     <button
-      class="_button_10dcea"
+      class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3"
       type="submit"
     >
-      Update Booking
+      <span
+        class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+      >
+        Update Booking
+      </span>
     </button>
   </form>
 </div>

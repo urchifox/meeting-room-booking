@@ -36,7 +36,7 @@ import {
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { titleTextAdd, titleTextUpdate } from "../BookingForm/BookingForm"
+import { buttonTextUpdate } from "../BookingForm/BookingForm"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
 import { bookingItemTestIdPrefix } from "../BookingItem/BookingItem"
 import {
@@ -48,6 +48,8 @@ import {
 	errorModalTestId,
 	errorText,
 	loadingText,
+	modalTitleTextAdd,
+	modalTitleTextUpdate,
 	noBookingsText,
 } from "./PageBooking"
 
@@ -250,7 +252,7 @@ describe("PageBooking", () => {
 
 			clickAddBookingButton(renderResult)
 
-			expectModalOpenWithHeading(modal, titleTextAdd)
+			expectModalOpenWithHeading(modal, modalTitleTextAdd)
 		})
 
 		it("shows default values when add is opened after an edit is closed", async () => {
@@ -275,7 +277,7 @@ describe("PageBooking", () => {
 
 			clickAddBookingButton(renderResult)
 
-			expectModalOpenWithHeading(modal, titleTextAdd)
+			expectModalOpenWithHeading(modal, modalTitleTextAdd)
 			expectBookingFormValues(modal)
 		})
 
@@ -358,7 +360,7 @@ describe("PageBooking", () => {
 			closeModalByButton(errorModal)
 			await waitForModalToClose(errorModal)
 
-			expectModalOpenWithHeading(bookingModal, titleTextAdd)
+			expectModalOpenWithHeading(bookingModal, modalTitleTextAdd)
 			for (const field of Object.values(BOOKING_FORM_FIELDS)) {
 				expect(getBookingFormInput(bookingModal, field).value).toBe(
 					values[field]
@@ -400,7 +402,7 @@ describe("PageBooking", () => {
 
 			clickEditBookingButton(renderResult, bookings[0])
 
-			expectModalOpenWithHeading(modal, titleTextUpdate)
+			expectModalOpenWithHeading(modal, modalTitleTextUpdate)
 		})
 
 		it("shows the booking values when edit is opened after an add is closed", async () => {
@@ -425,7 +427,7 @@ describe("PageBooking", () => {
 
 			clickEditBookingButton(renderResult, booking)
 
-			expectModalOpenWithHeading(modal, titleTextUpdate)
+			expectModalOpenWithHeading(modal, modalTitleTextUpdate)
 			expectBookingFormValues(modal, booking)
 		})
 
@@ -496,7 +498,7 @@ describe("PageBooking", () => {
 
 			clickEditBookingButton(renderResult, bookings[0])
 			fireEvent.click(
-				renderResult.getByRole("button", { name: titleTextUpdate })
+				renderResult.getByRole("button", { name: buttonTextUpdate })
 			)
 
 			await expectErrorModalOpen(renderResult, errors)

@@ -1,4 +1,5 @@
-import styles from "./BookingItem.module.css"
+import deleteIcon from "./delete.svg"
+import editIcon from "./edit.svg"
 
 import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
@@ -21,22 +22,36 @@ export function BookingItem({
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	return (
 		<li
-			className={styles.bookingItem}
+			className="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
 			data-testid={`${bookingItemTestIdPrefix}${booking.id}`}
 		>
-			{booking.title && <h2>{booking.title}</h2>}
-			<p>{booking.date}</p>
-			<p>{booking.timeRange.start}</p>
-			<p>{booking.timeRange.end}</p>
-			<Button onClick={() => onEditClick(booking)} disabled={isMutationPending}>
-				{buttonTextEdit}
-			</Button>
-			<Button
-				onClick={() => onDeleteClick(booking.id)}
-				disabled={isMutationPending}
+			<p className="col-1 row-1 text-m text-muted tabular-nums">
+				<span>{booking.timeRange.start}</span>–
+				<span>{booking.timeRange.end}</span>
+			</p>
+
+			<h2
+				className={`col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 ${booking.title === undefined ? "text-muted" : ""}`}
 			>
-				{buttonTextDelete}
-			</Button>
+				{booking.title ?? "No name"}
+			</h2>
+
+			<div className="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center">
+				<Button
+					iconUrl={editIcon}
+					label={buttonTextEdit}
+					onClick={() => onEditClick(booking)}
+					disabled={isMutationPending}
+					appearance="noBg"
+				/>
+				<Button
+					iconUrl={deleteIcon}
+					label={buttonTextDelete}
+					onClick={() => onDeleteClick(booking.id)}
+					disabled={isMutationPending}
+					appearance="noBg"
+				/>
+			</div>
 		</li>
 	)
 }

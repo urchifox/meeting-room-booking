@@ -1,5 +1,3 @@
-import styles from "./BookingsList.module.css"
-
 import type { BookingInfo } from "../../types/types"
 import { BookingItem } from "../BookingItem/BookingItem"
 
@@ -23,5 +21,5 @@ export function BookingsList({
 		)
 	})
 
-	return <ul className={styles.bookingsList}>{items}</ul>
+	return <ul className="mx-auto flex w-full flex-col gap-3">{items}</ul>
 }

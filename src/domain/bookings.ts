@@ -51,8 +51,7 @@ export function createBooking(
 	data: BookingCreationInfo,
 	id?: BookingInfo["id"]
 ):
-	| { errors: string[]; booking: null }
-	| { errors: null; booking: BookingInfo } {
+	{ errors: string[]; booking: null } | { errors: null; booking: BookingInfo } {
 	const validationResult = isValidDateFormat({
 		date: data.date,
 		start: data.start,

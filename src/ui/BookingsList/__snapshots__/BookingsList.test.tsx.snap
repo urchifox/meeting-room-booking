@@ -3,7 +3,7 @@
 exports[`BookingsList > renders correctly 1`] = `
 <div>
   <ul
-    class="_bookingsList_f0a158"
+    class="mx-auto flex w-full flex-col gap-3"
   />
 </div>
 `;
@@ -11,36 +11,50 @@ exports[`BookingsList > renders correctly 1`] = `
 exports[`BookingsList > renders correctly 2`] = `
 <div>
   <ul
-    class="_bookingsList_f0a158"
+    class="mx-auto flex w-full flex-col gap-3"
   >
     <li
-      class="_bookingItem_1bb126"
+      class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
       data-testid="booking-1"
     >
-      <h2>
+      <p
+        class="col-1 row-1 text-m text-muted tabular-nums"
+      >
+        <span>
+          10:00
+        </span>
+        –
+        <span>
+          11:00
+        </span>
+      </p>
+      <h2
+        class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+      >
         Morning
       </h2>
-      <p>
-        2026-11-19
-      </p>
-      <p>
-        10:00
-      </p>
-      <p>
-        11:00
-      </p>
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
       >
-        Edit
-      </button>
-      <button
-        class="_button_10dcea"
-        type="button"
-      >
-        Delete
-      </button>
+        <button
+          aria-label="Edit"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("edit.svg");"
+          />
+        </button>
+        <button
+          aria-label="Delete"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("delete.svg");"
+          />
+        </button>
+      </div>
     </li>
   </ul>
 </div>
@@ -49,94 +63,136 @@ exports[`BookingsList > renders correctly 2`] = `
 exports[`BookingsList > renders correctly 3`] = `
 <div>
   <ul
-    class="_bookingsList_f0a158"
+    class="mx-auto flex w-full flex-col gap-3"
   >
     <li
-      class="_bookingItem_1bb126"
+      class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
       data-testid="booking-1"
     >
-      <h2>
+      <p
+        class="col-1 row-1 text-m text-muted tabular-nums"
+      >
+        <span>
+          10:00
+        </span>
+        –
+        <span>
+          11:00
+        </span>
+      </p>
+      <h2
+        class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+      >
         Morning
       </h2>
-      <p>
-        2026-11-19
-      </p>
-      <p>
-        10:00
-      </p>
-      <p>
-        11:00
-      </p>
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
       >
-        Edit
-      </button>
-      <button
-        class="_button_10dcea"
-        type="button"
-      >
-        Delete
-      </button>
+        <button
+          aria-label="Edit"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("edit.svg");"
+          />
+        </button>
+        <button
+          aria-label="Delete"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("delete.svg");"
+          />
+        </button>
+      </div>
     </li>
     <li
-      class="_bookingItem_1bb126"
+      class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
       data-testid="booking-2"
     >
-      <h2>
+      <p
+        class="col-1 row-1 text-m text-muted tabular-nums"
+      >
+        <span>
+          13:00
+        </span>
+        –
+        <span>
+          14:00
+        </span>
+      </p>
+      <h2
+        class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+      >
         Lunch
       </h2>
-      <p>
-        2026-11-19
-      </p>
-      <p>
-        13:00
-      </p>
-      <p>
-        14:00
-      </p>
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
       >
-        Edit
-      </button>
-      <button
-        class="_button_10dcea"
-        type="button"
-      >
-        Delete
-      </button>
+        <button
+          aria-label="Edit"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("edit.svg");"
+          />
+        </button>
+        <button
+          aria-label="Delete"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("delete.svg");"
+          />
+        </button>
+      </div>
     </li>
     <li
-      class="_bookingItem_1bb126"
+      class="grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2 rounded-m border border-line bg-surface p-5 sm:grid-cols-[auto_1fr_auto] sm:grid-rows-[auto] sm:flex-nowrap"
       data-testid="booking-3"
     >
-      <h2>
+      <p
+        class="col-1 row-1 text-m text-muted tabular-nums"
+      >
+        <span>
+          17:00
+        </span>
+        –
+        <span>
+          18:00
+        </span>
+      </p>
+      <h2
+        class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
+      >
         Evening
       </h2>
-      <p>
-        2026-11-19
-      </p>
-      <p>
-        17:00
-      </p>
-      <p>
-        18:00
-      </p>
-      <button
-        class="_button_10dcea"
-        type="button"
+      <div
+        class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
       >
-        Edit
-      </button>
-      <button
-        class="_button_10dcea"
-        type="button"
-      >
-        Delete
-      </button>
+        <button
+          aria-label="Edit"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("edit.svg");"
+          />
+        </button>
+        <button
+          aria-label="Delete"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
+        >
+          <span
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("delete.svg");"
+          />
+        </button>
+      </div>
     </li>
   </ul>
 </div>

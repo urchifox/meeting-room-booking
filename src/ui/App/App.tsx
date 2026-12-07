@@ -1,10 +1,8 @@
-import styles from "./App.module.css"
-
 import { PageBooking } from "../PageBooking/PageBooking"
 
 export function App() {
 	return (
-		<div className={styles.app}>
+		<div className="flex min-h-dvh flex-col">
 			<PageBooking />
 		</div>
 	)
