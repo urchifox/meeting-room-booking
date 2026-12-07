@@ -3,7 +3,7 @@ import editIcon from "./edit.svg"
 
 import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
-import { ButtonWithIcon } from "../ButtonWithIcon/ButtonWithIcon"
+import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
 
 export const buttonTextDelete = "Delete"
@@ -37,17 +37,19 @@ export function BookingItem({
 			</h2>
 
 			<div className="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center">
-				<ButtonWithIcon
+				<Button
 					iconUrl={editIcon}
 					label={buttonTextEdit}
 					onClick={() => onEditClick(booking)}
 					disabled={isMutationPending}
+					appearance="noBg"
 				/>
-				<ButtonWithIcon
+				<Button
 					iconUrl={deleteIcon}
 					label={buttonTextDelete}
 					onClick={() => onDeleteClick(booking.id)}
 					disabled={isMutationPending}
+					appearance="noBg"
 				/>
 			</div>
 		</li>

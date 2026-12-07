@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import addIcon from "./add.svg"
 
 import { getToday } from "../../domain/date"
 import {
@@ -14,7 +15,7 @@ import {
 import type { BookingInfo, YearMonthDay } from "../../types/types"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
-import { ButtonWithText } from "../ButtonWithText/ButtonWithText"
+import { Button } from "../Button/Button"
 import { Input } from "../Input/Input"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
@@ -123,11 +124,13 @@ export function PageBooking() {
 						value={activeDate}
 						onChange={onDateChange}
 					/>
-					<ButtonWithText
+					<Button
 						className="col-span-full row-1 sm:col-3"
 						text={buttonTextAddBooking}
 						onClick={onAddClick}
 						disabled={isMutationPending}
+						appearance="solid"
+						iconUrl={addIcon}
 					/>
 				</div>
 				{(bookings === null || bookings === BookingsStatus.LOADING) && (
@@ -138,8 +141,9 @@ export function PageBooking() {
 						<p className="mt-10 mb-2 text-center text-l text-muted">
 							{errorText}
 						</p>
-						<ButtonWithText
+						<Button
 							className="mx-auto block"
+							appearance="solid"
 							text={buttonTextRetry}
 							onClick={onRetryClick}
 						/>

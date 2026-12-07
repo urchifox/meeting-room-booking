@@ -2,7 +2,7 @@ import closeIcon from "./close.svg"
 
 import { useLayoutEffect, useRef } from "react"
 
-import { ButtonWithIcon } from "../ButtonWithIcon/ButtonWithIcon"
+import { Button } from "../Button/Button"
 
 export function Modal({
 	children,
@@ -61,13 +61,14 @@ export function Modal({
 				{title && (
 					<h2 className="col-1 row-1 text-l font-bold text-accent">{title}</h2>
 				)}
-				<ButtonWithIcon
+				<Button
 					className="col-2 row-1"
 					iconUrl={closeIcon}
 					label="Close"
 					onClick={() => {
 						dialogRef.current?.close()
 					}}
+					appearance="noBg"
 				/>
 			</div>
 			{children}

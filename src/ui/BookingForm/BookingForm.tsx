@@ -6,7 +6,7 @@ import {
 } from "../../domain/rules"
 import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
-import { ButtonWithText } from "../ButtonWithText/ButtonWithText"
+import { Button } from "../Button/Button"
 import { Input } from "../Input/Input"
 import { useAppSelector } from "../hooks/store"
 import { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./helpers"
@@ -107,10 +107,11 @@ export function BookingForm({
 				</div>
 			</div>
 
-			<ButtonWithText
+			<Button
 				type="submit"
 				text={isNewBooking ? buttonTextAdd : buttonTextUpdate}
 				disabled={isMutationPending}
+				appearance="solid"
 			/>
 		</form>
 	)
