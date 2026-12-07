@@ -23,7 +23,7 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -31,9 +31,17 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
           value="2026-11-20"
         />
         <button
-          class="touch-target grow-0 rounded-m bg-accent px-9 py-3 text-m font-bold text-surface col-span-full row-1 sm:col-3"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Add Booking
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
       </div>
       <ul
@@ -64,20 +72,20 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
           >
             <button
               aria-label="Edit"
-              class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-              style="--icon: url(edit.svg);"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
             >
               <span
-                class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("edit.svg");"
               />
             </button>
             <button
               aria-label="Delete"
-              class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-              style="--icon: url(delete.svg);"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
             >
               <span
-                class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("delete.svg");"
               />
             </button>
           </div>
@@ -98,11 +106,11 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -121,11 +129,11 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -160,7 +168,7 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -168,9 +176,17 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
           value="2026-11-19"
         />
         <button
-          class="touch-target grow-0 rounded-m bg-accent px-9 py-3 text-m font-bold text-surface col-span-full row-1 sm:col-3"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Add Booking
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
       </div>
       <ul
@@ -201,20 +217,20 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
           >
             <button
               aria-label="Edit"
-              class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-              style="--icon: url(edit.svg);"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
             >
               <span
-                class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("edit.svg");"
               />
             </button>
             <button
               aria-label="Delete"
-              class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-              style="--icon: url(delete.svg);"
+              class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
             >
               <span
-                class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+                class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+                style="--icon: url("delete.svg");"
               />
             </button>
           </div>
@@ -235,11 +251,11 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -258,11 +274,11 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -297,7 +313,7 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -305,9 +321,17 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
           value="2026-11-19"
         />
         <button
-          class="touch-target grow-0 rounded-m bg-accent px-9 py-3 text-m font-bold text-surface col-span-full row-1 sm:col-3"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Add Booking
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
       </div>
       <p
@@ -316,9 +340,13 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
         Error loading bookings
       </p>
       <button
-        class="touch-target grow-0 rounded-m bg-accent px-9 py-3 text-m font-bold text-surface mx-auto block"
+        class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 mx-auto block"
       >
-        Retry
+        <span
+          class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+        >
+          Retry
+        </span>
       </button>
     </div>
     <dialog
@@ -335,11 +363,11 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -358,11 +386,11 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -397,7 +425,7 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -405,9 +433,17 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
           value="2026-11-19"
         />
         <button
-          class="touch-target grow-0 rounded-m bg-accent px-9 py-3 text-m font-bold text-surface col-span-full row-1 sm:col-3"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Add Booking
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
       </div>
       <p
@@ -430,11 +466,11 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -453,11 +489,11 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -492,7 +528,7 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -500,9 +536,17 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
           value="2026-11-19"
         />
         <button
-          class="touch-target grow-0 rounded-m bg-accent px-9 py-3 text-m font-bold text-surface col-span-full row-1 sm:col-3"
+          class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 col-span-full row-1 sm:col-3"
         >
-          Add Booking
+          <span
+            class="bg-surface group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-[1.3em]"
+            style="--icon: url("add.svg");"
+          />
+          <span
+            class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
+          >
+            Add Booking
+          </span>
         </button>
       </div>
       <p>
@@ -523,11 +567,11 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>
@@ -546,11 +590,11 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
         </h2>
         <button
           aria-label="Close"
-          class="relative h-8 touch-target w-8 grow-0 rounded-s   col-2 row-1 "
-          style="--icon: url(close.svg);"
+          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
         >
           <span
-            class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+            style="--icon: url("close.svg");"
           />
         </button>
       </div>

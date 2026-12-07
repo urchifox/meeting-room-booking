@@ -27,20 +27,20 @@ exports[`BookingItem > renders correctly with all kinds of bookings 1`] = `
     >
       <button
         aria-label="Edit"
-        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-        style="--icon: url(edit.svg);"
+        class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
       >
         <span
-          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+          class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+          style="--icon: url("edit.svg");"
         />
       </button>
       <button
         aria-label="Delete"
-        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-        style="--icon: url(delete.svg);"
+        class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
       >
         <span
-          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+          class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+          style="--icon: url("delete.svg");"
         />
       </button>
     </div>
@@ -75,20 +75,20 @@ exports[`BookingItem > renders correctly with all kinds of bookings 2`] = `
     >
       <button
         aria-label="Edit"
-        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-        style="--icon: url(edit.svg);"
+        class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
       >
         <span
-          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+          class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+          style="--icon: url("edit.svg");"
         />
       </button>
       <button
         aria-label="Delete"
-        class="relative h-8 touch-target w-8 grow-0 rounded-s    "
-        style="--icon: url(delete.svg);"
+        class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1"
       >
         <span
-          class="absolute inset-0 bg-accent mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content p-[4px] md:p-0"
+          class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
+          style="--icon: url("delete.svg");"
         />
       </button>
     </div>
