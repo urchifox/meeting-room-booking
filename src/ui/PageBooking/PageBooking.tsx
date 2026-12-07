@@ -143,7 +143,7 @@ export function PageBooking() {
 							{errorText}
 						</p>
 						<Button
-							className="mx-auto block"
+							className="mx-auto"
 							appearance="solid"
 							text={buttonTextRetry}
 							onClick={onRetryClick}

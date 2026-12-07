@@ -36,9 +36,9 @@ export function BookingForm({
 
 	return (
 		<form className="grid gap-5" onSubmit={onSubmit}>
-			<div className="gap-xs flex flex-col">
+			<div className="gap-1 flex flex-col">
 				<label
-					className="tes text-muted"
+					className="text-muted"
 					htmlFor={idPrefix + BOOKING_FORM_FIELDS.TITLE}
 				>
 					{bookingFormFieldLabels[BOOKING_FORM_FIELDS.TITLE]}
@@ -52,7 +52,7 @@ export function BookingForm({
 				/>
 			</div>
 			<div className="grid grid-cols-[1fr_1fr] grid-rows-[auto_auto] gap-5 sm:grid-cols-[1fr_1fr_1fr] sm:grid-rows-[auto]">
-				<div className="gap-xs col-span-full flex flex-col sm:col-1">
+				<div className="gap-1 col-span-full flex flex-col sm:col-1">
 					<label
 						className="text-muted"
 						htmlFor={idPrefix + BOOKING_FORM_FIELDS.DATE}
@@ -69,7 +69,7 @@ export function BookingForm({
 						required
 					/>
 				</div>
-				<div className="gap-xs flex flex-col">
+				<div className="gap-1 flex flex-col">
 					<label
 						className="text-muted"
 						htmlFor={idPrefix + BOOKING_FORM_FIELDS.START}
@@ -87,7 +87,7 @@ export function BookingForm({
 						required
 					/>
 				</div>
-				<div className="gap-xs flex flex-col">
+				<div className="gap-1 flex flex-col">
 					<label
 						className="text-muted"
 						htmlFor={idPrefix + BOOKING_FORM_FIELDS.END}

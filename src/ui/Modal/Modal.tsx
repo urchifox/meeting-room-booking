@@ -52,7 +52,7 @@ export function Modal({
 	return (
 		<dialog
 			ref={dialogRef}
-			className="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+			className="backdrop:bg-shadow/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
 			onClose={onDialogClose}
 			onKeyDown={onDialogKeyDown}
 			data-testid={testId}
