@@ -3,7 +3,7 @@
 exports[`Modal > renders correctly 1`] = `
 <div>
   <dialog
-    class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+    class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
   >
     <div
       class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"

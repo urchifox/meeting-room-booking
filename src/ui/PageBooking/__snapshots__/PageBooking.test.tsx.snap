@@ -93,7 +93,7 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
       </ul>
     </div>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
       <div
@@ -116,7 +116,7 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
       </div>
     </dialog>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
       <div
@@ -238,7 +238,7 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
       </ul>
     </div>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
       <div
@@ -261,7 +261,7 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
       </div>
     </dialog>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
       <div
@@ -340,7 +340,7 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
         Error loading bookings
       </p>
       <button
-        class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 mx-auto block"
+        class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 mx-auto"
       >
         <span
           class="text-surface group-disabled:text-disabled-text text-m font-bold transition-colors"
@@ -350,7 +350,7 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
       </button>
     </div>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
       <div
@@ -373,7 +373,7 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
       </div>
     </dialog>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
       <div
@@ -453,7 +453,7 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
       </p>
     </div>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
       <div
@@ -476,7 +476,7 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
       </div>
     </dialog>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
       <div
@@ -554,7 +554,7 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
       </p>
     </div>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
     >
       <div
@@ -577,7 +577,7 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
       </div>
     </dialog>
     <dialog
-      class="backdrop:bg-black/40 m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl"
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
     >
       <div

@@ -6,10 +6,10 @@ exports[`BookingForm > renders correctly 1`] = `
     class="grid gap-5"
   >
     <div
-      class="gap-xs flex flex-col"
+      class="flex flex-col gap-1"
     >
       <label
-        class="tes text-muted"
+        class="text-muted"
         for="booking-form-title"
       >
         Title
@@ -26,7 +26,7 @@ exports[`BookingForm > renders correctly 1`] = `
       class="grid grid-cols-[1fr_1fr] grid-rows-[auto_auto] gap-5 sm:grid-cols-[1fr_1fr_1fr] sm:grid-rows-[auto]"
     >
       <div
-        class="gap-xs col-span-full flex flex-col sm:col-1"
+        class="col-span-full flex flex-col gap-1 sm:col-1"
       >
         <label
           class="text-muted"
@@ -45,7 +45,7 @@ exports[`BookingForm > renders correctly 1`] = `
         />
       </div>
       <div
-        class="gap-xs flex flex-col"
+        class="flex flex-col gap-1"
       >
         <label
           class="text-muted"
@@ -65,7 +65,7 @@ exports[`BookingForm > renders correctly 1`] = `
         />
       </div>
       <div
-        class="gap-xs flex flex-col"
+        class="flex flex-col gap-1"
       >
         <label
           class="text-muted"
@@ -105,10 +105,10 @@ exports[`BookingForm > renders correctly 2`] = `
     class="grid gap-5"
   >
     <div
-      class="gap-xs flex flex-col"
+      class="flex flex-col gap-1"
     >
       <label
-        class="tes text-muted"
+        class="text-muted"
         for="booking-form-title"
       >
         Title
@@ -125,7 +125,7 @@ exports[`BookingForm > renders correctly 2`] = `
       class="grid grid-cols-[1fr_1fr] grid-rows-[auto_auto] gap-5 sm:grid-cols-[1fr_1fr_1fr] sm:grid-rows-[auto]"
     >
       <div
-        class="gap-xs col-span-full flex flex-col sm:col-1"
+        class="col-span-full flex flex-col gap-1 sm:col-1"
       >
         <label
           class="text-muted"
@@ -144,7 +144,7 @@ exports[`BookingForm > renders correctly 2`] = `
         />
       </div>
       <div
-        class="gap-xs flex flex-col"
+        class="flex flex-col gap-1"
       >
         <label
           class="text-muted"
@@ -164,7 +164,7 @@ exports[`BookingForm > renders correctly 2`] = `
         />
       </div>
       <div
-        class="gap-xs flex flex-col"
+        class="flex flex-col gap-1"
       >
         <label
           class="text-muted"
