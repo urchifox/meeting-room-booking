@@ -114,15 +114,15 @@ describe("bookings server errors", () => {
 				},
 			],
 		},
-	] satisfies Array<{ bookings: BookingInfo[]; expected: BookingInfo[] }>)(
-		"sorts bookings by start time",
-		({ bookings, expected }) => {
-			const sortedBookings = sortBookings(bookings)
+	] satisfies Array<{
+		bookings: Array<BookingInfo>
+		expected: Array<BookingInfo>
+	}>)("sorts bookings by start time", ({ bookings, expected }) => {
+		const sortedBookings = sortBookings(bookings)
 
-			expect(sortedBookings).toEqual(expected)
-			expect(sortedBookings).not.toBe(bookings)
-		}
-	)
+		expect(sortedBookings).toEqual(expected)
+		expect(sortedBookings).not.toBe(bookings)
+	})
 
 	describe("excludeBooking", () => {
 		const morning = {

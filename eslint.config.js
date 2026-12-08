@@ -36,7 +36,7 @@ export default tseslint.config([
 			"@typescript-eslint/no-floating-promises": "error",
 			"@typescript-eslint/await-thenable": "warn",
 			"@typescript-eslint/consistent-type-definitions": ["error", "type"],
-			"@typescript-eslint/array-type": "off",
+			"@typescript-eslint/array-type": ["error", { default: "generic" }],
 			"@typescript-eslint/no-unused-vars": [
 				"error",
 				{

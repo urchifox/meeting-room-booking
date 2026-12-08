@@ -51,7 +51,8 @@ export function createBooking(
 	data: BookingCreationInfo,
 	id?: BookingInfo["id"]
 ):
-	{ errors: string[]; booking: null } | { errors: null; booking: BookingInfo } {
+	| { errors: Array<string>; booking: null }
+	| { errors: null; booking: BookingInfo } {
 	const validationResult = isValidDateFormat({
 		date: data.date,
 		start: data.start,
@@ -82,7 +83,7 @@ export async function tryAddBooking({
 	currentTime,
 }: {
 	booking: BookingInfo
-	otherBookings: BookingInfo[]
+	otherBookings: Array<BookingInfo>
 	today: YearMonthDay
 	currentTime: HourMinute
 }): Promise<ValidationResult> {
@@ -109,7 +110,7 @@ export async function tryUpdateBooking({
 	currentTime,
 }: {
 	booking: BookingInfo
-	otherBookings: BookingInfo[]
+	otherBookings: Array<BookingInfo>
 	today: YearMonthDay
 	currentTime: HourMinute
 }): Promise<ValidationResult> {

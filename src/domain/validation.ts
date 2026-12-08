@@ -97,7 +97,7 @@ function isTimeRangeOverlapping({
 	otherBookings,
 }: {
 	dateTimeRange: DateTimeRange
-	otherBookings: BookingInfo[]
+	otherBookings: Array<BookingInfo>
 }): boolean {
 	const start = dateTimeRange.start
 	const end = dateTimeRange.end
@@ -127,9 +127,9 @@ export function isValidForBooking({
 	currentTime: HourMinute
 	date: YearMonthDay
 	timeRange: TimeRange
-	otherBookings: BookingInfo[]
+	otherBookings: Array<BookingInfo>
 }): ValidationResult {
-	const errors: string[] = []
+	const errors: Array<string> = []
 	const dateTimeRange = {
 		start: getDayjs({ date, time: timeRange.start }),
 		end: getDayjs({ date, time: timeRange.end }),
