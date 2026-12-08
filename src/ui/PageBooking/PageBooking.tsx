@@ -104,7 +104,7 @@ export function PageBooking(): ReactElement {
 		void request.unwrap().catch(() => {})
 
 		return request.abort
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- bookings is omitted so a completed load does not re-run this effect
 	}, [activeDate, dispatch])
 
 	return (

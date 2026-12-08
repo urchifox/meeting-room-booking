@@ -158,7 +158,7 @@ describe("bookingsSlice", () => {
 			const request = load({ promise, setDay: true })
 			const settled = request.unwrap().then(
 				() => ({ aborted: false }),
-				(error) => ({ aborted: true, error })
+				(error: unknown) => ({ aborted: true, error })
 			)
 
 			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
