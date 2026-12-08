@@ -81,7 +81,8 @@ export function PageBooking() {
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const newDate = (event.target.value || today) as YearMonthDay
+		const inputDate = event.target.value
+		const newDate = (inputDate === "" ? today : inputDate) as YearMonthDay
 		if (newDate === activeDate) {
 			return
 		}

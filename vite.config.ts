@@ -10,7 +10,7 @@ function stableTestSvgImports(): Plugin {
 		name: "stable-test-svg-imports",
 		enforce: "pre",
 		load(id) {
-			if (!process.env.VITEST) {
+			if (process.env.VITEST === undefined || process.env.VITEST === "") {
 				return null
 			}
 

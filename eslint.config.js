@@ -24,6 +24,14 @@ export default tseslint.config([
 			},
 		},
 		rules: {
+			"@typescript-eslint/strict-boolean-expressions": [
+				"error",
+				{
+					allowString: false,
+					allowNumber: false,
+					allowNullableObject: false,
+				},
+			],
 			"@typescript-eslint/no-misused-promises": "error",
 			"@typescript-eslint/no-floating-promises": "error",
 			"@typescript-eslint/await-thenable": "warn",

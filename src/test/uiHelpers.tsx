@@ -46,10 +46,10 @@ export function rerenderWrapped(
 function getContent({ ui, isStrictMode, withStore }: RenderWrappedProps) {
 	let component = ui
 
-	if (withStore) {
+	if (withStore === true) {
 		component = <Provider store={store}>{ui}</Provider>
 	}
-	if (isStrictMode) {
+	if (isStrictMode === true) {
 		component = <StrictMode>{component}</StrictMode>
 	}
 
@@ -137,7 +137,7 @@ export function fillForm({
 		})
 	}
 
-	if (submit) {
+	if (submit === true) {
 		fireEvent.click(getSubmitButton(container))
 	}
 }
