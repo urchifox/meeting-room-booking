@@ -23,7 +23,7 @@ import { BookingsStatus, BookingsThunkType } from "./types"
 
 const pendingLoads = new Map<YearMonthDay, Promise<Array<BookingInfo>>>()
 
-export function clearPendingLoads() {
+export function clearPendingLoads(): void {
 	pendingLoads.clear()
 }
 

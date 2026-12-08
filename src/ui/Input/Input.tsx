@@ -1,7 +1,10 @@
 import clsx from "clsx"
-import type { ComponentProps } from "react"
+import type { ComponentProps, ReactElement } from "react"
 
-export function Input({ className = "", ...props }: ComponentProps<"input">) {
+export function Input({
+	className = "",
+	...props
+}: ComponentProps<"input">): ReactElement {
 	return (
 		<input
 			className={clsx(

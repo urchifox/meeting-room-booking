@@ -1,6 +1,11 @@
 import { useState } from "react"
 
-export function useModalWithContent<T>(initialContent: T) {
+export function useModalWithContent<T>(initialContent: T): {
+	open: (content: T) => void
+	close: () => void
+	isOpen: boolean
+	content: T
+} {
 	const [isOpen, setIsModalOpen] = useState(false)
 	const [content, setContent] = useState(initialContent)
 

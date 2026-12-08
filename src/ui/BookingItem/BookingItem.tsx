@@ -1,6 +1,8 @@
 import deleteIcon from "./delete.svg"
 import editIcon from "./edit.svg"
 
+import type { ReactElement } from "react"
+
 import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
@@ -18,7 +20,7 @@ export function BookingItem({
 	booking: BookingInfo
 	onDeleteClick: (id: string) => void
 	onEditClick: (booking: BookingInfo) => void
-}) {
+}): ReactElement {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	return (
 		<li

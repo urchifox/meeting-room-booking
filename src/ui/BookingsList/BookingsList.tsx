@@ -1,3 +1,5 @@
+import type { ReactElement } from "react"
+
 import type { BookingInfo } from "../../types/types"
 import { BookingItem } from "../BookingItem/BookingItem"
 
@@ -9,7 +11,7 @@ export function BookingsList({
 	bookings: Array<BookingInfo>
 	onDeleteClick: (id: string) => void
 	onEditClick: (booking: BookingInfo) => void
-}) {
+}): ReactElement {
 	const items = bookings.map((booking) => {
 		return (
 			<BookingItem

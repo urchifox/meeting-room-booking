@@ -1,6 +1,6 @@
 import addIcon from "./add.svg"
 
-import { useEffect } from "react"
+import { type ReactElement, useEffect } from "react"
 
 import { getToday } from "../../domain/date"
 import {
@@ -35,7 +35,7 @@ export const buttonTextRetry = "Retry"
 export const modalTitleTextAdd = "Add Booking"
 export const modalTitleTextUpdate = "Edit Booking"
 
-export function PageBooking() {
+export function PageBooking(): ReactElement {
 	const today = getToday()
 	const dispatch = useAppDispatch()
 	const activeDate = useAppSelector(selectActiveDate)

@@ -6,7 +6,7 @@ export type MockGetBookingsProps =
 	| { promise: Promise<Array<BookingInfo>> }
 	| { error: Error }
 
-export function mockGetBookings(props: MockGetBookingsProps) {
+export function mockGetBookings(props: MockGetBookingsProps): void {
 	if ("bookings" in props) {
 		vi.mocked(getBookings).mockResolvedValueOnce(props.bookings)
 	} else if ("promise" in props) {
