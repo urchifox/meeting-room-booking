@@ -35,7 +35,10 @@ type BookingValidationCase = {
 	expectedValidationResult: ValidationResult
 }
 
-function expectBookingValidation(name: string, cases: BookingValidationCase[]) {
+function expectBookingValidation(
+	name: string,
+	cases: Array<BookingValidationCase>
+) {
 	it.each(cases)(name, ({ date, timeRange, expectedValidationResult }) => {
 		const otherBookings = bookings.filter((booking) => booking.date === date)
 

@@ -1,3 +1,5 @@
+import type { ReactElement } from "react"
+
 import { getTimeAfter, getTimeBefore, getToday } from "../../domain/date"
 import {
 	END_TIME,
@@ -24,7 +26,7 @@ export function BookingForm({
 	onSuccess: () => void
 	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
-}) {
+}): ReactElement {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
 	const { values, onChange, onSubmit } = useBookingForm({
 		onSuccess,

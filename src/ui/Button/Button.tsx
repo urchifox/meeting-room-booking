@@ -1,5 +1,5 @@
 import clsx from "clsx"
-import type { CSSProperties, ComponentProps } from "react"
+import type { CSSProperties, ComponentProps, ReactElement } from "react"
 
 type Appearance = "noBg" | "outlined" | "solid"
 
@@ -74,7 +74,7 @@ export function Button({
 	className = "",
 	appearance,
 	...props
-}: ButtonProps) {
+}: ButtonProps): ReactElement {
 	const styles = appearanceStyles[appearance]
 	const iconOnly = text === undefined
 

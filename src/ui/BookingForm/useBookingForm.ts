@@ -9,7 +9,7 @@ import {
 } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
-import { isFormField, toFormValues } from "./helpers"
+import { type BookingFormValues, isFormField, toFormValues } from "./helpers"
 
 export function useBookingForm({
 	onSuccess,
@@ -19,7 +19,11 @@ export function useBookingForm({
 	onSuccess: () => void
 	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
-}) {
+}): {
+	values: BookingFormValues
+	onChange: (event: ChangeEvent<HTMLInputElement>) => void
+	onSubmit: (event: FormEvent<HTMLFormElement>) => void
+} {
 	const dispatch = useAppDispatch()
 	const activeDate = useAppSelector(selectActiveDate)
 	const isMutationPending = useAppSelector(selectIsMutationPending)

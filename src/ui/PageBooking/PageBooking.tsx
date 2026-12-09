@@ -1,6 +1,6 @@
 import addIcon from "./add.svg"
 
-import { useEffect } from "react"
+import { type ReactElement, useEffect } from "react"
 
 import { getToday } from "../../domain/date"
 import {
@@ -35,7 +35,7 @@ export const buttonTextRetry = "Retry"
 export const modalTitleTextAdd = "Add Booking"
 export const modalTitleTextUpdate = "Edit Booking"
 
-export function PageBooking() {
+export function PageBooking(): ReactElement {
 	const today = getToday()
 	const dispatch = useAppDispatch()
 	const activeDate = useAppSelector(selectActiveDate)
@@ -81,7 +81,8 @@ export function PageBooking() {
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const newDate = (event.target.value || today) as YearMonthDay
+		const inputDate = event.target.value
+		const newDate = (inputDate === "" ? today : inputDate) as YearMonthDay
 		if (newDate === activeDate) {
 			return
 		}
@@ -103,7 +104,7 @@ export function PageBooking() {
 		void request.unwrap().catch(() => {})
 
 		return request.abort
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- bookings is omitted so a completed load does not re-run this effect
 	}, [activeDate, dispatch])
 
 	return (

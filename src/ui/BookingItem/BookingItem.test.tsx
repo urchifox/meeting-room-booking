@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { type RenderResult, act } from "@testing-library/react"
+import { act, screen } from "@testing-library/react"
 
 import { store } from "../../store"
 import { deleteBooking } from "../../store/bookings"
@@ -44,11 +44,11 @@ function renderBookingItem(
 	}
 }
 
-function getDeleteButton(renderResult: RenderResult) {
-	return renderResult.getByRole("button", { name: buttonTextDelete })
+function getDeleteButton() {
+	return screen.getByRole("button", { name: buttonTextDelete })
 }
-function getEditButton(renderResult: RenderResult) {
-	return renderResult.getByRole("button", { name: buttonTextEdit })
+function getEditButton() {
+	return screen.getByRole("button", { name: buttonTextEdit })
 }
 
 describe("BookingItem", () => {
@@ -65,9 +65,9 @@ describe("BookingItem", () => {
 	})
 
 	it("updates buttons when mutation pending changes", () => {
-		const { renderResult, booking } = renderBookingItem()
-		const deleteButton = getDeleteButton(renderResult)
-		const editButton = getEditButton(renderResult)
+		const { booking } = renderBookingItem()
+		const deleteButton = getDeleteButton()
+		const editButton = getEditButton()
 
 		expect(editButton).toBeEnabled()
 		expect(deleteButton).toBeEnabled()

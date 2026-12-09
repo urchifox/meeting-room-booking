@@ -15,7 +15,7 @@ export type AppThunk<ReturnType = void> = (
 	getState: () => RootState
 ) => ReturnType
 
-export function resetStore() {
+export function resetStore(): void {
 	clearPendingLoads()
 	store.dispatch(reset())
 }

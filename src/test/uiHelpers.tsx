@@ -27,7 +27,9 @@ type RenderWrappedProps = {
 	withStore?: boolean
 }
 
-export function renderWrapped(props: RenderWrappedProps) {
+export function renderWrapped(
+	props: RenderWrappedProps
+): ReturnType<typeof render> {
 	const content = getContent(props)
 
 	return render(content)
@@ -37,7 +39,7 @@ export function rerenderWrapped(
 	props: RenderWrappedProps & {
 		renderResult: ReturnType<typeof render>
 	}
-) {
+): void {
 	const content = getContent(props)
 
 	return props.renderResult.rerender(content)
@@ -46,10 +48,10 @@ export function rerenderWrapped(
 function getContent({ ui, isStrictMode, withStore }: RenderWrappedProps) {
 	let component = ui
 
-	if (withStore) {
+	if (withStore === true) {
 		component = <Provider store={store}>{ui}</Provider>
 	}
-	if (isStrictMode) {
+	if (isStrictMode === true) {
 		component = <StrictMode>{component}</StrictMode>
 	}
 
@@ -62,7 +64,11 @@ export function getBookingItem({
 }: {
 	renderResult: ReturnType<typeof render>
 	booking: BookingInfo
-}) {
+}): {
+	bookingItem: HTMLElement
+	deleteButton: HTMLElement
+	editButton: HTMLElement
+} {
 	const bookingItem = renderResult.getByTestId(
 		`${bookingItemTestIdPrefix}${booking.id}`
 	)
@@ -75,7 +81,7 @@ export function getBookingItem({
 export function clickEditBookingButton(
 	renderResult: ReturnType<typeof render>,
 	booking: BookingInfo
-) {
+): void {
 	const { editButton } = getBookingItem({ renderResult, booking })
 
 	fireEvent.click(editButton)
@@ -84,24 +90,24 @@ export function clickEditBookingButton(
 export function clickDeleteBookingButton(
 	renderResult: ReturnType<typeof render>,
 	booking: BookingInfo
-) {
+): void {
 	const { deleteButton } = getBookingItem({ renderResult, booking })
 
 	fireEvent.click(deleteButton)
 }
 
-export function closeModalByButton(modal: HTMLElement) {
+export function closeModalByButton(modal: HTMLElement): void {
 	fireEvent.click(within(modal).getByRole("button", { name: "Close" }))
 }
 
-export function getSubmitButton(container: HTMLElement) {
+export function getSubmitButton(container: HTMLElement): HTMLElement {
 	return within(container).getByRole("button", { name: submitButtonNameRegExp })
 }
 
 export function getBookingFormInput(
 	container: HTMLElement,
 	field: BOOKING_FORM_FIELDS
-) {
+): HTMLInputElement {
 	return within(container).getByLabelText<HTMLInputElement>(
 		bookingFormFieldLabels[field]
 	)
@@ -110,7 +116,7 @@ export function getBookingFormInput(
 export function expectBookingFormValues(
 	container: HTMLElement,
 	bookingInfo?: BookingInfo
-) {
+): void {
 	const values = toFormValues({
 		activeDate: selectActiveDate(store.getState()),
 		bookingInfo,
@@ -129,7 +135,7 @@ export function fillForm({
 	container: HTMLElement
 	values: Partial<Record<BOOKING_FORM_FIELDS, string>>
 	submit?: boolean
-}) {
+}): void {
 	for (const [field, value] of Object.entries(values)) {
 		const input = getBookingFormInput(container, field as BOOKING_FORM_FIELDS)
 		fireEvent.change(input, {
@@ -137,7 +143,7 @@ export function fillForm({
 		})
 	}
 
-	if (submit) {
+	if (submit === true) {
 		fireEvent.click(getSubmitButton(container))
 	}
 }

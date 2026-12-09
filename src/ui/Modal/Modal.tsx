@@ -1,6 +1,6 @@
 import closeIcon from "./close.svg"
 
-import { useLayoutEffect, useRef } from "react"
+import { type ReactElement, useLayoutEffect, useRef } from "react"
 
 import { Button } from "../Button/Button"
 
@@ -16,7 +16,7 @@ export function Modal({
 	isOpen: boolean
 	onClose: () => void
 	title?: string
-}) {
+}): ReactElement {
 	const dialogRef = useRef<HTMLDialogElement>(null)
 
 	useLayoutEffect(() => {
@@ -58,7 +58,7 @@ export function Modal({
 			data-testid={testId}
 		>
 			<div className="mb-5 grid grid-cols-[1fr_auto] items-center gap-3">
-				{title && (
+				{title !== undefined && title !== "" && (
 					<h2 className="col-1 row-1 text-l font-bold text-accent">{title}</h2>
 				)}
 				<Button

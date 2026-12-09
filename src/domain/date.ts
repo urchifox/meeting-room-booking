@@ -1,4 +1,4 @@
-import dayjs from "dayjs"
+import dayjs, { type Dayjs } from "dayjs"
 import customParseFormat from "dayjs/plugin/customParseFormat"
 
 import type { HourMinute, YearMonthDay } from "../types/types"
@@ -23,7 +23,7 @@ export function getDayjs({
 }: {
 	date: YearMonthDay
 	time: HourMinute
-}) {
+}): Dayjs {
 	if (!isYearMonthDay(date)) {
 		throw new Error(`Invalid date: ${date}`)
 	}

@@ -129,21 +129,21 @@ export const bookingsSlice = createSlice({
 	extraReducers: (builder) => {
 		builder
 			.addMatcher(
-				(action): action is UnknownAction =>
+				(action: UnknownAction): action is UnknownAction =>
 					isPendingAction(action) && isMutationAction(action, "pending"),
 				(state) => {
 					state.isMutationPending = true
 				}
 			)
 			.addMatcher(
-				(action): action is UnknownAction =>
+				(action: UnknownAction): action is UnknownAction =>
 					isFulfilled(action) && isMutationAction(action, "fulfilled"),
 				(state) => {
 					state.isMutationPending = false
 				}
 			)
 			.addMatcher(
-				(action): action is UnknownAction =>
+				(action: UnknownAction): action is UnknownAction =>
 					isRejected(action) && isMutationAction(action, "rejected"),
 				(state) => {
 					state.isMutationPending = false
