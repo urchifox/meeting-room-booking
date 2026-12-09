@@ -1,5 +1,6 @@
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/configs"
 import js from "@eslint/js"
+import jsxA11y from "eslint-plugin-jsx-a11y"
 import reactHooks from "eslint-plugin-react-hooks"
 import reactRefresh from "eslint-plugin-react-refresh"
 import testingLibrary from "eslint-plugin-testing-library"
@@ -28,11 +29,15 @@ export default tseslint.config([
 			tseslint.configs.recommended,
 			reactHooks.configs["recommended-latest"],
 			reactRefresh.configs.vite,
+			jsxA11y.flatConfigs.recommended,
 		],
 		languageOptions: {
 			ecmaVersion: 2020,
 			globals: globals.browser,
 			parserOptions: {
+				ecmaFeatures: {
+					jsx: true,
+				},
 				project: ["./tsconfig.app.json", "./tsconfig.node.json"],
 				tsconfigRootDir: import.meta.dirname,
 			},
@@ -120,6 +125,10 @@ export default tseslint.config([
 			eqeqeq: ["error", "always"],
 			"require-await": ["error"],
 			"no-duplicate-imports": ["warn"],
+			"jsx-a11y/label-has-associated-control": "error",
+			"jsx-a11y/control-has-associated-label": "error",
+			"jsx-a11y/prefer-tag-over-role": "error",
+			"jsx-a11y/heading-has-content": "error",
 		},
 	},
 	{
