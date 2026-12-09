@@ -130,6 +130,20 @@ export default tseslint.config([
 		},
 		rules: {
 			"vitest/no-conditional-in-test": "error",
+			"vitest/expect-expect": [
+				"error",
+				{
+					assertFunctionNames: [
+						"expect",
+						"expectState",
+						"expectActiveDate",
+						"expectBookingsOf",
+						"expectModalOpenWithHeading",
+						"expectBookingFormValues",
+						"expectErrorModalOpen",
+					],
+				},
+			],
 			"testing-library/prefer-screen-queries": "error",
 			"testing-library/no-container": "error",
 			"testing-library/no-node-access": "error",

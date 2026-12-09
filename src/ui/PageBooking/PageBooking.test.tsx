@@ -180,7 +180,9 @@ describe("PageBooking", () => {
 
 			fireEvent.click(screen.getByRole("button", { name: buttonTextRetry }))
 
-			await screen.findByText(bookingsOnMockedToday[0].title ?? "")
+			expect(
+				await screen.findByText(bookingsOnMockedToday[0].title ?? "")
+			).toBeInTheDocument()
 		})
 
 		it("keeps the retry button when the date input is cleared after a load error", async () => {
