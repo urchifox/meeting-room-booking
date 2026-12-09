@@ -151,17 +151,6 @@ export default tseslint.config([
 			"vitest/valid-title": ["error", { allowArguments: true }],
 			"vitest/no-focused-tests": "error",
 			"vitest/no-disabled-tests": "error",
-			"no-restricted-syntax": [
-				"error",
-				{
-					selector: "ForStatement",
-					message: "Do not use for statements in tests.",
-				},
-				{
-					selector: "WhileStatement",
-					message: "Do not use while statements in tests.",
-				},
-			],
 			"testing-library/prefer-screen-queries": "error",
 			"testing-library/no-container": "error",
 			"testing-library/no-node-access": "error",
