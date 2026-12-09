@@ -128,6 +128,9 @@ export default tseslint.config([
 			vitest,
 			"testing-library": testingLibrary,
 		},
+		languageOptions: {
+			globals: vitest.environments.env.globals,
+		},
 		rules: {
 			"vitest/no-conditional-in-test": "error",
 			"vitest/expect-expect": [
@@ -142,6 +145,21 @@ export default tseslint.config([
 						"expectBookingFormValues",
 						"expectErrorModalOpen",
 					],
+				},
+			],
+			"vitest/no-identical-title": "error",
+			"vitest/valid-title": ["error", { allowArguments: true }],
+			"vitest/no-focused-tests": "error",
+			"vitest/no-disabled-tests": "error",
+			"no-restricted-syntax": [
+				"error",
+				{
+					selector: "ForStatement",
+					message: "Do not use for statements in tests.",
+				},
+				{
+					selector: "WhileStatement",
+					message: "Do not use while statements in tests.",
 				},
 			],
 			"testing-library/prefer-screen-queries": "error",
