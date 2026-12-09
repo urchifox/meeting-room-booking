@@ -15,6 +15,14 @@ const booking = {
 	title: "Server test",
 } satisfies BookingInfo
 
+type AddBookingResult = Awaited<ReturnType<typeof addBookingToServer>>
+
+function expectBookingCreated(
+	created: AddBookingResult
+): asserts created is Extract<AddBookingResult, { statusCode: 200 }> {
+	expect(created.statusCode).toBe(200)
+}
+
 describe("mockServer", () => {
 	afterEach(async () => {
 		await deleteBookingFromServer(booking.id)
@@ -22,10 +30,8 @@ describe("mockServer", () => {
 
 	it("creates, reads, updates, and deletes a booking", async () => {
 		const created = await addBookingToServer(booking)
-		expect(created.statusCode).toBe(200)
-		if (created.statusCode === 200) {
-			created.body.title = "changed by caller"
-		}
+		expectBookingCreated(created)
+		created.body.title = "changed by caller"
 
 		const duplicate = await addBookingToServer(booking)
 		expect(duplicate).toEqual({
@@ -44,14 +50,14 @@ describe("mockServer", () => {
 			timeRange: { start: "17:00", end: "17:30" },
 			title: undefined,
 		})
-		expect(updated.statusCode).toBe(200)
-		if (updated.statusCode === 200) {
-			expect(updated.body).toEqual({
+		expect(updated).toEqual({
+			statusCode: 200,
+			body: {
 				id: booking.id,
 				date: "2026-10-30",
 				timeRange: { start: "17:00", end: "17:30" },
-			})
-		}
+			},
+		})
 
 		const previousDay = await getBookingsFromServer(booking.date)
 		expect(previousDay.body.some((item) => item.id === booking.id)).toBe(false)

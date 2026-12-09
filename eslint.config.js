@@ -2,6 +2,7 @@ import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/conf
 import js from "@eslint/js"
 import reactHooks from "eslint-plugin-react-hooks"
 import reactRefresh from "eslint-plugin-react-refresh"
+import vitest from "eslint-plugin-vitest"
 import { globalIgnores } from "eslint/config"
 import globals from "globals"
 import tseslint from "typescript-eslint"
@@ -118,6 +119,15 @@ export default tseslint.config([
 			eqeqeq: ["error", "always"],
 			"require-await": ["error"],
 			"no-duplicate-imports": ["warn"],
+		},
+	},
+	{
+		files: ["**/*.{test,spec}.{ts,tsx}"],
+		plugins: {
+			vitest,
+		},
+		rules: {
+			"vitest/no-conditional-in-test": "error",
 		},
 	},
 ])
