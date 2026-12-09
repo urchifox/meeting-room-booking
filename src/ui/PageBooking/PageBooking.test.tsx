@@ -1,11 +1,5 @@
 // @vitest-environment happy-dom
-import {
-	type RenderResult,
-	act,
-	fireEvent,
-	waitFor,
-	within,
-} from "@testing-library/react"
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 
 import {
 	tryAddBooking,
@@ -81,15 +75,13 @@ async function renderAndWaitBookingsLoad(bookings = bookingsOnMockedToday) {
 	const result = renderPageBooking({
 		bookings,
 	})
-	await result.renderResult.findByText(bookings[0].title ?? "")
+	await screen.findByText(bookings[0].title ?? "")
 
 	return { ...result, bookings }
 }
 
-function clickAddBookingButton(renderResult: RenderResult) {
-	fireEvent.click(
-		renderResult.getByRole("button", { name: buttonTextAddBooking })
-	)
+function clickAddBookingButton() {
+	fireEvent.click(screen.getByRole("button", { name: buttonTextAddBooking }))
 }
 
 function expectModalOpenWithHeading(modal: HTMLDialogElement, heading: string) {
@@ -105,13 +97,8 @@ async function waitForModalToClose(modal: HTMLDialogElement) {
 	})
 }
 
-async function expectErrorModalOpen(
-	renderResult: RenderResult,
-	errors: string | Array<string>
-) {
-	const errorModal = renderResult.getByTestId(
-		errorModalTestId
-	) as HTMLDialogElement
+async function expectErrorModalOpen(errors: string | Array<string>) {
+	const errorModal = screen.getByTestId<HTMLDialogElement>(errorModalTestId)
 	const messages = Array.isArray(errors) ? errors : [errors]
 
 	await waitFor(() => {
@@ -130,7 +117,7 @@ describe("PageBooking", () => {
 				promise: new Promise(() => {}),
 			})
 
-			renderResult.getByText(loadingText)
+			screen.getByText(loadingText)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
@@ -140,7 +127,7 @@ describe("PageBooking", () => {
 
 			resolve([bookingOnMorning])
 
-			await renderResult.findByText(bookingOnMorning.title ?? "")
+			await screen.findByText(bookingOnMorning.title ?? "")
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
@@ -149,7 +136,7 @@ describe("PageBooking", () => {
 				bookings: [],
 			})
 
-			await renderResult.findByText(noBookingsText)
+			await screen.findByText(noBookingsText)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
@@ -158,7 +145,7 @@ describe("PageBooking", () => {
 				error: new Error("offline"),
 			})
 
-			await renderResult.findByText(errorText)
+			await screen.findByText(errorText)
 			expect(renderResult.container).toMatchSnapshot()
 		})
 	})
@@ -173,84 +160,75 @@ describe("PageBooking", () => {
 			mockGetBookings({
 				bookings: [bookingOnOtherDate],
 			})
-			const dateInput = renderResult.getByLabelText(activeDateLabelText)
+			const dateInput = screen.getByLabelText(activeDateLabelText)
 
 			fireEvent.change(dateInput, { target: { value: mockedTomorrow } })
 
-			await renderResult.findByText(bookingOnOtherDate.title ?? "")
+			await screen.findByText(bookingOnOtherDate.title ?? "")
 			expect(renderResult.container).toMatchSnapshot()
 		})
 
 		it("reloads bookings when the retry button is clicked after a load error", async () => {
-			const { renderResult } = renderPageBooking({
+			renderPageBooking({
 				error: new Error("offline"),
 			})
 
-			await renderResult.findByText(errorText)
+			await screen.findByText(errorText)
 			mockGetBookings({
 				bookings: bookingsOnMockedToday,
 			})
 
-			fireEvent.click(
-				renderResult.getByRole("button", { name: buttonTextRetry })
-			)
+			fireEvent.click(screen.getByRole("button", { name: buttonTextRetry }))
 
-			await renderResult.findByText(bookingsOnMockedToday[0].title ?? "")
+			await screen.findByText(bookingsOnMockedToday[0].title ?? "")
 		})
 
 		it("keeps the retry button when the date input is cleared after a load error", async () => {
-			const { renderResult } = renderPageBooking({
+			renderPageBooking({
 				error: new Error("offline"),
 			})
 
-			await renderResult.findByRole("button", { name: buttonTextRetry })
+			await screen.findByRole("button", { name: buttonTextRetry })
 
-			fireEvent.change(renderResult.getByLabelText(activeDateLabelText), {
+			fireEvent.change(screen.getByLabelText(activeDateLabelText), {
 				target: { value: "" },
 			})
 
-			await renderResult.findByRole("button", { name: buttonTextRetry })
-			expect(renderResult.getByLabelText(activeDateLabelText)).toHaveValue(
+			await screen.findByRole("button", { name: buttonTextRetry })
+			expect(screen.getByLabelText(activeDateLabelText)).toHaveValue(
 				mockedToday
 			)
 		})
 
 		it("shows the retry button again when the retried load fails", async () => {
 			const { promise, reject } = createDeferred<Array<BookingInfo>>()
-			const { renderResult } = renderPageBooking({
+			renderPageBooking({
 				error: new Error("offline"),
 			})
 
-			await renderResult.findByRole("button", { name: buttonTextRetry })
+			await screen.findByRole("button", { name: buttonTextRetry })
 			mockGetBookings({ promise })
 
-			fireEvent.click(
-				renderResult.getByRole("button", { name: buttonTextRetry })
-			)
+			fireEvent.click(screen.getByRole("button", { name: buttonTextRetry }))
 
-			await renderResult.findByText(loadingText)
-			expect(
-				renderResult.queryByRole("button", { name: buttonTextRetry })
-			).toBeNull()
+			await screen.findByText(loadingText)
+			expect(screen.queryByRole("button", { name: buttonTextRetry })).toBeNull()
 
 			await act(async () => {
 				reject(new Error("still offline"))
 				await promise.catch(() => undefined)
 			})
 
-			await renderResult.findByRole("button", { name: buttonTextRetry })
-			expect(renderResult.getByText(errorText)).toBeInTheDocument()
+			await screen.findByRole("button", { name: buttonTextRetry })
+			expect(screen.getByText(errorText)).toBeInTheDocument()
 		})
 	})
 
 	describe("add", () => {
 		it("opens the add booking modal when the add booking button is clicked", async () => {
-			const { renderResult } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-
-			clickAddBookingButton(renderResult)
+			await renderAndWaitBookingsLoad()
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			clickAddBookingButton()
 
 			expectModalOpenWithHeading(modal, modalTitleTextAdd)
 		})
@@ -258,10 +236,7 @@ describe("PageBooking", () => {
 		it("shows default values when add is opened after an edit is closed", async () => {
 			const booking = bookingOnMorning
 			const { renderResult } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
 			clickEditBookingButton(renderResult, booking)
 			fillForm({
 				container: modal,
@@ -275,20 +250,18 @@ describe("PageBooking", () => {
 			closeModalByButton(modal)
 			await waitForModalToClose(modal)
 
-			clickAddBookingButton(renderResult)
+			clickAddBookingButton()
 
 			expectModalOpenWithHeading(modal, modalTitleTextAdd)
 			expectBookingFormValues(modal)
 		})
 
 		it("closes the modal and updates the list when a booking is added", async () => {
-			const { renderResult } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-			const list = renderResult.getByRole("list")
+			await renderAndWaitBookingsLoad()
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			const list = screen.getByRole("list")
 
-			clickAddBookingButton(renderResult)
+			clickAddBookingButton()
 			fillForm({
 				container: modal,
 				submit: true,
@@ -311,12 +284,10 @@ describe("PageBooking", () => {
 				valid: false,
 				errors,
 			})
-			const { renderResult } = await renderAndWaitBookingsLoad()
-			const bookingModal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-
-			clickAddBookingButton(renderResult)
+			await renderAndWaitBookingsLoad()
+			const bookingModal =
+				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			clickAddBookingButton()
 			fillForm({
 				container: bookingModal,
 				submit: true,
@@ -326,7 +297,7 @@ describe("PageBooking", () => {
 				},
 			})
 
-			await expectErrorModalOpen(renderResult, errors)
+			await expectErrorModalOpen(errors)
 		})
 
 		it("keeps the typed values in the booking dialog when a failed save is dismissed", async () => {
@@ -341,22 +312,18 @@ describe("PageBooking", () => {
 				valid: false,
 				errors,
 			})
-			const { renderResult } = await renderAndWaitBookingsLoad()
-			const bookingModal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-			const errorModal = renderResult.getByTestId(
-				errorModalTestId
-			) as HTMLDialogElement
-
-			clickAddBookingButton(renderResult)
+			await renderAndWaitBookingsLoad()
+			const bookingModal =
+				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			const errorModal = screen.getByTestId<HTMLDialogElement>(errorModalTestId)
+			clickAddBookingButton()
 			fillForm({
 				container: bookingModal,
 				submit: true,
 				values,
 			})
 
-			await expectErrorModalOpen(renderResult, errors)
+			await expectErrorModalOpen(errors)
 			closeModalByButton(errorModal)
 			await waitForModalToClose(errorModal)
 
@@ -372,7 +339,7 @@ describe("PageBooking", () => {
 			const { promise, resolve } = createDeferred<{ valid: true }>()
 			vi.mocked(tryDeleteBooking).mockReturnValueOnce(promise)
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
-			const addButton = renderResult.getByRole("button", {
+			const addButton = screen.getByRole("button", {
 				name: buttonTextAddBooking,
 			})
 
@@ -396,10 +363,7 @@ describe("PageBooking", () => {
 	describe("edit", () => {
 		it("opens the update booking modal when the edit booking button is clicked", async () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
 			clickEditBookingButton(renderResult, bookings[0])
 
 			expectModalOpenWithHeading(modal, modalTitleTextUpdate)
@@ -408,11 +372,8 @@ describe("PageBooking", () => {
 		it("shows the booking values when edit is opened after an add is closed", async () => {
 			const booking = bookingOnMorning
 			const { renderResult } = await renderAndWaitBookingsLoad()
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-
-			clickAddBookingButton(renderResult)
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			clickAddBookingButton()
 			fillForm({
 				container: modal,
 				values: {
@@ -434,10 +395,8 @@ describe("PageBooking", () => {
 		it("closes the modal and updates the list when a booking is edited", async () => {
 			const { renderResult } = await renderAndWaitBookingsLoad()
 			const updatedTitle = "Updated morning"
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-			const list = renderResult.getByRole("list")
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			const list = screen.getByRole("list")
 
 			clickEditBookingButton(renderResult, bookingOnMorning)
 			fillForm({
@@ -462,10 +421,8 @@ describe("PageBooking", () => {
 		it("removes the booking from the current list when it is edited to another date", async () => {
 			const bookings: Array<BookingInfo> = [bookingOnMorning, bookingOnLunch]
 			const { renderResult } = await renderAndWaitBookingsLoad(bookings)
-			const modal = renderResult.getByTestId(
-				bookingModalTestId
-			) as HTMLDialogElement
-			const list = renderResult.getByRole("list")
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			const list = screen.getByRole("list")
 			mockGetBookings({ bookings: [] })
 
 			clickEditBookingButton(renderResult, bookingOnMorning)
@@ -497,11 +454,9 @@ describe("PageBooking", () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
 			clickEditBookingButton(renderResult, bookings[0])
-			fireEvent.click(
-				renderResult.getByRole("button", { name: buttonTextUpdate })
-			)
+			fireEvent.click(screen.getByRole("button", { name: buttonTextUpdate }))
 
-			await expectErrorModalOpen(renderResult, errors)
+			await expectErrorModalOpen(errors)
 		})
 	})
 
@@ -514,7 +469,7 @@ describe("PageBooking", () => {
 
 			await waitFor(() => {
 				expect(
-					renderResult.queryByTestId(
+					screen.queryByTestId(
 						`${bookingItemTestIdPrefix}${bookingToDelete.id}`
 					)
 				).toBeNull()
@@ -531,7 +486,7 @@ describe("PageBooking", () => {
 
 			clickDeleteBookingButton(renderResult, bookings[0])
 
-			await expectErrorModalOpen(renderResult, errors)
+			await expectErrorModalOpen(errors)
 		})
 	})
 })

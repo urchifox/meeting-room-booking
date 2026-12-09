@@ -2,6 +2,7 @@ import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/conf
 import js from "@eslint/js"
 import reactHooks from "eslint-plugin-react-hooks"
 import reactRefresh from "eslint-plugin-react-refresh"
+import testingLibrary from "eslint-plugin-testing-library"
 import vitest from "eslint-plugin-vitest"
 import { globalIgnores } from "eslint/config"
 import globals from "globals"
@@ -125,9 +126,11 @@ export default tseslint.config([
 		files: ["**/*.{test,spec}.{ts,tsx}"],
 		plugins: {
 			vitest,
+			"testing-library": testingLibrary,
 		},
 		rules: {
 			"vitest/no-conditional-in-test": "error",
+			"testing-library/prefer-screen-queries": "error",
 		},
 	},
 ])
