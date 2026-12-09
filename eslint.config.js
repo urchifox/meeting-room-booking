@@ -131,6 +131,8 @@ export default tseslint.config([
 		rules: {
 			"vitest/no-conditional-in-test": "error",
 			"testing-library/prefer-screen-queries": "error",
+			"testing-library/no-container": "error",
+			"testing-library/no-node-access": "error",
 		},
 	},
 ])

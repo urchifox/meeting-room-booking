@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { type RenderResult, fireEvent } from "@testing-library/react"
+import { fireEvent, screen } from "@testing-library/react"
 
 import {
 	closeModalByButton,
@@ -41,8 +41,8 @@ function renderModal(
 	return { renderResult, onClose, isOpen, rerender }
 }
 
-function getDialog(renderResult: RenderResult) {
-	const dialog = renderResult.container.querySelector("dialog")
+function getDialog() {
+	const dialog = screen.getByRole("dialog", { hidden: true })
 
 	if (!(dialog instanceof HTMLDialogElement)) {
 		throw new Error("Dialog not found")
@@ -58,8 +58,8 @@ describe("Modal", () => {
 	})
 
 	it("closes when isOpen is false", () => {
-		const { renderResult, rerender, onClose } = renderModal({ isOpen: true })
-		const dialog = getDialog(renderResult)
+		const { rerender, onClose } = renderModal({ isOpen: true })
+		const dialog = getDialog()
 
 		expect(dialog.open).toBe(true)
 
@@ -70,8 +70,8 @@ describe("Modal", () => {
 	})
 
 	it("opens when isOpen is true", () => {
-		const { renderResult, rerender, onClose } = renderModal({ isOpen: false })
-		const dialog = getDialog(renderResult)
+		const { rerender, onClose } = renderModal({ isOpen: false })
+		const dialog = getDialog()
 
 		expect(dialog.open).toBe(false)
 
@@ -90,8 +90,8 @@ describe("Modal", () => {
 	})
 
 	it("calls onClose when Escape is pressed", () => {
-		const { renderResult, onClose } = renderModal({ isOpen: true })
-		const dialog = getDialog(renderResult)
+		const { onClose } = renderModal({ isOpen: true })
+		const dialog = getDialog()
 
 		fireEvent.keyDown(dialog, { key: "Escape" })
 
