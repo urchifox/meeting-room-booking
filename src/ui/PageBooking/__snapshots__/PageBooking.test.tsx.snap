@@ -95,52 +95,15 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Add Booking
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Error
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-      <p
-        class="whitespace-pre-line"
-      />
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
   </section>
 </div>
 `;
@@ -240,52 +203,15 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Add Booking
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Error
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-      <p
-        class="whitespace-pre-line"
-      />
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
   </section>
 </div>
 `;
@@ -352,52 +278,15 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Add Booking
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Error
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-      <p
-        class="whitespace-pre-line"
-      />
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
   </section>
 </div>
 `;
@@ -455,52 +344,15 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Add Booking
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Error
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-      <p
-        class="whitespace-pre-line"
-      />
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
   </section>
 </div>
 `;
@@ -556,52 +408,15 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Add Booking
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
-    >
-      <div
-        class="mb-5 grid grid-cols-[1fr_auto] items-center gap-3"
-      >
-        <h2
-          class="col-1 row-1 text-l font-bold text-accent"
-        >
-          Error
-        </h2>
-        <button
-          aria-label="Close"
-          class="bg-transparent transition-colors hover:bg-tint active:bg-tint-active disabled:bg-transparent group flex touch-target grow-0 items-center justify-center gap-2 rounded-s p-2 md:p-1 col-2 row-1"
-        >
-          <span
-            class="bg-accent group-hover:bg-hover group-active:bg-active group-disabled:bg-disabled-text mask-(--icon) mask-contain mask-center mask-no-repeat mask-origin-content shrink-0 grow-0 transition-colors size-8"
-            style="--icon: url("close.svg");"
-          />
-        </button>
-      </div>
-      <p
-        class="whitespace-pre-line"
-      />
-    </dialog>
+      inert=""
+      tabindex="-1"
+    />
   </section>
 </div>
 `;

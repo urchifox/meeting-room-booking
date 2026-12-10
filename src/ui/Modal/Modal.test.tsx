@@ -13,16 +13,18 @@ function renderModal(
 		children?: React.ReactNode
 		isOpen?: boolean
 		onClose?: () => void
+		title?: string
 	} = {}
 ) {
 	const {
 		children = <p>Test content</p>,
 		isOpen = false,
 		onClose = vi.fn(),
+		title,
 	} = props
 
 	const getUI = (isOpen: boolean) => (
-		<Modal isOpen={isOpen} onClose={onClose}>
+		<Modal isOpen={isOpen} onClose={onClose} title={title}>
 			{children}
 		</Modal>
 	)
@@ -97,5 +99,42 @@ describe("Modal", () => {
 
 		expect(dialog.open).toBe(false)
 		expect(onClose).toHaveBeenCalledTimes(1)
+	})
+
+	it("names an open dialog from its title", () => {
+		const title = "Add Booking"
+		renderModal({ isOpen: true, title })
+
+		expect(screen.getByRole("dialog", { name: title })).toBeInTheDocument()
+		expect(getDialog()).not.toHaveAttribute("inert")
+	})
+
+	it("hides a closed dialog from the accessibility tree", () => {
+		const title = "Add Booking"
+		renderModal({ isOpen: false, title })
+
+		expect(getDialog()).toHaveAttribute("inert")
+		expect(getDialog()).not.toHaveAttribute("aria-labelledby")
+		expect(
+			screen.queryByRole("heading", { name: title })
+		).not.toBeInTheDocument()
+	})
+
+	it.each([
+		<>
+			<label htmlFor="booking-title">Title</label>
+			<input id="booking-title" />
+		</>,
+		<p>Test content</p>,
+	])("focuses the dialog when opened", (children) => {
+		const { rerender } = renderModal({
+			isOpen: false,
+			title: "Add Booking",
+			children,
+		})
+
+		rerender(true)
+
+		expect(getDialog()).toHaveFocus()
 	})
 })

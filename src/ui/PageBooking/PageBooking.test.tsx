@@ -103,6 +103,7 @@ async function expectErrorModalOpen(errors: string | Array<string>) {
 
 	await waitFor(() => {
 		expect(errorModal.open).toBe(true)
+		expect(errorModal).toHaveFocus()
 		const errorParagraph = within(errorModal).getByRole("paragraph")
 		for (const error of messages) {
 			expect(errorParagraph).toHaveTextContent(error)
@@ -233,6 +234,7 @@ describe("PageBooking", () => {
 			clickAddBookingButton()
 
 			expectModalOpenWithHeading(modal, modalTitleTextAdd)
+			expect(modal).toHaveFocus()
 		})
 
 		it("shows default values when add is opened after an edit is closed", async () => {
