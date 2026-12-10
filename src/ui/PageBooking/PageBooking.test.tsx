@@ -276,7 +276,7 @@ describe("PageBooking", () => {
 
 			await waitForModalToClose(modal)
 			expect(
-				within(list).getByRole("heading", { name: bookingOnEvening.title })
+				within(list).getByText(bookingOnEvening.title ?? "")
 			).toBeInTheDocument()
 		})
 
@@ -410,14 +410,8 @@ describe("PageBooking", () => {
 			})
 
 			await waitForModalToClose(modal)
-			expect(
-				within(list).queryByRole("heading", {
-					name: bookingOnMorning.title,
-				})
-			).toBeNull()
-			expect(
-				within(list).getByRole("heading", { name: updatedTitle })
-			).toBeInTheDocument()
+			expect(within(list).queryByText(bookingOnMorning.title ?? "")).toBeNull()
+			expect(within(list).getByText(updatedTitle)).toBeInTheDocument()
 		})
 
 		it("removes the booking from the current list when it is edited to another date", async () => {
@@ -437,13 +431,9 @@ describe("PageBooking", () => {
 			})
 
 			await waitForModalToClose(modal)
+			expect(within(list).queryByText(bookingOnMorning.title ?? "")).toBeNull()
 			expect(
-				within(list).queryByRole("heading", {
-					name: bookingOnMorning.title,
-				})
-			).toBeNull()
-			expect(
-				within(list).getByRole("heading", { name: bookingOnLunch.title })
+				within(list).getByText(bookingOnLunch.title ?? "")
 			).toBeInTheDocument()
 		})
 

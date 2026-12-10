@@ -62,11 +62,11 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
               18:00
             </span>
           </p>
-          <h2
+          <p
             class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
           >
             Evening
-          </h2>
+          </p>
           <div
             class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
           >
@@ -207,11 +207,11 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
               11:00
             </span>
           </p>
-          <h2
+          <p
             class="col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 "
           >
             Morning
-          </h2>
+          </p>
           <div
             class="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center"
           >
