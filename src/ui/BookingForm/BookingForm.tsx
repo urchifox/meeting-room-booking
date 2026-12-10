@@ -23,7 +23,7 @@ export function BookingForm({
 	onError,
 	bookingInfo,
 }: {
-	onSuccess: () => void
+	onSuccess: (booking: BookingInfo) => void
 	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
 }): ReactElement {

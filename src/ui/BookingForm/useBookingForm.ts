@@ -16,7 +16,7 @@ export function useBookingForm({
 	onError,
 	bookingInfo,
 }: {
-	onSuccess: () => void
+	onSuccess: (booking: BookingInfo) => void
 	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
 }): {
@@ -68,7 +68,12 @@ export function useBookingForm({
 		const isNewBooking = bookingInfo === undefined
 		const action = isNewBooking ? addBooking : updateBooking
 
-		dispatch(action(booking)).unwrap().then(onSuccess).catch(onError)
+		dispatch(action(booking))
+			.unwrap()
+			.then(() => {
+				onSuccess(booking)
+			})
+			.catch(onError)
 	}
 
 	return {

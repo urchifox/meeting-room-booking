@@ -16,7 +16,7 @@ import { BookingsList } from "./BookingsList"
 function renderBookingsList(
 	props: {
 		bookings?: Array<BookingInfo>
-		onDeleteClick?: (id: string) => void
+		onDeleteClick?: (booking: BookingInfo) => void
 		onEditClick?: (booking: BookingInfo) => void
 	} = {}
 ) {
@@ -66,7 +66,7 @@ describe("BookingsList", () => {
 		clickDeleteBookingButton(renderResult, testedBooking)
 		clickEditBookingButton(renderResult, testedBooking)
 
-		expect(onDeleteClick).toHaveBeenCalledWith(testedBooking.id)
+		expect(onDeleteClick).toHaveBeenCalledWith(testedBooking)
 		expect(onEditClick).toHaveBeenCalledWith(testedBooking)
 	})
 })

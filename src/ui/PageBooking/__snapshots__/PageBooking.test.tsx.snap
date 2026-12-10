@@ -44,6 +44,11 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
           </span>
         </button>
       </div>
+      <output
+        aria-live="polite"
+        class="sr-only"
+        role="status"
+      />
       <ul
         class="mx-auto flex w-full flex-col gap-3"
       >
@@ -152,6 +157,11 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
           </span>
         </button>
       </div>
+      <output
+        aria-live="polite"
+        class="sr-only"
+        role="status"
+      />
       <ul
         class="mx-auto flex w-full flex-col gap-3"
       >
@@ -274,6 +284,11 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
           Retry
         </span>
       </button>
+      <output
+        aria-live="polite"
+        class="sr-only"
+        role="status"
+      />
     </div>
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
@@ -340,6 +355,11 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
       >
         Loading...
       </p>
+      <output
+        aria-live="polite"
+        class="sr-only"
+        role="status"
+      />
     </div>
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
@@ -401,6 +421,11 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
           </span>
         </button>
       </div>
+      <output
+        aria-live="polite"
+        class="sr-only"
+        role="status"
+      />
       <p>
         No bookings found
       </p>

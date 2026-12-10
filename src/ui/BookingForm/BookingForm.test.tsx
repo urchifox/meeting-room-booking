@@ -17,7 +17,7 @@ import { BOOKING_FORM_FIELDS } from "./helpers"
 function renderBookingForm(
 	props: {
 		bookingInfo?: BookingInfo
-		onSuccess?: () => void
+		onSuccess?: (booking: BookingInfo) => void
 		onError?: (error: unknown) => void
 	} = {}
 ) {

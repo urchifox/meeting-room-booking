@@ -18,7 +18,7 @@ export function BookingItem({
 	onEditClick,
 }: {
 	booking: BookingInfo
-	onDeleteClick: (id: string) => void
+	onDeleteClick: (booking: BookingInfo) => void
 	onEditClick: (booking: BookingInfo) => void
 }): ReactElement {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
@@ -49,7 +49,7 @@ export function BookingItem({
 				<Button
 					iconUrl={deleteIcon}
 					label={buttonTextDelete}
-					onClick={() => onDeleteClick(booking.id)}
+					onClick={() => onDeleteClick(booking)}
 					disabled={isMutationPending}
 					appearance="noBg"
 				/>

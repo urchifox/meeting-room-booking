@@ -22,6 +22,7 @@ import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
 import { getErrorMessage } from "../utils/error"
+import { BookingChangeType, useListAnnouncement } from "./useListAnnouncement"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
@@ -53,6 +54,7 @@ export function PageBooking(): ReactElement {
 		isOpen: isErrorModalOpen,
 		content: errorMessage,
 	} = useModalWithContent<string>("")
+	const { listAnnouncement, announceBookingChange } = useListAnnouncement()
 
 	const onError = (error: unknown) => {
 		const errorMessage = getErrorMessage(error)
@@ -73,11 +75,25 @@ export function PageBooking(): ReactElement {
 		openModalForm(booking)
 	}
 
-	const onDeleteClick = (id: string) => {
+	const onFormSuccess = (booking: BookingInfo) => {
+		const change =
+			bookingInfo === undefined
+				? BookingChangeType.ADDED
+				: BookingChangeType.UPDATED
+		announceBookingChange({ change, booking })
+		closeModalForm()
+	}
+
+	const onDeleteClick = (booking: BookingInfo) => {
 		if (isMutationPending) {
 			return
 		}
-		dispatch(deleteBooking(id)).unwrap().catch(onError)
+		dispatch(deleteBooking(booking.id))
+			.unwrap()
+			.then(() => {
+				announceBookingChange({ change: BookingChangeType.REMOVED, booking })
+			})
+			.catch(onError)
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -86,6 +102,7 @@ export function PageBooking(): ReactElement {
 		if (newDate === activeDate) {
 			return
 		}
+		announceBookingChange()
 		dispatch(activateDate(newDate))
 	}
 
@@ -151,6 +168,10 @@ export function PageBooking(): ReactElement {
 						/>
 					</>
 				)}
+				{/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- status is the polite live region for list updates */}
+				<output className="sr-only" role="status" aria-live="polite">
+					{listAnnouncement}
+				</output>
 				{Array.isArray(bookings) && bookings.length === 0 && (
 					<p>{noBookingsText}</p>
 				)}
@@ -173,7 +194,7 @@ export function PageBooking(): ReactElement {
 				{isModalFormOpen && (
 					<BookingForm
 						bookingInfo={bookingInfo}
-						onSuccess={closeModalForm}
+						onSuccess={onFormSuccess}
 						onError={onError}
 					/>
 				)}
