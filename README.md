@@ -15,7 +15,8 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 
 ## Highlights
 
-- Layered architecture: `domain` owns booking rules without importing React or Redux;
+- Layered architecture:
+  `domain` owns booking rules without importing React or Redux;
   `services`, `store`, and `ui` stay in separate roles
 - Redux Toolkit feature slice with `createAsyncThunk`:
   same-day loads share one in-flight promise;
@@ -28,7 +29,8 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 - Tests at domain, store, and UI levels with Vitest and Testing Library
   (`happy-dom` for component tests;
   `jsdom` and `axe-core` for the page accessibility check)
-- CI on pull requests runs format check, lint, typecheck, tests, and a production build;
+- CI on pull requests runs format check, lint, typecheck, tests,
+  and a production build;
   `main` updates coverage badges and deploys to GitHub Pages
 
 ## Tech Stack
@@ -38,18 +40,19 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 - **Redux Toolkit** and **React Redux** for application state
 - **dayjs** for dates and times
 - **Tailwind CSS 4** (`@tailwindcss/vite`); theme in `src/index.css`;
-  **clsx** / `tw` helpers; **prettier-plugin-tailwindcss**; **PostCSS** + Autoprefixer
+  **clsx** / `tw` helpers; **prettier-plugin-tailwindcss**;
+  **PostCSS** + Autoprefixer
 - **Vitest**, **Testing Library**, **happy-dom**, **jsdom**,
   and **axe-core** for tests
 - **ESLint** (typescript-eslint, React Hooks, jsx-a11y)
   and **Prettier** for format and lint
 - **GitHub Actions** runs format, lint, typecheck, tests,
-  and a production build on pull requests,
-  and deploys `main` to GitHub Pages
+  and a production build on pull requests, and deploys `main` to GitHub Pages
 
 ## Engineering Decisions
 
-**Layered architecture.** `domain` owns the rules and does not import React or Redux.
+**Layered architecture.** `domain` owns the rules
+and does not import React or Redux.
 `services` is the only place that stores bookings.
 `store` orchestrates loading and mutations.
 `ui` renders state and dispatches actions.
@@ -83,8 +86,8 @@ modal open state and payload live in `useModalWithContent`.
 `useListAnnouncement` holds list-change announcements for a polite live region.
 Modals use the native `<dialog>` element.
 
-**Validation as pure functions.** Rules
-(working hours 09:00–18:00, duration 30 minutes to 2 hours, no past slots, no overlap)
+**Validation as pure functions.** Rules (working hours 09:00–18:00,
+duration 30 minutes to 2 hours, no past slots, no overlap)
 sit in `domain/validation.ts` and `domain/rules.ts`.
 
 ## Quick Start
