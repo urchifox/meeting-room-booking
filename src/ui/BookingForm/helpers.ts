@@ -100,6 +100,8 @@ function getInvalidFields(
 		case ValidationError.DURATION_INVALID:
 		case ValidationError.TIME_RANGE_OVERLAPPING:
 			return [BOOKING_FORM_FIELDS.START, BOOKING_FORM_FIELDS.END]
+		default:
+			return []
 	}
 }
 
