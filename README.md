@@ -11,7 +11,7 @@
 
 A single-page app for booking one meeting room.
 You pick a day, see that day's bookings,
-and add, edit, or delete a slot from a modal form.
+and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 
 ## Highlights
 
@@ -26,7 +26,8 @@ and add, edit, or delete a slot from a modal form.
 - In-memory server adapter that mimics an HTTP API (`200` / `404` / `409`)
   and copies bookings so callers cannot mutate stored records
 - Tests at domain, store, and UI levels with Vitest and Testing Library
-  (`happy-dom` for component tests)
+  (`happy-dom` for component tests;
+  `jsdom` and `axe-core` for the page accessibility check)
 - CI on pull requests runs format check, lint, typecheck, tests, and a production build;
   `main` updates coverage badges and deploys to GitHub Pages
 
@@ -38,8 +39,10 @@ and add, edit, or delete a slot from a modal form.
 - **dayjs** for dates and times
 - **Tailwind CSS 4** (`@tailwindcss/vite`); theme in `src/index.css`;
   **clsx** / `tw` helpers; **prettier-plugin-tailwindcss**; **PostCSS** + Autoprefixer
-- **Vitest**, **Testing Library**, **happy-dom** for tests
-- **ESLint** (typescript-eslint, React Hooks) and **Prettier** for format and lint
+- **Vitest**, **Testing Library**, **happy-dom**, **jsdom**,
+  and **axe-core** for tests
+- **ESLint** (typescript-eslint, React Hooks, jsx-a11y)
+  and **Prettier** for format and lint
 - **GitHub Actions** runs format, lint, typecheck, tests,
   and a production build on pull requests,
   and deploys `main` to GitHub Pages
@@ -77,6 +80,7 @@ it selects state, loads the active day, and opens modals.
 List, item, button, and modal components are presentational.
 Form state lives in `useBookingForm`;
 modal open state and payload live in `useModalWithContent`.
+`useListAnnouncement` holds list-change announcements for a polite live region.
 Modals use the native `<dialog>` element.
 
 **Validation as pure functions.** Rules
