@@ -1,4 +1,4 @@
-import { type ChangeEvent, type FormEvent, useState } from "react"
+import { type ChangeEvent, type FormEvent, useId, useState } from "react"
 
 import { createBooking } from "../../domain/bookings"
 import {
@@ -9,18 +9,23 @@ import {
 } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
-import { type BookingFormValues, isFormField, toFormValues } from "./helpers"
+import {
+	type BookingFormValues,
+	type ErrorOnSubmit,
+	formatValidationErrors,
+	isFormField,
+	toFormValues,
+} from "./helpers"
 
 export function useBookingForm({
 	onSuccess,
-	onError,
 	bookingInfo,
 }: {
 	onSuccess: (booking: BookingInfo) => void
-	onError: (error: unknown) => void
 	bookingInfo?: BookingInfo
 }): {
 	values: BookingFormValues
+	errors: Array<ErrorOnSubmit>
 	onChange: (event: ChangeEvent<HTMLInputElement>) => void
 	onSubmit: (event: FormEvent<HTMLFormElement>) => void
 } {
@@ -31,10 +36,12 @@ export function useBookingForm({
 	const [values, setValues] = useState(() =>
 		toFormValues({ activeDate, bookingInfo })
 	)
+	const errorIdPrefix = useId()
+	const [errors, setErrors] = useState<Array<ErrorOnSubmit>>([])
 
 	const onChange = (event: ChangeEvent<HTMLInputElement>) => {
 		const { name, value } = event.target
-		if (!isFormField(name)) {
+		if (!isFormField(name) || values[name] === value) {
 			return
 		}
 
@@ -42,6 +49,9 @@ export function useBookingForm({
 			...current,
 			[name]: value,
 		}))
+		setErrors((current) =>
+			current.filter((error) => !error.fields.includes(name))
+		)
 	}
 
 	const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -61,7 +71,9 @@ export function useBookingForm({
 		)
 
 		if (errors !== null) {
-			onError(errors)
+			setErrors(
+				formatValidationErrors({ errors, values, idPrefix: errorIdPrefix })
+			)
 			return
 		}
 
@@ -71,13 +83,19 @@ export function useBookingForm({
 		dispatch(action(booking))
 			.unwrap()
 			.then(() => {
+				setErrors([])
 				onSuccess(booking)
 			})
-			.catch(onError)
+			.catch((errors) => {
+				setErrors(
+					formatValidationErrors({ errors, values, idPrefix: errorIdPrefix })
+				)
+			})
 	}
 
 	return {
 		values,
+		errors,
 		onChange,
 		onSubmit,
 	}

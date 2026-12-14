@@ -192,11 +192,7 @@ export function PageBooking(): ReactElement {
 				}
 			>
 				{isModalFormOpen && (
-					<BookingForm
-						bookingInfo={bookingInfo}
-						onSuccess={onFormSuccess}
-						onError={onError}
-					/>
+					<BookingForm bookingInfo={bookingInfo} onSuccess={onFormSuccess} />
 				)}
 			</Modal>
 			<Modal

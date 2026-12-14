@@ -97,6 +97,21 @@ async function waitForModalToClose(modal: HTMLDialogElement) {
 	})
 }
 
+async function expectBookingFormError(
+	bookingModal: HTMLDialogElement,
+	errors: Array<string>
+) {
+	const alert = await within(bookingModal).findByRole("alert")
+
+	expect(bookingModal.open).toBe(true)
+	expect(screen.getByTestId<HTMLDialogElement>(errorModalTestId).open).toBe(
+		false
+	)
+	for (const error of errors) {
+		expect(alert).toHaveTextContent(error)
+	}
+}
+
 async function expectErrorModalOpen(errors: string | Array<string>) {
 	const errorModal = screen.getByTestId<HTMLDialogElement>(errorModalTestId)
 	const messages = Array.isArray(errors) ? errors : [errors]
@@ -343,10 +358,10 @@ describe("PageBooking", () => {
 				},
 			})
 
-			await expectErrorModalOpen(errors)
+			await expectBookingFormError(bookingModal, errors)
 		})
 
-		it("keeps the typed values in the booking dialog when a failed save is dismissed", async () => {
+		it("keeps the typed values in the booking dialog when a save fails", async () => {
 			const errors = ["Date is in the past", "Time is in the past"]
 			const values = {
 				[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
@@ -361,7 +376,6 @@ describe("PageBooking", () => {
 			await renderAndWaitBookingsLoad()
 			const bookingModal =
 				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
-			const errorModal = screen.getByTestId<HTMLDialogElement>(errorModalTestId)
 			clickAddBookingButton()
 			fillForm({
 				container: bookingModal,
@@ -369,10 +383,7 @@ describe("PageBooking", () => {
 				values,
 			})
 
-			await expectErrorModalOpen(errors)
-			closeModalByButton(errorModal)
-			await waitForModalToClose(errorModal)
-
+			await expectBookingFormError(bookingModal, errors)
 			expectModalOpenWithHeading(bookingModal, modalTitleTextAdd)
 			for (const field of Object.values(BOOKING_FORM_FIELDS)) {
 				expect(getBookingFormInput(bookingModal, field).value).toBe(
@@ -509,10 +520,12 @@ describe("PageBooking", () => {
 			})
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
+			const bookingModal =
+				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
 			clickEditBookingButton(renderResult, bookings[0])
 			fireEvent.click(screen.getByRole("button", { name: buttonTextUpdate }))
 
-			await expectErrorModalOpen(errors)
+			await expectBookingFormError(bookingModal, errors)
 		})
 	})
 
@@ -548,16 +561,16 @@ describe("PageBooking", () => {
 		})
 
 		it("shows an error message when the booking delete fails", async () => {
-			const errors = ["Booking was not found"]
+			const message = "Booking was not found"
 			vi.mocked(tryDeleteBooking).mockResolvedValueOnce({
 				valid: false,
-				errors,
+				errors: [message],
 			})
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
 			clickDeleteBookingButton(renderResult, bookings[0])
 
-			await expectErrorModalOpen(errors)
+			await expectErrorModalOpen(message)
 			expect(screen.getByRole("status")).toBeEmptyDOMElement()
 		})
 	})

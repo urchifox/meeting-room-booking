@@ -153,6 +153,7 @@ export default tseslint.config([
 						"expectModalOpenWithHeading",
 						"expectBookingFormValues",
 						"expectErrorModalOpen",
+						"expectBookingFormError",
 					],
 				},
 			],

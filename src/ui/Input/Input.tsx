@@ -13,7 +13,7 @@ export function Input({
 				"hover:border-hover",
 				"active:border-active",
 				"disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text",
-				"user-invalid:border-danger",
+				"user-invalid:border-danger aria-invalid:border-danger",
 				className
 			)}
 			{...props}

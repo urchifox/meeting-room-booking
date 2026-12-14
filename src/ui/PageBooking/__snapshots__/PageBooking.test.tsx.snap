@@ -23,7 +23,7 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -136,7 +136,7 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -249,7 +249,7 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -329,7 +329,7 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
@@ -400,7 +400,7 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger mr-auto"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger mr-auto"
           id="bookings-list-date"
           min="2026-11-19"
           name="active date"
