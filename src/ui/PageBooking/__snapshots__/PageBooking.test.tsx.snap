@@ -105,6 +105,12 @@ exports[`PageBooking > load > loads new bookings when the date is changed 1`] = 
     />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
+      data-testid="delete-confirm-modal"
+      inert=""
+      tabindex="-1"
+    />
+    <dialog
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
       inert=""
       tabindex="-1"
@@ -218,6 +224,12 @@ exports[`PageBooking > rendering > renders correctly when bookings are loaded 1`
     />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
+      data-testid="delete-confirm-modal"
+      inert=""
+      tabindex="-1"
+    />
+    <dialog
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
       inert=""
       tabindex="-1"
@@ -298,6 +310,12 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
     />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
+      data-testid="delete-confirm-modal"
+      inert=""
+      tabindex="-1"
+    />
+    <dialog
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
       inert=""
       tabindex="-1"
@@ -369,6 +387,12 @@ exports[`PageBooking > rendering > renders correctly when loading 1`] = `
     />
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
+      data-testid="delete-confirm-modal"
+      inert=""
+      tabindex="-1"
+    />
+    <dialog
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="error-modal"
       inert=""
       tabindex="-1"
@@ -433,6 +457,12 @@ exports[`PageBooking > rendering > renders correctly when there are no bookings 
     <dialog
       class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
       data-testid="booking-modal"
+      inert=""
+      tabindex="-1"
+    />
+    <dialog
+      class="m-auto w-[calc(100%-var(--spacing)*3)] max-w-210 rounded-l border border-line bg-surface p-5 shadow-xl backdrop:bg-shadow/40"
+      data-testid="delete-confirm-modal"
       inert=""
       tabindex="-1"
     />

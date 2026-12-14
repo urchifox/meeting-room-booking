@@ -38,11 +38,15 @@ import {
 	activeDateLabelText,
 	bookingModalTestId,
 	buttonTextAddBooking,
+	buttonTextCancelDelete,
+	buttonTextConfirmDelete,
 	buttonTextRetry,
+	deleteConfirmModalTestId,
 	errorModalTestId,
 	errorText,
 	loadingText,
 	modalTitleTextAdd,
+	modalTitleTextDelete,
 	modalTitleTextUpdate,
 	noBookingsText,
 } from "./PageBooking"
@@ -82,6 +86,17 @@ async function renderAndWaitBookingsLoad(bookings = bookingsOnMockedToday) {
 
 function clickAddBookingButton() {
 	fireEvent.click(screen.getByRole("button", { name: buttonTextAddBooking }))
+}
+
+function getDeleteConfirmModal() {
+	return screen.getByTestId<HTMLDialogElement>(deleteConfirmModalTestId)
+}
+
+function confirmDelete() {
+	const modal = getDeleteConfirmModal()
+	fireEvent.click(
+		within(modal).getByRole("button", { name: buttonTextConfirmDelete })
+	)
 }
 
 function expectModalOpenWithHeading(modal: HTMLDialogElement, heading: string) {
@@ -401,6 +416,7 @@ describe("PageBooking", () => {
 			})
 
 			clickDeleteBookingButton(renderResult, bookings[0])
+			confirmDelete()
 
 			await waitFor(() => {
 				expect(addButton).toBeDisabled()
@@ -530,11 +546,67 @@ describe("PageBooking", () => {
 	})
 
 	describe("delete", () => {
+		it("asks for confirmation before deleting a booking", async () => {
+			vi.mocked(tryDeleteBooking).mockClear()
+			const untitledBooking = { ...bookingOnLunch, title: undefined }
+			const { renderResult } = await renderAndWaitBookingsLoad([
+				bookingOnMorning,
+				untitledBooking,
+			])
+
+			clickDeleteBookingButton(renderResult, bookingOnMorning)
+
+			const modal = getDeleteConfirmModal()
+			expectModalOpenWithHeading(modal, modalTitleTextDelete)
+			expect(modal).toHaveFocus()
+			expect(
+				within(modal).getByText(
+					"Morning, 10:00 to 11:00 will be removed. This cannot be undone."
+				)
+			).toBeInTheDocument()
+			expect(tryDeleteBooking).not.toHaveBeenCalled()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookingOnMorning.id}`)
+			).toBeInTheDocument()
+
+			closeModalByButton(modal)
+
+			await waitForModalToClose(modal)
+			expect(tryDeleteBooking).not.toHaveBeenCalled()
+
+			clickDeleteBookingButton(renderResult, untitledBooking)
+
+			expect(
+				within(getDeleteConfirmModal()).getByText(
+					"No name, 13:00 to 14:00 will be removed. This cannot be undone."
+				)
+			).toBeInTheDocument()
+		})
+
+		it("keeps the booking when delete is cancelled", async () => {
+			vi.mocked(tryDeleteBooking).mockClear()
+			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
+
+			clickDeleteBookingButton(renderResult, bookings[0])
+			fireEvent.click(
+				within(getDeleteConfirmModal()).getByRole("button", {
+					name: buttonTextCancelDelete,
+				})
+			)
+
+			await waitForModalToClose(getDeleteConfirmModal())
+			expect(tryDeleteBooking).not.toHaveBeenCalled()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookings[0].id}`)
+			).toBeInTheDocument()
+		})
+
 		it("deletes a booking when the delete button is clicked", async () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 			const bookingToDelete = bookings[0]
 
 			clickDeleteBookingButton(renderResult, bookingToDelete)
+			confirmDelete()
 
 			await waitFor(() => {
 				expect(
@@ -543,6 +615,7 @@ describe("PageBooking", () => {
 					)
 				).toBeNull()
 			})
+			expect(getDeleteConfirmModal().open).toBe(false)
 		})
 
 		it("announces when a booking is deleted", async () => {
@@ -552,6 +625,7 @@ describe("PageBooking", () => {
 			])
 
 			clickDeleteBookingButton(renderResult, bookingOnMorning)
+			confirmDelete()
 
 			await waitFor(() => {
 				expect(screen.getByRole("status")).toHaveTextContent(
@@ -569,9 +643,14 @@ describe("PageBooking", () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
 			clickDeleteBookingButton(renderResult, bookings[0])
+			confirmDelete()
 
 			await expectErrorModalOpen(message)
+			expect(getDeleteConfirmModal().open).toBe(false)
 			expect(screen.getByRole("status")).toBeEmptyDOMElement()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookings[0].id}`)
+			).toBeInTheDocument()
 		})
 	})
 })

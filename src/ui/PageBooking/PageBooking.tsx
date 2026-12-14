@@ -33,8 +33,17 @@ export const bookingModalTestId = "booking-modal"
 export const errorModalTestId = "error-modal"
 export const buttonTextAddBooking = "Add Booking"
 export const buttonTextRetry = "Retry"
+export const buttonTextCancelDelete = "Cancel"
+export const buttonTextConfirmDelete = "Delete"
 export const modalTitleTextAdd = "Add Booking"
 export const modalTitleTextUpdate = "Edit Booking"
+export const modalTitleTextDelete = "Delete booking?"
+export const deleteConfirmModalTestId = "delete-confirm-modal"
+
+function describeBooking(booking: BookingInfo): string {
+	const title = booking.title ?? "No name"
+	return `${title}, ${booking.timeRange.start} to ${booking.timeRange.end}`
+}
 
 export function PageBooking(): ReactElement {
 	const today = getToday()
@@ -54,6 +63,12 @@ export function PageBooking(): ReactElement {
 		isOpen: isErrorModalOpen,
 		content: errorMessage,
 	} = useModalWithContent<string>("")
+	const {
+		open: openDeleteConfirm,
+		close: closeDeleteConfirm,
+		isOpen: isDeleteConfirmOpen,
+		content: bookingToDelete,
+	} = useModalWithContent<BookingInfo | undefined>(undefined)
 	const { listAnnouncement, announceBookingChange } = useListAnnouncement()
 
 	const onError = (error: unknown) => {
@@ -88,6 +103,16 @@ export function PageBooking(): ReactElement {
 		if (isMutationPending) {
 			return
 		}
+		openDeleteConfirm(booking)
+	}
+
+	const onConfirmDelete = () => {
+		if (bookingToDelete === undefined || isMutationPending) {
+			return
+		}
+
+		const booking = bookingToDelete
+		closeDeleteConfirm()
 		dispatch(deleteBooking(booking.id))
 			.unwrap()
 			.then(() => {
@@ -193,6 +218,34 @@ export function PageBooking(): ReactElement {
 			>
 				{isModalFormOpen && (
 					<BookingForm bookingInfo={bookingInfo} onSuccess={onFormSuccess} />
+				)}
+			</Modal>
+			<Modal
+				isOpen={isDeleteConfirmOpen}
+				onClose={closeDeleteConfirm}
+				testId={deleteConfirmModalTestId}
+				title={modalTitleTextDelete}
+			>
+				{bookingToDelete !== undefined && (
+					<div className="grid gap-5">
+						<p>
+							{describeBooking(bookingToDelete)} will be removed. This cannot be
+							undone.
+						</p>
+						<div className="flex flex-wrap gap-3">
+							<Button
+								text={buttonTextCancelDelete}
+								onClick={closeDeleteConfirm}
+								appearance="outlined"
+							/>
+							<Button
+								text={buttonTextConfirmDelete}
+								onClick={onConfirmDelete}
+								disabled={isMutationPending}
+								appearance="solid"
+							/>
+						</div>
+					</div>
 				)}
 			</Modal>
 			<Modal
