@@ -15,7 +15,7 @@ import { BookingItem, buttonTextDelete, buttonTextEdit } from "./BookingItem"
 function renderBookingItem(
 	props: {
 		booking?: BookingInfo
-		onDeleteClick?: (id: string) => void
+		onDeleteClick?: (booking: BookingInfo) => void
 		onEditClick?: (booking: BookingInfo) => void
 	} = {}
 ) {
@@ -95,7 +95,7 @@ describe("BookingItem", () => {
 
 		clickDeleteBookingButton(renderResult, booking)
 
-		expect(onDeleteClick).toHaveBeenCalledWith(booking.id)
+		expect(onDeleteClick).toHaveBeenCalledWith(booking)
 	})
 
 	it("calls onEditClick when edit button is clicked", () => {

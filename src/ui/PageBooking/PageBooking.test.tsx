@@ -38,11 +38,15 @@ import {
 	activeDateLabelText,
 	bookingModalTestId,
 	buttonTextAddBooking,
+	buttonTextCancelDelete,
+	buttonTextConfirmDelete,
 	buttonTextRetry,
+	deleteConfirmModalTestId,
 	errorModalTestId,
 	errorText,
 	loadingText,
 	modalTitleTextAdd,
+	modalTitleTextDelete,
 	modalTitleTextUpdate,
 	noBookingsText,
 } from "./PageBooking"
@@ -84,6 +88,17 @@ function clickAddBookingButton() {
 	fireEvent.click(screen.getByRole("button", { name: buttonTextAddBooking }))
 }
 
+function getDeleteConfirmModal() {
+	return screen.getByTestId<HTMLDialogElement>(deleteConfirmModalTestId)
+}
+
+function confirmDelete() {
+	const modal = getDeleteConfirmModal()
+	fireEvent.click(
+		within(modal).getByRole("button", { name: buttonTextConfirmDelete })
+	)
+}
+
 function expectModalOpenWithHeading(modal: HTMLDialogElement, heading: string) {
 	expect(modal.open).toBe(true)
 	expect(
@@ -97,12 +112,28 @@ async function waitForModalToClose(modal: HTMLDialogElement) {
 	})
 }
 
+async function expectBookingFormError(
+	bookingModal: HTMLDialogElement,
+	errors: Array<string>
+) {
+	const alert = await within(bookingModal).findByRole("alert")
+
+	expect(bookingModal.open).toBe(true)
+	expect(screen.getByTestId<HTMLDialogElement>(errorModalTestId).open).toBe(
+		false
+	)
+	for (const error of errors) {
+		expect(alert).toHaveTextContent(error)
+	}
+}
+
 async function expectErrorModalOpen(errors: string | Array<string>) {
 	const errorModal = screen.getByTestId<HTMLDialogElement>(errorModalTestId)
 	const messages = Array.isArray(errors) ? errors : [errors]
 
 	await waitFor(() => {
 		expect(errorModal.open).toBe(true)
+		expect(errorModal).toHaveFocus()
 		const errorParagraph = within(errorModal).getByRole("paragraph")
 		for (const error of messages) {
 			expect(errorParagraph).toHaveTextContent(error)
@@ -166,6 +197,25 @@ describe("PageBooking", () => {
 
 			await screen.findByText(bookingOnOtherDate.title ?? "")
 			expect(renderResult.container).toMatchSnapshot()
+		})
+
+		it("does not announce bookings shown by changing the date", async () => {
+			await renderAndWaitBookingsLoad([bookingOnMorning])
+			mockGetBookings({ bookings: [] })
+
+			fireEvent.change(screen.getByLabelText(activeDateLabelText), {
+				target: { value: mockedTomorrow },
+			})
+
+			await screen.findByText(noBookingsText)
+			expect(screen.getByRole("status")).toBeEmptyDOMElement()
+
+			fireEvent.change(screen.getByLabelText(activeDateLabelText), {
+				target: { value: mockedToday },
+			})
+
+			await screen.findByText(bookingOnMorning.title ?? "")
+			expect(screen.getByRole("status")).toBeEmptyDOMElement()
 		})
 
 		it("reloads bookings when the retry button is clicked after a load error", async () => {
@@ -233,6 +283,7 @@ describe("PageBooking", () => {
 			clickAddBookingButton()
 
 			expectModalOpenWithHeading(modal, modalTitleTextAdd)
+			expect(modal).toHaveFocus()
 		})
 
 		it("shows default values when add is opened after an edit is closed", async () => {
@@ -276,8 +327,31 @@ describe("PageBooking", () => {
 
 			await waitForModalToClose(modal)
 			expect(
-				within(list).getByRole("heading", { name: bookingOnEvening.title })
+				within(list).getByText(bookingOnEvening.title ?? "")
 			).toBeInTheDocument()
+		})
+
+		it("announces when the booking is added", async () => {
+			renderPageBooking({ bookings: [] })
+			await screen.findByText(noBookingsText)
+			expect(screen.getByRole("status")).toBeEmptyDOMElement()
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+
+			clickAddBookingButton()
+			fillForm({
+				container: modal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.TITLE]: bookingOnMorning.title,
+					[BOOKING_FORM_FIELDS.START]: bookingOnMorning.timeRange.start,
+					[BOOKING_FORM_FIELDS.END]: bookingOnMorning.timeRange.end,
+				},
+			})
+
+			await waitForModalToClose(modal)
+			expect(screen.getByRole("status")).toHaveTextContent(
+				"Booking added: Morning, 10:00 to 11:00."
+			)
 		})
 
 		it("shows an error message when the booking add fails", async () => {
@@ -299,10 +373,10 @@ describe("PageBooking", () => {
 				},
 			})
 
-			await expectErrorModalOpen(errors)
+			await expectBookingFormError(bookingModal, errors)
 		})
 
-		it("keeps the typed values in the booking dialog when a failed save is dismissed", async () => {
+		it("keeps the typed values in the booking dialog when a save fails", async () => {
 			const errors = ["Date is in the past", "Time is in the past"]
 			const values = {
 				[BOOKING_FORM_FIELDS.TITLE]: bookingOnEvening.title,
@@ -317,7 +391,6 @@ describe("PageBooking", () => {
 			await renderAndWaitBookingsLoad()
 			const bookingModal =
 				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
-			const errorModal = screen.getByTestId<HTMLDialogElement>(errorModalTestId)
 			clickAddBookingButton()
 			fillForm({
 				container: bookingModal,
@@ -325,10 +398,7 @@ describe("PageBooking", () => {
 				values,
 			})
 
-			await expectErrorModalOpen(errors)
-			closeModalByButton(errorModal)
-			await waitForModalToClose(errorModal)
-
+			await expectBookingFormError(bookingModal, errors)
 			expectModalOpenWithHeading(bookingModal, modalTitleTextAdd)
 			for (const field of Object.values(BOOKING_FORM_FIELDS)) {
 				expect(getBookingFormInput(bookingModal, field).value).toBe(
@@ -346,6 +416,7 @@ describe("PageBooking", () => {
 			})
 
 			clickDeleteBookingButton(renderResult, bookings[0])
+			confirmDelete()
 
 			await waitFor(() => {
 				expect(addButton).toBeDisabled()
@@ -410,14 +481,8 @@ describe("PageBooking", () => {
 			})
 
 			await waitForModalToClose(modal)
-			expect(
-				within(list).queryByRole("heading", {
-					name: bookingOnMorning.title,
-				})
-			).toBeNull()
-			expect(
-				within(list).getByRole("heading", { name: updatedTitle })
-			).toBeInTheDocument()
+			expect(within(list).queryByText(bookingOnMorning.title ?? "")).toBeNull()
+			expect(within(list).getByText(updatedTitle)).toBeInTheDocument()
 		})
 
 		it("removes the booking from the current list when it is edited to another date", async () => {
@@ -437,14 +502,30 @@ describe("PageBooking", () => {
 			})
 
 			await waitForModalToClose(modal)
+			expect(within(list).queryByText(bookingOnMorning.title ?? "")).toBeNull()
 			expect(
-				within(list).queryByRole("heading", {
-					name: bookingOnMorning.title,
-				})
-			).toBeNull()
-			expect(
-				within(list).getByRole("heading", { name: bookingOnLunch.title })
+				within(list).getByText(bookingOnLunch.title ?? "")
 			).toBeInTheDocument()
+		})
+
+		it("announces when a booking is updated", async () => {
+			const { renderResult } = await renderAndWaitBookingsLoad()
+			const updatedTitle = "Updated morning"
+			const modal = screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+
+			clickEditBookingButton(renderResult, bookingOnMorning)
+			fillForm({
+				container: modal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.TITLE]: updatedTitle,
+				},
+			})
+
+			await waitForModalToClose(modal)
+			expect(screen.getByRole("status")).toHaveTextContent(
+				"Booking updated: Updated morning, 10:00 to 11:00."
+			)
 		})
 
 		it("shows an error message when the booking update fails", async () => {
@@ -455,19 +536,77 @@ describe("PageBooking", () => {
 			})
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
+			const bookingModal =
+				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
 			clickEditBookingButton(renderResult, bookings[0])
 			fireEvent.click(screen.getByRole("button", { name: buttonTextUpdate }))
 
-			await expectErrorModalOpen(errors)
+			await expectBookingFormError(bookingModal, errors)
 		})
 	})
 
 	describe("delete", () => {
+		it("asks for confirmation before deleting a booking", async () => {
+			vi.mocked(tryDeleteBooking).mockClear()
+			const untitledBooking = { ...bookingOnLunch, title: undefined }
+			const { renderResult } = await renderAndWaitBookingsLoad([
+				bookingOnMorning,
+				untitledBooking,
+			])
+
+			clickDeleteBookingButton(renderResult, bookingOnMorning)
+
+			const modal = getDeleteConfirmModal()
+			expectModalOpenWithHeading(modal, modalTitleTextDelete)
+			expect(modal).toHaveFocus()
+			expect(
+				within(modal).getByText(
+					"Morning, 10:00 to 11:00 will be removed. This cannot be undone."
+				)
+			).toBeInTheDocument()
+			expect(tryDeleteBooking).not.toHaveBeenCalled()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookingOnMorning.id}`)
+			).toBeInTheDocument()
+
+			closeModalByButton(modal)
+
+			await waitForModalToClose(modal)
+			expect(tryDeleteBooking).not.toHaveBeenCalled()
+
+			clickDeleteBookingButton(renderResult, untitledBooking)
+
+			expect(
+				within(getDeleteConfirmModal()).getByText(
+					"No name, 13:00 to 14:00 will be removed. This cannot be undone."
+				)
+			).toBeInTheDocument()
+		})
+
+		it("keeps the booking when delete is cancelled", async () => {
+			vi.mocked(tryDeleteBooking).mockClear()
+			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
+
+			clickDeleteBookingButton(renderResult, bookings[0])
+			fireEvent.click(
+				within(getDeleteConfirmModal()).getByRole("button", {
+					name: buttonTextCancelDelete,
+				})
+			)
+
+			await waitForModalToClose(getDeleteConfirmModal())
+			expect(tryDeleteBooking).not.toHaveBeenCalled()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookings[0].id}`)
+			).toBeInTheDocument()
+		})
+
 		it("deletes a booking when the delete button is clicked", async () => {
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 			const bookingToDelete = bookings[0]
 
 			clickDeleteBookingButton(renderResult, bookingToDelete)
+			confirmDelete()
 
 			await waitFor(() => {
 				expect(
@@ -476,19 +615,42 @@ describe("PageBooking", () => {
 					)
 				).toBeNull()
 			})
+			expect(getDeleteConfirmModal().open).toBe(false)
+		})
+
+		it("announces when a booking is deleted", async () => {
+			const { renderResult } = await renderAndWaitBookingsLoad([
+				bookingOnMorning,
+				bookingOnLunch,
+			])
+
+			clickDeleteBookingButton(renderResult, bookingOnMorning)
+			confirmDelete()
+
+			await waitFor(() => {
+				expect(screen.getByRole("status")).toHaveTextContent(
+					"Booking removed: Morning, 10:00 to 11:00."
+				)
+			})
 		})
 
 		it("shows an error message when the booking delete fails", async () => {
-			const errors = ["Booking was not found"]
+			const message = "Booking was not found"
 			vi.mocked(tryDeleteBooking).mockResolvedValueOnce({
 				valid: false,
-				errors,
+				errors: [message],
 			})
 			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
 
 			clickDeleteBookingButton(renderResult, bookings[0])
+			confirmDelete()
 
-			await expectErrorModalOpen(errors)
+			await expectErrorModalOpen(message)
+			expect(getDeleteConfirmModal().open).toBe(false)
+			expect(screen.getByRole("status")).toBeEmptyDOMElement()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookings[0].id}`)
+			).toBeInTheDocument()
 		})
 	})
 })

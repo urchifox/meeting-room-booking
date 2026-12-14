@@ -22,6 +22,7 @@ import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
 import { getErrorMessage } from "../utils/error"
+import { BookingChangeType, useListAnnouncement } from "./useListAnnouncement"
 
 export const loadingText = "Loading..."
 export const errorText = "Error loading bookings"
@@ -32,8 +33,17 @@ export const bookingModalTestId = "booking-modal"
 export const errorModalTestId = "error-modal"
 export const buttonTextAddBooking = "Add Booking"
 export const buttonTextRetry = "Retry"
+export const buttonTextCancelDelete = "Cancel"
+export const buttonTextConfirmDelete = "Delete"
 export const modalTitleTextAdd = "Add Booking"
 export const modalTitleTextUpdate = "Edit Booking"
+export const modalTitleTextDelete = "Delete booking?"
+export const deleteConfirmModalTestId = "delete-confirm-modal"
+
+function describeBooking(booking: BookingInfo): string {
+	const title = booking.title ?? "No name"
+	return `${title}, ${booking.timeRange.start} to ${booking.timeRange.end}`
+}
 
 export function PageBooking(): ReactElement {
 	const today = getToday()
@@ -53,6 +63,13 @@ export function PageBooking(): ReactElement {
 		isOpen: isErrorModalOpen,
 		content: errorMessage,
 	} = useModalWithContent<string>("")
+	const {
+		open: openDeleteConfirm,
+		close: closeDeleteConfirm,
+		isOpen: isDeleteConfirmOpen,
+		content: bookingToDelete,
+	} = useModalWithContent<BookingInfo | undefined>(undefined)
+	const { listAnnouncement, announceBookingChange } = useListAnnouncement()
 
 	const onError = (error: unknown) => {
 		const errorMessage = getErrorMessage(error)
@@ -73,11 +90,35 @@ export function PageBooking(): ReactElement {
 		openModalForm(booking)
 	}
 
-	const onDeleteClick = (id: string) => {
+	const onFormSuccess = (booking: BookingInfo) => {
+		const change =
+			bookingInfo === undefined
+				? BookingChangeType.ADDED
+				: BookingChangeType.UPDATED
+		announceBookingChange({ change, booking })
+		closeModalForm()
+	}
+
+	const onDeleteClick = (booking: BookingInfo) => {
 		if (isMutationPending) {
 			return
 		}
-		dispatch(deleteBooking(id)).unwrap().catch(onError)
+		openDeleteConfirm(booking)
+	}
+
+	const onConfirmDelete = () => {
+		if (bookingToDelete === undefined || isMutationPending) {
+			return
+		}
+
+		const booking = bookingToDelete
+		closeDeleteConfirm()
+		dispatch(deleteBooking(booking.id))
+			.unwrap()
+			.then(() => {
+				announceBookingChange({ change: BookingChangeType.REMOVED, booking })
+			})
+			.catch(onError)
 	}
 
 	const onDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -86,6 +127,7 @@ export function PageBooking(): ReactElement {
 		if (newDate === activeDate) {
 			return
 		}
+		announceBookingChange()
 		dispatch(activateDate(newDate))
 	}
 
@@ -151,6 +193,10 @@ export function PageBooking(): ReactElement {
 						/>
 					</>
 				)}
+				{/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- status is the polite live region for list updates */}
+				<output className="sr-only" role="status" aria-live="polite">
+					{listAnnouncement}
+				</output>
 				{Array.isArray(bookings) && bookings.length === 0 && (
 					<p>{noBookingsText}</p>
 				)}
@@ -171,11 +217,35 @@ export function PageBooking(): ReactElement {
 				}
 			>
 				{isModalFormOpen && (
-					<BookingForm
-						bookingInfo={bookingInfo}
-						onSuccess={closeModalForm}
-						onError={onError}
-					/>
+					<BookingForm bookingInfo={bookingInfo} onSuccess={onFormSuccess} />
+				)}
+			</Modal>
+			<Modal
+				isOpen={isDeleteConfirmOpen}
+				onClose={closeDeleteConfirm}
+				testId={deleteConfirmModalTestId}
+				title={modalTitleTextDelete}
+			>
+				{bookingToDelete !== undefined && (
+					<div className="grid gap-5">
+						<p>
+							{describeBooking(bookingToDelete)} will be removed. This cannot be
+							undone.
+						</p>
+						<div className="flex flex-wrap gap-3">
+							<Button
+								text={buttonTextCancelDelete}
+								onClick={closeDeleteConfirm}
+								appearance="outlined"
+							/>
+							<Button
+								text={buttonTextConfirmDelete}
+								onClick={onConfirmDelete}
+								disabled={isMutationPending}
+								appearance="solid"
+							/>
+						</div>
+					</div>
 				)}
 			</Modal>
 			<Modal

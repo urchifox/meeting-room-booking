@@ -18,7 +18,7 @@ export function BookingItem({
 	onEditClick,
 }: {
 	booking: BookingInfo
-	onDeleteClick: (id: string) => void
+	onDeleteClick: (booking: BookingInfo) => void
 	onEditClick: (booking: BookingInfo) => void
 }): ReactElement {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
@@ -32,11 +32,11 @@ export function BookingItem({
 				<span>{booking.timeRange.end}</span>
 			</p>
 
-			<h2
+			<p
 				className={`col-1 row-2 text-l font-medium text-balance sm:col-2 sm:row-1 ${booking.title === undefined ? "text-muted" : ""}`}
 			>
 				{booking.title ?? "No name"}
-			</h2>
+			</p>
 
 			<div className="col-2 row-span-full ml-auto flex flex-col justify-between gap-3 self-stretch sm:col-3 sm:row-1 sm:flex-row sm:self-center">
 				<Button
@@ -49,7 +49,7 @@ export function BookingItem({
 				<Button
 					iconUrl={deleteIcon}
 					label={buttonTextDelete}
-					onClick={() => onDeleteClick(booking.id)}
+					onClick={() => onDeleteClick(booking)}
 					disabled={isMutationPending}
 					appearance="noBg"
 				/>

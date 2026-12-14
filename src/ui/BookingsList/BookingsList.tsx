@@ -9,7 +9,7 @@ export function BookingsList({
 	onEditClick,
 }: {
 	bookings: Array<BookingInfo>
-	onDeleteClick: (id: string) => void
+	onDeleteClick: (booking: BookingInfo) => void
 	onEditClick: (booking: BookingInfo) => void
 }): ReactElement {
 	const items = bookings.map((booking) => {

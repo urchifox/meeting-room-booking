@@ -11,7 +11,11 @@ import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { Input } from "../Input/Input"
 import { useAppSelector } from "../hooks/store"
-import { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./helpers"
+import {
+	BOOKING_FORM_FIELDS,
+	bookingFormFieldLabels,
+	getFieldAriaProps,
+} from "./helpers"
 import { useBookingForm } from "./useBookingForm"
 
 const idPrefix = "booking-form-"
@@ -20,17 +24,14 @@ export const buttonTextUpdate = "Update Booking"
 
 export function BookingForm({
 	onSuccess,
-	onError,
 	bookingInfo,
 }: {
-	onSuccess: () => void
-	onError: (error: unknown) => void
+	onSuccess: (booking: BookingInfo) => void
 	bookingInfo?: BookingInfo
 }): ReactElement {
 	const isMutationPending = useAppSelector(selectIsMutationPending)
-	const { values, onChange, onSubmit } = useBookingForm({
+	const { values, errors, onChange, onSubmit } = useBookingForm({
 		onSuccess,
-		onError,
 		bookingInfo,
 	})
 
@@ -51,6 +52,7 @@ export function BookingForm({
 					name={BOOKING_FORM_FIELDS.TITLE}
 					value={values[BOOKING_FORM_FIELDS.TITLE]}
 					onChange={onChange}
+					{...getFieldAriaProps(BOOKING_FORM_FIELDS.TITLE, errors)}
 				/>
 			</div>
 			<div className="grid grid-cols-[1fr_1fr] grid-rows-[auto_auto] gap-5 sm:grid-cols-[1fr_1fr_1fr] sm:grid-rows-[auto]">
@@ -69,6 +71,7 @@ export function BookingForm({
 						onChange={onChange}
 						min={getToday()}
 						required
+						{...getFieldAriaProps(BOOKING_FORM_FIELDS.DATE, errors)}
 					/>
 				</div>
 				<div className="flex flex-col gap-1">
@@ -87,6 +90,7 @@ export function BookingForm({
 						min={START_TIME}
 						max={getTimeBefore(END_TIME, MINIMUM_BOOKING_DURATION)}
 						required
+						{...getFieldAriaProps(BOOKING_FORM_FIELDS.START, errors)}
 					/>
 				</div>
 				<div className="flex flex-col gap-1">
@@ -105,9 +109,25 @@ export function BookingForm({
 						min={getTimeAfter(START_TIME, MINIMUM_BOOKING_DURATION)}
 						max={END_TIME}
 						required
+						{...getFieldAriaProps(BOOKING_FORM_FIELDS.END, errors)}
 					/>
 				</div>
 			</div>
+
+			{errors.length > 0 && (
+				<div
+					role="alert"
+					className="rounded-s border border-danger bg-danger-tint p-3 text-danger"
+				>
+					<ul className="grid list-none gap-1">
+						{errors.map((error) => (
+							<li key={error.id} id={error.id}>
+								{error.message}
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
 
 			<Button
 				type="submit"

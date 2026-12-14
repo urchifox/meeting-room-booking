@@ -15,7 +15,7 @@ exports[`BookingForm > renders correctly 1`] = `
         Title
       </label>
       <input
-        class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+        class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
         id="booking-form-title"
         name="title"
         type="text"
@@ -35,7 +35,7 @@ exports[`BookingForm > renders correctly 1`] = `
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
           id="booking-form-date"
           min="2026-11-19"
           name="date"
@@ -54,7 +54,7 @@ exports[`BookingForm > renders correctly 1`] = `
           Start
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
           id="booking-form-start"
           max="17:30"
           min="09:00"
@@ -74,7 +74,7 @@ exports[`BookingForm > renders correctly 1`] = `
           End
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
           id="booking-form-end"
           max="18:00"
           min="09:30"
@@ -114,7 +114,7 @@ exports[`BookingForm > renders correctly 2`] = `
         Title
       </label>
       <input
-        class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+        class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
         id="booking-form-title"
         name="title"
         type="text"
@@ -134,7 +134,7 @@ exports[`BookingForm > renders correctly 2`] = `
           Date
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
           id="booking-form-date"
           min="2026-11-19"
           name="date"
@@ -153,7 +153,7 @@ exports[`BookingForm > renders correctly 2`] = `
           Start
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
           id="booking-form-start"
           max="17:30"
           min="09:00"
@@ -173,7 +173,7 @@ exports[`BookingForm > renders correctly 2`] = `
           End
         </label>
         <input
-          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger"
+          class="touch-target rounded-s border border-line bg-surface p-3 text-m text-ink transition-colors hover:border-hover active:border-active disabled:border-disabled disabled:bg-disabled disabled:text-disabled-text user-invalid:border-danger aria-invalid:border-danger"
           id="booking-form-end"
           max="18:00"
           min="09:30"

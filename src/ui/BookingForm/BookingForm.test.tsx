@@ -1,12 +1,18 @@
 // @vitest-environment happy-dom
-import { act, waitFor } from "@testing-library/react"
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 
+import { ValidationError } from "../../domain/validation"
 import { store } from "../../store"
 import { addBooking } from "../../store/bookings"
-import { bookingOnMorning, mockedTomorrow } from "../../test/mocks"
+import {
+	bookingOnMorning,
+	mockedTomorrow,
+	mockedYesterday,
+} from "../../test/mocks"
 import {
 	expectBookingFormValues,
 	fillForm,
+	getBookingFormInput,
 	getSubmitButton,
 	renderWrapped,
 } from "../../test/uiHelpers"
@@ -17,24 +23,17 @@ import { BOOKING_FORM_FIELDS } from "./helpers"
 function renderBookingForm(
 	props: {
 		bookingInfo?: BookingInfo
-		onSuccess?: () => void
-		onError?: (error: unknown) => void
+		onSuccess?: (booking: BookingInfo) => void
 	} = {}
 ) {
-	const { bookingInfo, onSuccess = vi.fn(), onError = vi.fn() } = props
+	const { bookingInfo, onSuccess = vi.fn() } = props
 
 	const renderResult = renderWrapped({
-		ui: (
-			<BookingForm
-				onSuccess={onSuccess}
-				onError={onError}
-				bookingInfo={bookingInfo}
-			/>
-		),
+		ui: <BookingForm onSuccess={onSuccess} bookingInfo={bookingInfo} />,
 		withStore: true,
 	})
 
-	return { renderResult, bookingInfo, onSuccess, onError }
+	return { renderResult, bookingInfo, onSuccess }
 }
 
 describe("BookingForm", () => {
@@ -69,7 +68,7 @@ describe("BookingForm", () => {
 	})
 
 	it("calls onSuccess when form is submitted", async () => {
-		const { renderResult, onSuccess, onError } = renderBookingForm()
+		const { renderResult, onSuccess } = renderBookingForm()
 
 		fillForm({
 			container: renderResult.container,
@@ -85,11 +84,11 @@ describe("BookingForm", () => {
 		await waitFor(() => {
 			expect(onSuccess).toHaveBeenCalled()
 		})
-		expect(onError).not.toHaveBeenCalled()
+		expect(screen.queryByRole("alert")).not.toBeInTheDocument()
 	})
 
-	it("calls onError when form is submitted with invalid data", async () => {
-		const { renderResult, onSuccess, onError } = renderBookingForm()
+	it("shows a submit error in the form", async () => {
+		const { renderResult, onSuccess } = renderBookingForm()
 
 		fillForm({
 			container: renderResult.container,
@@ -101,9 +100,59 @@ describe("BookingForm", () => {
 			},
 		})
 
-		await waitFor(() => {
-			expect(onError).toHaveBeenCalled()
-		})
+		const alert = await screen.findByRole("alert")
+		const message = within(alert).getByText(ValidationError.DURATION_INVALID)
+		const start = getBookingFormInput(
+			renderResult.container,
+			BOOKING_FORM_FIELDS.START
+		)
+		const end = getBookingFormInput(
+			renderResult.container,
+			BOOKING_FORM_FIELDS.END
+		)
+
+		expect(start).toHaveAttribute("aria-describedby", message.id)
+		expect(end).toHaveAttribute("aria-describedby", message.id)
 		expect(onSuccess).not.toHaveBeenCalled()
+	})
+
+	it("removes a submit error when a connected field changes", async () => {
+		const { renderResult } = renderBookingForm()
+
+		fillForm({
+			container: renderResult.container,
+			submit: true,
+			values: {
+				[BOOKING_FORM_FIELDS.DATE]: mockedYesterday,
+				[BOOKING_FORM_FIELDS.START]: "15:00",
+				[BOOKING_FORM_FIELDS.END]: "10:00",
+			},
+		})
+
+		const alert = await screen.findByRole("alert")
+		const end = getBookingFormInput(
+			renderResult.container,
+			BOOKING_FORM_FIELDS.END
+		)
+
+		fireEvent.change(
+			getBookingFormInput(renderResult.container, BOOKING_FORM_FIELDS.TITLE),
+			{ target: { value: "Standup" } }
+		)
+
+		expect(screen.getByRole("alert")).toBe(alert)
+
+		fireEvent.change(end, { target: { value: "16:00" } })
+
+		const alertAfterChange = screen.getByRole("alert")
+		expect(alertAfterChange).toHaveTextContent(ValidationError.PAST_DATE)
+		expect(alertAfterChange).toHaveTextContent(ValidationError.PAST_TIME)
+		expect(alertAfterChange).not.toHaveTextContent(
+			ValidationError.TIME_RANGE_INVALID
+		)
+		expect(alertAfterChange).not.toHaveTextContent(
+			ValidationError.DURATION_INVALID
+		)
+		expect(end).not.toHaveAttribute("aria-invalid")
 	})
 })
