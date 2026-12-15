@@ -26,6 +26,11 @@ function copyBooking(booking: BookingInfo): BookingInfo {
 	return copy
 }
 
+export function resetBookings(): void {
+	bookings.length = 0
+	bookings.push(...seedBookings.map(copyBooking))
+}
+
 const BOOKINGS_PATH = "https://mrb-api/bookings"
 const MOCK_LATENCY_MS = 300
 
