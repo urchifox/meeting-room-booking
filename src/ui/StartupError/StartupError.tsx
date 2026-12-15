@@ -1,4 +1,5 @@
 import type { ReactElement } from "react"
+
 import { Button } from "../Button/Button"
 
 export function StartupError({ message }: { message: string }): ReactElement {

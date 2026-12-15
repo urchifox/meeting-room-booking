@@ -6,8 +6,8 @@ import { Provider } from "react-redux"
 
 import { store } from "./store/index.ts"
 import { App } from "./ui/App/App"
-import { getErrorMessage } from "./ui/utils/error"
 import { StartupError } from "./ui/StartupError/StartupError.tsx"
+import { getErrorMessage } from "./ui/utils/error"
 
 const rootElement = document.getElementById("root")
 
