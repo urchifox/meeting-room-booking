@@ -15,10 +15,24 @@ if (rootElement === null) {
 	)
 }
 
-createRoot(rootElement).render(
-	<StrictMode>
-		<Provider store={store}>
-			<App />
-		</Provider>
-	</StrictMode>
-)
+async function enableMocking() {
+	const { worker } = await import("./mocks/browser")
+	return worker.start({
+		serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+		onUnhandledRequest: "bypass",
+	})
+}
+
+enableMocking()
+	.then(() => {
+		createRoot(rootElement).render(
+			<StrictMode>
+				<Provider store={store}>
+					<App />
+				</Provider>
+			</StrictMode>
+		)
+	})
+	.catch((error) => {
+		console.error(error)
+	})
