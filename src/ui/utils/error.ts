@@ -12,7 +12,7 @@ export function getErrorMessage(error: unknown): string {
 	) {
 		errorMessage = error.message
 	}
-	return errorMessage
+	return errorMessage === "" ? "Unknown error" : errorMessage
 }
 
 function isStringArray(error: unknown): error is Array<string> {
@@ -27,6 +27,5 @@ export function getErrorMessagesArray(error: unknown): Array<string> {
 		return [error]
 	}
 
-	const message = getErrorMessage(error)
-	return [message === "" ? "Unknown error" : message]
+	return [getErrorMessage(error)]
 }

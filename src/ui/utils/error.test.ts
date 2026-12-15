@@ -26,6 +26,14 @@ describe("getErrorMessage", () => {
 			error: { message: 123 },
 			expected: "Unknown error",
 		},
+		{
+			error: "",
+			expected: "Unknown error",
+		},
+		{
+			error: new Error(""),
+			expected: "Unknown error",
+		},
 	])("returns $expected for $error", ({ error, expected }) => {
 		expect(getErrorMessage(error)).toBe(expected)
 	})

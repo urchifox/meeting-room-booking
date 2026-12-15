@@ -1,17 +1,5 @@
 import type { BookingInfo } from "../types/types"
-
-function getErrorMessage(body: unknown): string {
-	if (
-		typeof body === "object" &&
-		body !== null &&
-		"message" in body &&
-		typeof body.message === "string"
-	) {
-		return body.message
-	}
-
-	return "Unknown error"
-}
+import { getErrorMessage } from "../ui/utils/error"
 
 async function request<T = unknown>({
 	path,
