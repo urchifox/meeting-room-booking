@@ -26,7 +26,7 @@ function copyBooking(booking: BookingInfo): BookingInfo {
 	return copy
 }
 
-const BOOKINGS_PATH = "/mrb-api/bookings"
+const BOOKINGS_PATH = "https://mrb-api/bookings"
 const MOCK_LATENCY_MS = 300
 
 export const handlers = [

@@ -16,6 +16,7 @@ const booking = {
 } satisfies BookingInfo
 
 const headers = { "Content-Type": "application/json" }
+const bookingsUrl = "https://mrb-api/bookings"
 
 function jsonResponse(status: number, body: unknown): Response {
 	return new Response(JSON.stringify(body), { status, headers })
@@ -50,7 +51,7 @@ describe("serverAdapter", () => {
 				body: bookings,
 			})
 			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
-				`/mrb-api/bookings?date=${booking.date}`,
+				`${bookingsUrl}?date=${booking.date}`,
 				{ signal: undefined, headers }
 			)
 		})
@@ -83,7 +84,7 @@ describe("serverAdapter", () => {
 				getBookingsFromServer(booking.date, controller.signal)
 			).rejects.toMatchObject({ name: "AbortError" })
 			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
-				`/mrb-api/bookings?date=${booking.date}`,
+				`${bookingsUrl}?date=${booking.date}`,
 				{ signal: controller.signal, headers }
 			)
 		})
@@ -97,7 +98,7 @@ describe("serverAdapter", () => {
 				statusCode: 200,
 				body: booking,
 			})
-			expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/mrb-api/bookings", {
+			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(bookingsUrl, {
 				method: "POST",
 				body: JSON.stringify(booking),
 				signal: undefined,
@@ -160,7 +161,7 @@ describe("serverAdapter", () => {
 				statusCode: 200,
 				body: updated,
 			})
-			expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/mrb-api/bookings", {
+			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(bookingsUrl, {
 				method: "PUT",
 				body: JSON.stringify(updated),
 				signal: undefined,
@@ -201,7 +202,7 @@ describe("serverAdapter", () => {
 			await expect(deleteBookingFromServer(booking.id)).resolves.toEqual({
 				statusCode: 200,
 			})
-			expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/mrb-api/bookings", {
+			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(bookingsUrl, {
 				method: "DELETE",
 				body: JSON.stringify(booking.id),
 				signal: undefined,

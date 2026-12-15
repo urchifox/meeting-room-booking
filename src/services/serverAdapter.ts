@@ -22,7 +22,7 @@ async function request<T = unknown>({
 	init?: RequestInit
 	signal?: AbortSignal
 }): Promise<SuccessResponse<T> | NotFoundResponse | ConflictResponse> {
-	const response = await fetch(`/mrb-api${path}`, {
+	const response = await fetch(`https://mrb-api${path}`, {
 		...init,
 		signal,
 		headers: { "Content-Type": "application/json" },
