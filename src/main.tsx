@@ -6,6 +6,8 @@ import { Provider } from "react-redux"
 
 import { store } from "./store/index.ts"
 import { App } from "./ui/App/App"
+import { getErrorMessage } from "./ui/utils/error"
+import { StartupError } from "./ui/StartupError/StartupError.tsx"
 
 const rootElement = document.getElementById("root")
 
@@ -33,6 +35,10 @@ enableMocking()
 			</StrictMode>
 		)
 	})
-	.catch((error) => {
-		console.error(error)
+	.catch((error: unknown) => {
+		createRoot(rootElement).render(
+			<StrictMode>
+				<StartupError message={getErrorMessage(error)} />
+			</StrictMode>
+		)
 	})
