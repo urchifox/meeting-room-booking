@@ -16,15 +16,12 @@ function getErrorMessage(body: unknown): string {
 async function request<T = unknown>({
 	path,
 	init,
-	signal,
 }: {
 	path: string
 	init?: RequestInit
-	signal?: AbortSignal
 }): Promise<SuccessResponse<T> | NotFoundResponse | ConflictResponse> {
 	const response = await fetch(`https://mrb-api${path}`, {
 		...init,
-		signal,
 		headers: { "Content-Type": "application/json" },
 	})
 	const statusCode = response.status
@@ -64,12 +61,10 @@ type ConflictResponse = ErrorResponse<409>
 const BOOKINGS_PATH = "/bookings"
 
 export const getBookingsFromServer = async (
-	date: string,
-	signal?: AbortSignal
+	date: string
 ): Promise<SuccessResponse<Array<BookingInfo>>> => {
 	const response = await request<Array<BookingInfo>>({
 		path: `${BOOKINGS_PATH}?date=${date}`,
-		signal,
 	})
 	if (response.statusCode !== 200) {
 		throw new Error(response.message)

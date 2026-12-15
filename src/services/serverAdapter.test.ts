@@ -52,7 +52,7 @@ describe("serverAdapter", () => {
 			})
 			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
 				`${bookingsUrl}?date=${booking.date}`,
-				{ signal: undefined, headers }
+				{ headers }
 			)
 		})
 
@@ -73,21 +73,6 @@ describe("serverAdapter", () => {
 				"Unexpected status 500"
 			)
 		})
-
-		it("forwards an abort signal and rejects when the request is aborted", async () => {
-			const controller = new AbortController()
-			const fetchMock = installFetch(
-				new DOMException("The operation was aborted", "AbortError")
-			)
-
-			await expect(
-				getBookingsFromServer(booking.date, controller.signal)
-			).rejects.toMatchObject({ name: "AbortError" })
-			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
-				`${bookingsUrl}?date=${booking.date}`,
-				{ signal: controller.signal, headers }
-			)
-		})
 	})
 
 	describe("addBookingToServer", () => {
@@ -101,7 +86,6 @@ describe("serverAdapter", () => {
 			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(bookingsUrl, {
 				method: "POST",
 				body: JSON.stringify(booking),
-				signal: undefined,
 				headers,
 			})
 		})
@@ -164,7 +148,6 @@ describe("serverAdapter", () => {
 			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(bookingsUrl, {
 				method: "PUT",
 				body: JSON.stringify(updated),
-				signal: undefined,
 				headers,
 			})
 		})
@@ -205,7 +188,6 @@ describe("serverAdapter", () => {
 			expect(fetchMock).toHaveBeenCalledExactlyOnceWith(bookingsUrl, {
 				method: "DELETE",
 				body: JSON.stringify(booking.id),
-				signal: undefined,
 				headers,
 			})
 		})
