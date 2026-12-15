@@ -66,10 +66,12 @@ export const getBookingsFromServer = async (
 	const response = await request<Array<BookingInfo>>({
 		path: `${BOOKINGS_PATH}?date=${date}`,
 	})
-	if (response.statusCode !== 200) {
-		throw new Error(response.message)
+
+	if (response.statusCode === 200) {
+		return response
 	}
-	return response
+
+	throw new Error(response.message)
 }
 
 export const addBookingToServer = async (
@@ -79,10 +81,12 @@ export const addBookingToServer = async (
 		path: BOOKINGS_PATH,
 		init: { method: "POST", body: JSON.stringify(booking) },
 	})
-	if (response.statusCode === 404) {
-		throw new Error(response.message)
+
+	if (response.statusCode === 200 || response.statusCode === 409) {
+		return response
 	}
-	return response
+
+	throw new Error(response.message)
 }
 
 export const updateBookingOnServer = async (
@@ -92,10 +96,12 @@ export const updateBookingOnServer = async (
 		path: BOOKINGS_PATH,
 		init: { method: "PUT", body: JSON.stringify(booking) },
 	})
-	if (response.statusCode === 409) {
-		throw new Error(response.message)
+
+	if (response.statusCode === 200 || response.statusCode === 404) {
+		return response
 	}
-	return response
+
+	throw new Error(response.message)
 }
 
 export const deleteBookingFromServer = async (
@@ -105,11 +111,14 @@ export const deleteBookingFromServer = async (
 		path: BOOKINGS_PATH,
 		init: { method: "DELETE", body: JSON.stringify(id) },
 	})
+
 	if (response.statusCode === 200) {
 		return { statusCode: 200 }
 	}
-	if (response.statusCode === 409) {
-		throw new Error(response.message)
+
+	if (response.statusCode === 404) {
+		return response
 	}
-	return response
+
+	throw new Error(response.message)
 }
