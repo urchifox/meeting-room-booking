@@ -1,5 +1,5 @@
 import type { BookingInfo } from "../types/types"
-import { getErrorMessage } from "../ui/utils/error"
+import { getErrorMessage } from "../utils/error"
 
 async function request<T = unknown>({
 	path,

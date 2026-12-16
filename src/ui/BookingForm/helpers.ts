@@ -1,7 +1,7 @@
 import { isHourMinute, isYearMonthDay } from "../../domain/date"
 import { ValidationError } from "../../domain/validation"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
-import { getErrorMessagesArray } from "../utils/error"
+import { getErrorMessagesArray } from "../../utils/error"
 
 export enum BOOKING_FORM_FIELDS {
 	TITLE = "title",

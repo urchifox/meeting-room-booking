@@ -19,7 +19,7 @@ import type {
 	ValidationResult,
 	YearMonthDay,
 } from "../../types/types"
-import { getErrorMessage } from "../../ui/utils/error"
+import { getErrorMessage } from "../../utils/error"
 import {
 	bookingsSlice,
 	selectBookingById,
