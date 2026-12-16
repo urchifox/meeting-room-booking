@@ -18,6 +18,7 @@ import type {
 	ValidationResult,
 	YearMonthDay,
 } from "../../types/types"
+import { getErrorMessage } from "../../ui/utils/error"
 import { bookingsSlice, selectBookingsByDay } from "./bookingsSlice"
 import { BookingsStatus, BookingsThunkType } from "./types"
 
@@ -72,10 +73,10 @@ export const loadBookingsForDay = createAsyncThunk<
 
 			onFulfilled(bookings)
 			return bookings
-		} catch (_) {
+		} catch (error) {
 			pendingLoads.delete(date)
 			onFulfilled(BookingsStatus.ERROR)
-			return rejectWithValue("Failed to load bookings")
+			return rejectWithValue(`Failed to load bookings: ${getErrorMessage(error)}`)
 		}
 	}
 )
@@ -154,8 +155,8 @@ export const addBooking = createAsyncThunk<
 			}
 			dispatch(bookingsSlice.actions.addBooking(booking))
 			return result
-		} catch (_) {
-			return rejectWithValue("Failed to add booking")
+		} catch (error) {
+			return rejectWithValue(`Failed to add booking: ${getErrorMessage(error)}`)
 		}
 	},
 	{
@@ -191,8 +192,10 @@ export const updateBooking = createAsyncThunk<
 			}
 			dispatch(bookingsSlice.actions.updateBooking(booking))
 			return result
-		} catch (_) {
-			return rejectWithValue("Failed to update booking")
+		} catch (error) {
+			return rejectWithValue(
+				`Failed to update booking: ${getErrorMessage(error)}`
+			)
 		}
 	},
 	{
@@ -237,8 +240,10 @@ export const deleteBooking = createAsyncThunk<
 			}
 			dispatch(bookingsSlice.actions.deleteBooking(id))
 			return result
-		} catch (_) {
-			return rejectWithValue("Failed to delete booking")
+		} catch (error) {
+			return rejectWithValue(
+				`Failed to delete booking: ${getErrorMessage(error)}`
+			)
 		}
 	},
 	{
