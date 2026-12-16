@@ -27,7 +27,7 @@ async function request<T = unknown>({
 			return { statusCode, message }
 		}
 		default: {
-			throw new Error(`Unexpected status ${String(statusCode)}`)
+			throw new Error(`Unexpected status ${String(statusCode)}: ${message}`)
 		}
 	}
 }
