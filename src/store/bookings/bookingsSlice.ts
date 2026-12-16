@@ -10,7 +10,12 @@ import {
 import { excludeBooking, sortBookings } from "../../domain/bookings"
 import { getToday } from "../../domain/date"
 import { type BookingInfo, type YearMonthDay } from "../../types/types"
-import { type BookingsState, BookingsStatus, BookingsThunkType } from "./types"
+import { isBooking, isBookingsError } from "./typeGuards"
+import {
+	type BookingsList,
+	type BookingsState,
+	BookingsThunkType,
+} from "./types"
 
 const MUTATION_THUNK_TYPES = [
 	BookingsThunkType.ADD,
@@ -35,7 +40,7 @@ export const bookingsSlice = createSlice({
 			;(Object.keys(state.bookingsByDate) as Array<YearMonthDay>).forEach(
 				(date) => {
 					const bookings = getBookingsByDay(state, date)
-					if (bookings === BookingsStatus.ERROR) {
+					if (isBookingsError(bookings)) {
 						delete state.bookingsByDate[date]
 					}
 				}
@@ -47,7 +52,7 @@ export const bookingsSlice = createSlice({
 			state: BookingsState,
 			action: PayloadAction<{
 				date: YearMonthDay
-				bookings: Array<BookingInfo> | BookingsStatus
+				bookings: BookingsList
 			}>
 		) => {
 			const { date, bookings } = action.payload
@@ -191,16 +196,12 @@ function getBookingById(
 		date === undefined
 			? Object.values(state.bookingsByDate)
 					.flat()
-					.filter((item) => typeof item !== "string" && item !== undefined)
+					.filter((item) => isBooking(item))
 			: getBookingsByDay(state, date)
 	if (!Array.isArray(bookingsToSearch)) {
 		return null
 	}
-	return (
-		bookingsToSearch.find(
-			(booking) => typeof booking !== "string" && booking?.id === id
-		) ?? null
-	)
+	return bookingsToSearch.find((booking) => booking.id === id) ?? null
 }
 
 export const bookingsReducer = bookingsSlice.reducer

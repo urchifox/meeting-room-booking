@@ -4,9 +4,10 @@ import { type ReactElement, useEffect } from "react"
 
 import { getToday } from "../../domain/date"
 import {
-	BookingsStatus,
 	activateDate,
 	deleteBooking,
+	isBookingsError,
+	isBookingsLoading,
 	loadBookingsForDay,
 	retryLoadBookingsForDay,
 	selectActiveDate,
@@ -14,6 +15,7 @@ import {
 	selectIsMutationPending,
 } from "../../store/bookings"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
+import { getErrorMessage } from "../../utils/error"
 import { BookingForm } from "../BookingForm/BookingForm"
 import { BookingsList } from "../BookingsList/BookingsList"
 import { Button } from "../Button/Button"
@@ -21,7 +23,6 @@ import { Input } from "../Input/Input"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
-import { getErrorMessage } from "../utils/error"
 import { BookingChangeType, useListAnnouncement } from "./useListAnnouncement"
 
 export const loadingText = "Loading..."
@@ -142,7 +143,7 @@ export function PageBooking(): ReactElement {
 			return
 		}
 
-		const request = dispatch(loadBookingsForDay(activeDate))
+		const request = dispatch(loadBookingsForDay({ date: activeDate }))
 		void request.unwrap().catch(() => {})
 
 		return request.abort
@@ -177,13 +178,16 @@ export function PageBooking(): ReactElement {
 						iconUrl={addIcon}
 					/>
 				</div>
-				{(bookings === null || bookings === BookingsStatus.LOADING) && (
+				{(bookings === null || isBookingsLoading(bookings)) && (
 					<p className="mt-10 text-l text-muted">{loadingText}</p>
 				)}
-				{bookings === BookingsStatus.ERROR && (
+				{isBookingsError(bookings) && (
 					<>
 						<p className="mt-10 mb-2 text-center text-l text-muted">
 							{errorText}
+						</p>
+						<p className="mb-2 text-center text-m whitespace-pre-line text-danger">
+							{bookings.message}
 						</p>
 						<Button
 							className="mx-auto"

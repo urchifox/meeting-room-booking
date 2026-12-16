@@ -24,8 +24,10 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 - Pure validation as discriminated unions
   (`{ valid: true }` | `{ valid: false, errors }`),
   with `YYYY-MM-DD` / `HH:mm` template-literal types checked at runtime via dayjs
-- In-memory server adapter that mimics an HTTP API (`200` / `404` / `409`)
-  and copies bookings so callers cannot mutate stored records
+- `serverAdapter` fetches `https://mrb-api` and returns `200` / `404` / `409`;
+  MSW in `src/mocks` intercepts those requests in the browser,
+  keeps bookings in memory,
+  and copies them so callers cannot mutate stored records
 - Tests at domain, store, and UI levels with Vitest and Testing Library
   (`happy-dom` for component tests;
   `jsdom` and `axe-core` for the page accessibility check)
@@ -39,6 +41,7 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 - **Vite** for the dev server and production build
 - **Redux Toolkit** and **React Redux** for application state
 - **dayjs** for dates and times
+- **MSW** for the in-browser API (`src/mocks`; worker script in `public`)
 - **Tailwind CSS 4** (`@tailwindcss/vite`); theme in `src/index.css`;
   **clsx** / `tw` helpers; **prettier-plugin-tailwindcss**;
   **PostCSS** + Autoprefixer
@@ -53,15 +56,17 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
 
 **Layered architecture.** `domain` owns the rules
 and does not import React or Redux.
-`services` is the only place that stores bookings.
+`services` is the only place that calls the API.
+`mocks` is the only place that stores bookings.
 `store` orchestrates loading and mutations.
 `ui` renders state and dispatches actions.
 Data flows one way: page → thunk → domain use case → server adapter → slice;
 components read state only through selectors.
 
-**Adapter.** `serverAdapter` stands in for an HTTP API.
-It returns status-style results (`200`, `404`, `409`)
-and copies bookings on the way in and out,
+**Adapter.** `serverAdapter` calls `https://mrb-api` with `fetch`.
+It returns status-style results (`200`, `404`, `409`).
+MSW handlers in `src/mocks` stand in for that API,
+keep bookings in memory, and copy them on the way in and out,
 so callers cannot mutate the stored records.
 Domain use cases (`tryAddBooking`, `tryUpdateBooking`, `tryDeleteBooking`)
 translate those results into a `ValidationResult`.
@@ -106,7 +111,8 @@ https://urchifox.github.io/meeting-room-booking/
 src/
   types/       shared models (booking, time range, validation result)
   domain/      booking rules, date helpers, validation, and booking use cases
-  services/    in-memory server adapter
+  services/    fetch client for `https://mrb-api`
+  mocks/       MSW setup, handlers, and seed bookings
   store/       Redux store and the bookings feature (slice, thunks, selectors)
   ui/          React page and components (Tailwind CSS)
   test/        Vitest setup, mocks, and test helpers
@@ -114,5 +120,5 @@ src/
 
 ## Known Limitations
 
-There is no backend: a mocked server adapter keeps bookings in memory,
+There is no backend: MSW handlers keep bookings in memory,
 and they reset when the page reloads.

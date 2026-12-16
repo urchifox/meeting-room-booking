@@ -6,6 +6,8 @@ import { Provider } from "react-redux"
 
 import { store } from "./store/index.ts"
 import { App } from "./ui/App/App"
+import { StartupError } from "./ui/StartupError/StartupError.tsx"
+import { getErrorMessage } from "./utils/error"
 
 const rootElement = document.getElementById("root")
 
@@ -15,10 +17,28 @@ if (rootElement === null) {
 	)
 }
 
-createRoot(rootElement).render(
-	<StrictMode>
-		<Provider store={store}>
-			<App />
-		</Provider>
-	</StrictMode>
-)
+async function enableMocking() {
+	const { worker } = await import("./mocks/browser")
+	return worker.start({
+		serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+		onUnhandledRequest: "bypass",
+	})
+}
+
+enableMocking()
+	.then(() => {
+		createRoot(rootElement).render(
+			<StrictMode>
+				<Provider store={store}>
+					<App />
+				</Provider>
+			</StrictMode>
+		)
+	})
+	.catch((error: unknown) => {
+		createRoot(rootElement).render(
+			<StrictMode>
+				<StartupError message={getErrorMessage(error)} />
+			</StrictMode>
+		)
+	})

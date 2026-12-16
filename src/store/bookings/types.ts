@@ -6,14 +6,24 @@ export type BookingsState = {
 	isMutationPending: boolean
 }
 
-export type BookingsByDate = Partial<
-	Record<YearMonthDay, Array<BookingInfo> | BookingsStatus>
->
+export type BookingsList = Array<BookingInfo> | BookingsLoading | BookingsError
+
+export type BookingsByDate = Partial<Record<YearMonthDay, BookingsList>>
 
 export enum BookingsStatus {
 	LOADING = "LOADING",
 	ERROR = "ERROR",
 }
+
+export type BookingsLoading = {
+	status: BookingsStatus.LOADING
+}
+
+export type BookingsError = {
+	status: BookingsStatus.ERROR
+	message: string
+}
+
 export enum BookingsThunkType {
 	LOAD_FOR_DAY = "bookings/loadBookingsForDay",
 	RETRY_LOAD_FOR_DAY = "bookings/retryLoadBookingsForDay",

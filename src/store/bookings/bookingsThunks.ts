@@ -13,13 +13,20 @@ import {
 	tryUpdateBooking,
 } from "../../domain/bookings"
 import { getCurrentTime, getToday } from "../../domain/date"
+import { isServerErrorResult } from "../../types/typeGuards"
 import type {
 	BookingInfo,
 	ValidationResult,
 	YearMonthDay,
 } from "../../types/types"
-import { bookingsSlice, selectBookingsByDay } from "./bookingsSlice"
-import { BookingsStatus, BookingsThunkType } from "./types"
+import { getErrorMessage } from "../../utils/error"
+import {
+	bookingsSlice,
+	selectBookingById,
+	selectBookingsByDay,
+} from "./bookingsSlice"
+import { isBookingsError, isBookingsLoading } from "./typeGuards"
+import { type BookingsList, BookingsStatus, BookingsThunkType } from "./types"
 
 const pendingLoads = new Map<YearMonthDay, Promise<Array<BookingInfo>>>()
 
@@ -29,12 +36,15 @@ export function clearPendingLoads(): void {
 
 export const loadBookingsForDay = createAsyncThunk<
 	Array<BookingInfo>,
-	YearMonthDay,
+	{
+		date: YearMonthDay
+		force?: true
+	},
 	{ state: RootState; rejectValue: string }
 >(
 	BookingsThunkType.LOAD_FOR_DAY,
-	async (date, { getState, dispatch, rejectWithValue, signal }) => {
-		const onFulfilled = (result: Array<BookingInfo> | BookingsStatus) => {
+	async ({ date, force }, { getState, dispatch, rejectWithValue, signal }) => {
+		const onFulfilled = (result: BookingsList) => {
 			onLoadFulfilled({
 				result,
 				date,
@@ -47,7 +57,7 @@ export const loadBookingsForDay = createAsyncThunk<
 		try {
 			const bookings = await (async function () {
 				const storedBookings = selectBookingsByDay(getState(), date)
-				if (Array.isArray(storedBookings)) {
+				if (force !== true && Array.isArray(storedBookings)) {
 					return storedBookings
 				}
 
@@ -59,7 +69,7 @@ export const loadBookingsForDay = createAsyncThunk<
 				dispatch(
 					bookingsSlice.actions.setBookingsForDate({
 						date,
-						bookings: BookingsStatus.LOADING,
+						bookings: { status: BookingsStatus.LOADING },
 					})
 				)
 
@@ -72,10 +82,11 @@ export const loadBookingsForDay = createAsyncThunk<
 
 			onFulfilled(bookings)
 			return bookings
-		} catch (_) {
+		} catch (error) {
 			pendingLoads.delete(date)
-			onFulfilled(BookingsStatus.ERROR)
-			return rejectWithValue("Failed to load bookings")
+			const message = getErrorMessage(error)
+			onFulfilled({ status: BookingsStatus.ERROR, message })
+			return rejectWithValue(`Failed to load bookings: ${message}`)
 		}
 	}
 )
@@ -87,14 +98,14 @@ function onLoadFulfilled({
 	getState,
 	aborted,
 }: {
-	result: Array<BookingInfo> | BookingsStatus
+	result: BookingsList
 	date: YearMonthDay
 	dispatch: ThunkDispatch<RootState, unknown, UnknownAction>
 	getState: () => RootState
 	aborted: boolean
 }) {
 	if (aborted) {
-		if (selectBookingsByDay(getState(), date) !== BookingsStatus.LOADING) {
+		if (!isBookingsLoading(selectBookingsByDay(getState(), date))) {
 			return
 		}
 		if (Array.isArray(result)) {
@@ -123,7 +134,7 @@ export const retryLoadBookingsForDay = createAsyncThunk<
 	{ state: RootState; rejectValue: string }
 >(BookingsThunkType.RETRY_LOAD_FOR_DAY, (date, { dispatch }) => {
 	dispatch(bookingsSlice.actions.removeBookingsForDate(date))
-	return dispatch(loadBookingsForDay(date)).unwrap()
+	return dispatch(loadBookingsForDay({ date })).unwrap()
 })
 
 export const addBooking = createAsyncThunk<
@@ -138,8 +149,8 @@ export const addBooking = createAsyncThunk<
 			dispatch,
 			getState,
 		})
-		if (otherBookings === null) {
-			return rejectWithValue("Bookings not found")
+		if (typeof otherBookings === "string") {
+			return rejectWithValue(otherBookings)
 		}
 
 		try {
@@ -150,12 +161,18 @@ export const addBooking = createAsyncThunk<
 				currentTime: getCurrentTime(),
 			})
 			if (!result.valid) {
+				await reloadAfterServerError({
+					result,
+					state: getState(),
+					booking,
+					dispatch,
+				})
 				return rejectWithValue(result.errors)
 			}
 			dispatch(bookingsSlice.actions.addBooking(booking))
 			return result
-		} catch (_) {
-			return rejectWithValue("Failed to add booking")
+		} catch (error) {
+			return rejectWithValue(`Failed to add booking: ${getErrorMessage(error)}`)
 		}
 	},
 	{
@@ -175,8 +192,8 @@ export const updateBooking = createAsyncThunk<
 			dispatch,
 			getState,
 		})
-		if (otherBookings === null) {
-			return rejectWithValue("Bookings not found")
+		if (typeof otherBookings === "string") {
+			return rejectWithValue(otherBookings)
 		}
 
 		try {
@@ -187,12 +204,20 @@ export const updateBooking = createAsyncThunk<
 				currentTime: getCurrentTime(),
 			})
 			if (!result.valid) {
+				await reloadAfterServerError({
+					result,
+					state: getState(),
+					booking,
+					dispatch,
+				})
 				return rejectWithValue(result.errors)
 			}
 			dispatch(bookingsSlice.actions.updateBooking(booking))
 			return result
-		} catch (_) {
-			return rejectWithValue("Failed to update booking")
+		} catch (error) {
+			return rejectWithValue(
+				`Failed to update booking: ${getErrorMessage(error)}`
+			)
 		}
 	},
 	{
@@ -212,10 +237,12 @@ async function getOtherBookings({
 	let bookingsOfDate = selectBookingsByDay(getState(), booking.date)
 
 	if (!Array.isArray(bookingsOfDate)) {
-		await dispatch(loadBookingsForDay(booking.date))
+		await dispatch(loadBookingsForDay({ date: booking.date }))
 		bookingsOfDate = selectBookingsByDay(getState(), booking.date)
 		if (!Array.isArray(bookingsOfDate)) {
-			return null
+			return isBookingsError(bookingsOfDate)
+				? `Bookings not found: ${bookingsOfDate.message}`
+				: "Bookings not found"
 		}
 	}
 
@@ -229,19 +256,67 @@ export const deleteBooking = createAsyncThunk<
 	{ state: RootState; rejectValue: Array<string> | string }
 >(
 	BookingsThunkType.DELETE,
-	async (id, { dispatch, rejectWithValue }) => {
+	async (id, { dispatch, rejectWithValue, getState }) => {
 		try {
 			const result = await tryDeleteBooking(id)
 			if (!result.valid) {
+				await reloadAfterServerError({
+					result,
+					state: getState(),
+					booking: selectBookingById(getState(), id),
+					dispatch,
+				})
 				return rejectWithValue(result.errors)
 			}
 			dispatch(bookingsSlice.actions.deleteBooking(id))
 			return result
-		} catch (_) {
-			return rejectWithValue("Failed to delete booking")
+		} catch (error) {
+			return rejectWithValue(
+				`Failed to delete booking: ${getErrorMessage(error)}`
+			)
 		}
 	},
 	{
 		condition: (_, { getState }) => !getState().bookings.isMutationPending,
 	}
 )
+
+async function reloadAfterServerError({
+	result,
+	state,
+	booking,
+	dispatch,
+}: {
+	result: ValidationResult
+	state: RootState
+	booking: BookingInfo | null
+	dispatch: ThunkDispatch<RootState, unknown, UnknownAction>
+}): Promise<void> {
+	if (!isServerErrorResult(result)) {
+		return
+	}
+
+	const uniqueDates = [...new Set(datesToReload(state, booking))]
+	await Promise.all(
+		uniqueDates.map((date) =>
+			dispatch(loadBookingsForDay({ date, force: true }))
+				.unwrap()
+				.catch(() => undefined)
+		)
+	)
+}
+
+function datesToReload(
+	state: RootState,
+	booking: BookingInfo | null
+): Array<YearMonthDay> {
+	if (booking === null) {
+		return []
+	}
+
+	const storedBooking = selectBookingById(state, booking.id)
+	if (storedBooking === null || storedBooking.date === booking.date) {
+		return [booking.date]
+	}
+	return [storedBooking.date, booking.date]
+}

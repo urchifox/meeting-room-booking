@@ -287,6 +287,11 @@ exports[`PageBooking > rendering > renders correctly when error 1`] = `
       >
         Error loading bookings
       </p>
+      <p
+        class="mb-2 text-center text-m whitespace-pre-line text-danger"
+      >
+        offline
+      </p>
       <button
         class="bg-accent transition-colors hover:bg-hover active:bg-active disabled:bg-disabled group flex touch-target grow-0 items-center justify-center gap-2 rounded-m px-9 py-3 mx-auto"
       >

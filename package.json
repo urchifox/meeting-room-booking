@@ -61,6 +61,7 @@
 		"globals": "16.3.0",
 		"happy-dom": "21.0.4",
 		"jsdom": "31.3.0",
+		"msw": "2.15.0",
 		"postcss": "8.5.6",
 		"prettier": "3.10.2",
 		"prettier-plugin-tailwindcss": "0.8.1",
@@ -70,5 +71,10 @@
 		"vite-plugin-dynamic-import": "1.6.0",
 		"vite-plugin-static-copy": "3.1.0",
 		"vitest": "3.2.7"
+	},
+	"msw": {
+		"workerDirectory": [
+			"public"
+		]
 	}
 }
