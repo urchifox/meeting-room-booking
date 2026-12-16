@@ -73,6 +73,22 @@ describe("serverAdapter", () => {
 				"Unexpected status 500"
 			)
 		})
+
+		it("throws when a successful response body is not valid JSON", async () => {
+			installFetch(() => new Response("not-json", { status: 200 }))
+
+			await expect(getBookingsFromServer(booking.date)).rejects.toThrow(
+				"Response body is missing or not valid JSON"
+			)
+		})
+
+		it("throws when a successful response body is null", async () => {
+			installFetch(() => jsonResponse(200, null))
+
+			await expect(getBookingsFromServer(booking.date)).rejects.toThrow(
+				"Response body is missing or not valid JSON"
+			)
+		})
 	})
 
 	describe("addBookingToServer", () => {

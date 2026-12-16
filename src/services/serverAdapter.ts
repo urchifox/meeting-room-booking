@@ -28,6 +28,9 @@ async function request<T = unknown>({
 
 	switch (statusCode) {
 		case 200: {
+			if (body === null) {
+				throw new Error("Response body is missing or not valid JSON")
+			}
 			return { statusCode, body: body as T }
 		}
 		case 404: {
