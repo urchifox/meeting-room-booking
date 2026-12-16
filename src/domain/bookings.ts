@@ -23,6 +23,7 @@ function convertServerResponceToValidationResult(
 	return {
 		valid: false,
 		errors: [response.message],
+		isServerError: true,
 	}
 }
 

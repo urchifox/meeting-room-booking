@@ -189,6 +189,7 @@ describe("bookings server errors", () => {
 		expect(duplicate).toEqual({
 			valid: false,
 			errors: ["A booking with this id already exists"],
+			isServerError: true,
 		})
 		expect(addBookingToServer).toHaveBeenCalledTimes(2)
 	})
@@ -209,6 +210,7 @@ describe("bookings server errors", () => {
 		expect(result).toEqual({
 			valid: false,
 			errors: ["Booking was not found"],
+			isServerError: true,
 		})
 		expect(updateBookingOnServer).toHaveBeenCalledOnce()
 	})
@@ -224,6 +226,7 @@ describe("bookings server errors", () => {
 		expect(result).toEqual({
 			valid: false,
 			errors: ["Booking was not found"],
+			isServerError: true,
 		})
 		expect(deleteBookingFromServer).toHaveBeenCalledExactlyOnceWith(
 			"missing-booking"

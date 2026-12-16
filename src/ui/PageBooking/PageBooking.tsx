@@ -143,7 +143,7 @@ export function PageBooking(): ReactElement {
 			return
 		}
 
-		const request = dispatch(loadBookingsForDay(activeDate))
+		const request = dispatch(loadBookingsForDay({ date: activeDate }))
 		void request.unwrap().catch(() => {})
 
 		return request.abort

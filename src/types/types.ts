@@ -32,4 +32,5 @@ export type ValidationResult =
 	| {
 			valid: false
 			errors: Array<string>
+			isServerError?: true
 	  }
