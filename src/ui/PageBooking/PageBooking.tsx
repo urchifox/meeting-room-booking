@@ -4,9 +4,10 @@ import { type ReactElement, useEffect } from "react"
 
 import { getToday } from "../../domain/date"
 import {
-	BookingsStatus,
 	activateDate,
 	deleteBooking,
+	isBookingsError,
+	isBookingsLoading,
 	loadBookingsForDay,
 	retryLoadBookingsForDay,
 	selectActiveDate,
@@ -177,13 +178,16 @@ export function PageBooking(): ReactElement {
 						iconUrl={addIcon}
 					/>
 				</div>
-				{(bookings === null || bookings === BookingsStatus.LOADING) && (
+				{(bookings === null || isBookingsLoading(bookings)) && (
 					<p className="mt-10 text-l text-muted">{loadingText}</p>
 				)}
-				{bookings === BookingsStatus.ERROR && (
+				{isBookingsError(bookings) && (
 					<>
 						<p className="mt-10 mb-2 text-center text-l text-muted">
 							{errorText}
+						</p>
+						<p className="mb-2 text-center text-m whitespace-pre-line text-danger">
+							{bookings.message}
 						</p>
 						<Button
 							className="mx-auto"

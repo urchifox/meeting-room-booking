@@ -20,7 +20,8 @@ import type {
 } from "../../types/types"
 import { getErrorMessage } from "../../ui/utils/error"
 import { bookingsSlice, selectBookingsByDay } from "./bookingsSlice"
-import { BookingsStatus, BookingsThunkType } from "./types"
+import { isBookingsError, isBookingsLoading } from "./typeGuards"
+import { type BookingsList, BookingsStatus, BookingsThunkType } from "./types"
 
 const pendingLoads = new Map<YearMonthDay, Promise<Array<BookingInfo>>>()
 
@@ -35,7 +36,7 @@ export const loadBookingsForDay = createAsyncThunk<
 >(
 	BookingsThunkType.LOAD_FOR_DAY,
 	async (date, { getState, dispatch, rejectWithValue, signal }) => {
-		const onFulfilled = (result: Array<BookingInfo> | BookingsStatus) => {
+		const onFulfilled = (result: BookingsList) => {
 			onLoadFulfilled({
 				result,
 				date,
@@ -60,7 +61,7 @@ export const loadBookingsForDay = createAsyncThunk<
 				dispatch(
 					bookingsSlice.actions.setBookingsForDate({
 						date,
-						bookings: BookingsStatus.LOADING,
+						bookings: { status: BookingsStatus.LOADING },
 					})
 				)
 
@@ -75,8 +76,9 @@ export const loadBookingsForDay = createAsyncThunk<
 			return bookings
 		} catch (error) {
 			pendingLoads.delete(date)
-			onFulfilled(BookingsStatus.ERROR)
-			return rejectWithValue(`Failed to load bookings: ${getErrorMessage(error)}`)
+			const message = getErrorMessage(error)
+			onFulfilled({ status: BookingsStatus.ERROR, message })
+			return rejectWithValue(`Failed to load bookings: ${message}`)
 		}
 	}
 )
@@ -88,14 +90,14 @@ function onLoadFulfilled({
 	getState,
 	aborted,
 }: {
-	result: Array<BookingInfo> | BookingsStatus
+	result: BookingsList
 	date: YearMonthDay
 	dispatch: ThunkDispatch<RootState, unknown, UnknownAction>
 	getState: () => RootState
 	aborted: boolean
 }) {
 	if (aborted) {
-		if (selectBookingsByDay(getState(), date) !== BookingsStatus.LOADING) {
+		if (!isBookingsLoading(selectBookingsByDay(getState(), date))) {
 			return
 		}
 		if (Array.isArray(result)) {
@@ -139,8 +141,8 @@ export const addBooking = createAsyncThunk<
 			dispatch,
 			getState,
 		})
-		if (otherBookings === null) {
-			return rejectWithValue("Bookings not found")
+		if (typeof otherBookings === "string") {
+			return rejectWithValue(otherBookings)
 		}
 
 		try {
@@ -176,8 +178,8 @@ export const updateBooking = createAsyncThunk<
 			dispatch,
 			getState,
 		})
-		if (otherBookings === null) {
-			return rejectWithValue("Bookings not found")
+		if (typeof otherBookings === "string") {
+			return rejectWithValue(otherBookings)
 		}
 
 		try {
@@ -218,7 +220,9 @@ async function getOtherBookings({
 		await dispatch(loadBookingsForDay(booking.date))
 		bookingsOfDate = selectBookingsByDay(getState(), booking.date)
 		if (!Array.isArray(bookingsOfDate)) {
-			return null
+			return isBookingsError(bookingsOfDate)
+				? `Bookings not found: ${bookingsOfDate.message}`
+				: "Bookings not found"
 		}
 	}
 

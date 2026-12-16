@@ -177,6 +177,7 @@ describe("PageBooking", () => {
 			})
 
 			await screen.findByText(errorText)
+			expect(screen.getByText("offline")).toBeInTheDocument()
 			expect(renderResult.container).toMatchSnapshot()
 		})
 	})
@@ -273,6 +274,7 @@ describe("PageBooking", () => {
 
 			await screen.findByRole("button", { name: buttonTextRetry })
 			expect(screen.getByText(errorText)).toBeInTheDocument()
+			expect(screen.getByText("still offline")).toBeInTheDocument()
 		})
 	})
 
@@ -374,6 +376,27 @@ describe("PageBooking", () => {
 			})
 
 			await expectBookingFormError(bookingModal, errors)
+		})
+
+		it("shows the thrown error when adding a booking fails", async () => {
+			const message = "Failed to add booking: Unexpected status 500"
+			vi.mocked(tryAddBooking).mockRejectedValueOnce(
+				new Error("Unexpected status 500")
+			)
+			await renderAndWaitBookingsLoad()
+			const bookingModal =
+				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+			clickAddBookingButton()
+			fillForm({
+				container: bookingModal,
+				submit: true,
+				values: {
+					[BOOKING_FORM_FIELDS.START]: bookingOnEvening.timeRange.start,
+					[BOOKING_FORM_FIELDS.END]: bookingOnEvening.timeRange.end,
+				},
+			})
+
+			await expectBookingFormError(bookingModal, [message])
 		})
 
 		it("keeps the typed values in the booking dialog when a save fails", async () => {
@@ -543,6 +566,21 @@ describe("PageBooking", () => {
 
 			await expectBookingFormError(bookingModal, errors)
 		})
+
+		it("shows the thrown error when updating a booking fails", async () => {
+			const message = "Failed to update booking: Unexpected status 500"
+			vi.mocked(tryUpdateBooking).mockRejectedValueOnce(
+				new Error("Unexpected status 500")
+			)
+			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
+			const bookingModal =
+				screen.getByTestId<HTMLDialogElement>(bookingModalTestId)
+
+			clickEditBookingButton(renderResult, bookings[0])
+			fireEvent.click(screen.getByRole("button", { name: buttonTextUpdate }))
+
+			await expectBookingFormError(bookingModal, [message])
+		})
 	})
 
 	describe("delete", () => {
@@ -648,6 +686,22 @@ describe("PageBooking", () => {
 			await expectErrorModalOpen(message)
 			expect(getDeleteConfirmModal().open).toBe(false)
 			expect(screen.getByRole("status")).toBeEmptyDOMElement()
+			expect(
+				screen.getByTestId(`${bookingItemTestIdPrefix}${bookings[0].id}`)
+			).toBeInTheDocument()
+		})
+
+		it("shows the thrown error when deleting a booking fails", async () => {
+			const message = "Failed to delete booking: Unexpected status 500"
+			vi.mocked(tryDeleteBooking).mockRejectedValueOnce(
+				new Error("Unexpected status 500")
+			)
+			const { renderResult, bookings } = await renderAndWaitBookingsLoad()
+
+			clickDeleteBookingButton(renderResult, bookings[0])
+			confirmDelete()
+
+			await expectErrorModalOpen(message)
 			expect(
 				screen.getByTestId(`${bookingItemTestIdPrefix}${bookings[0].id}`)
 			).toBeInTheDocument()

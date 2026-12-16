@@ -1,4 +1,5 @@
 export { BookingsStatus } from "./types"
+export { isBookingsError, isBookingsLoading } from "./typeGuards"
 export {
 	activateDate,
 	bookingsReducer,

@@ -34,7 +34,7 @@ import {
 } from "../../test/storeHelpers"
 import type { BookingInfo, YearMonthDay } from "../../types/types"
 import { selectBookingById } from "./bookingsSlice"
-import type { BookingsState } from "./types"
+import type { BookingsError, BookingsState } from "./types"
 
 vi.mock("../../domain/bookings", async () => {
 	const actual = await vi.importActual<typeof import("../../domain/bookings")>(
@@ -51,6 +51,10 @@ vi.mock("../../domain/bookings", async () => {
 })
 
 const validationErrors = ["The selected time is already booked"]
+
+function loadError(message: string): BookingsError {
+	return { status: BookingsStatus.ERROR, message }
+}
 
 type LoadOptions = {
 	date?: YearMonthDay
@@ -143,9 +147,9 @@ describe("bookingsSlice", () => {
 			const { promise, resolve } = createDeferred<Array<BookingInfo>>()
 			const request = load({ promise, setDay: true })
 
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.LOADING
-			)
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual({
+				status: BookingsStatus.LOADING,
+			})
 
 			resolve(bookingsOnMockedToday)
 			await request.unwrap()
@@ -161,9 +165,9 @@ describe("bookingsSlice", () => {
 				(error: unknown) => ({ aborted: true, error })
 			)
 
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.LOADING
-			)
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual({
+				status: BookingsStatus.LOADING,
+			})
 
 			request.abort()
 			resolve(bookingsOnMockedToday)
@@ -179,9 +183,9 @@ describe("bookingsSlice", () => {
 			const { promise, reject } = createDeferred<Array<BookingInfo>>()
 			const request = load({ promise, setDay: true })
 
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.LOADING
-			)
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual({
+				status: BookingsStatus.LOADING,
+			})
 
 			request.abort()
 			reject(new Error("offline"))
@@ -330,14 +334,14 @@ describe("bookingsSlice", () => {
 		it("rejects and marks the day as error when loading fails", async () => {
 			await expect(
 				load({ error: new Error("offline"), setDay: true }).unwrap()
-			).rejects.toBe("Failed to load bookings")
+			).rejects.toBe("Failed to load bookings: offline")
 			expectState({
 				activeDate: mockedToday,
-				bookingsByDate: { [mockedToday]: BookingsStatus.ERROR },
+				bookingsByDate: { [mockedToday]: loadError("offline") },
 				isMutationPending: false,
 			})
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.ERROR
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual(
+				loadError("offline")
 			)
 
 			await load({ bookings: bookingsOnMockedToday }).unwrap()
@@ -355,26 +359,26 @@ describe("bookingsSlice", () => {
 					date: mockedTomorrow,
 					setDay: true,
 				}).unwrap()
-			).rejects.toBe("Failed to load bookings")
+			).rejects.toBe("Failed to load bookings: offline")
 			expectState({
 				activeDate: mockedTomorrow,
 				bookingsByDate: {
 					[mockedToday]: bookingsOnMockedToday,
-					[mockedTomorrow]: BookingsStatus.ERROR,
+					[mockedTomorrow]: loadError("offline"),
 				},
 				isMutationPending: false,
 			})
-			expect(selectBookingsByDay(store.getState(), mockedTomorrow)).toBe(
-				BookingsStatus.ERROR
+			expect(selectBookingsByDay(store.getState(), mockedTomorrow)).toEqual(
+				loadError("offline")
 			)
 		})
 
 		it("clears error statuses when activating another day", async () => {
 			await expect(
 				load({ error: new Error("offline"), setDay: true }).unwrap()
-			).rejects.toBe("Failed to load bookings")
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.ERROR
+			).rejects.toBe("Failed to load bookings: offline")
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual(
+				loadError("offline")
 			)
 
 			dispatchActivateDate(mockedTomorrow)
@@ -401,9 +405,11 @@ describe("bookingsSlice", () => {
 
 			await expect(
 				dispatchRetryLoadBookings(mockedToday).unwrap()
-			).rejects.toMatchObject({ message: "Failed to load bookings" })
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.ERROR
+			).rejects.toMatchObject({
+				message: "Failed to load bookings: still offline",
+			})
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual(
+				loadError("still offline")
 			)
 		})
 	})
@@ -478,11 +484,11 @@ describe("bookingsSlice", () => {
 			vi.mocked(getBookings).mockRejectedValueOnce(new Error("offline"))
 
 			await expect(dispatchAddBooking(bookingOnMorning).unwrap()).rejects.toBe(
-				"Bookings not found"
+				"Bookings not found: offline"
 			)
 			expect(tryAddBooking).not.toHaveBeenCalled()
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.ERROR
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual(
+				loadError("offline")
 			)
 		})
 
@@ -493,9 +499,9 @@ describe("bookingsSlice", () => {
 			const pendingLoad = load({ promise })
 			const addPromise = dispatchAddBooking(bookingOnLunch).unwrap()
 
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.LOADING
-			)
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual({
+				status: BookingsStatus.LOADING,
+			})
 
 			resolve([bookingOnMorning])
 			await pendingLoad.unwrap()
@@ -514,7 +520,7 @@ describe("bookingsSlice", () => {
 		it("retries a failed day before validating", async () => {
 			vi.mocked(tryAddBooking).mockResolvedValue({ valid: true })
 			await expect(load({ error: new Error("offline") }).unwrap()).rejects.toBe(
-				"Failed to load bookings"
+				"Failed to load bookings: offline"
 			)
 			vi.mocked(getBookings).mockResolvedValueOnce([bookingOnMorning])
 
@@ -542,7 +548,7 @@ describe("bookingsSlice", () => {
 			await load({ bookings: bookingsOnMockedToday }).unwrap()
 
 			await expect(dispatchAddBooking(bookingOnLunch).unwrap()).rejects.toBe(
-				"Failed to add booking"
+				"Failed to add booking: offline"
 			)
 			expectBookingsOf(mockedToday, bookingsOnMockedToday)
 		})
@@ -643,10 +649,10 @@ describe("bookingsSlice", () => {
 
 			await expect(
 				dispatchUpdateBooking(bookingOnMorning).unwrap()
-			).rejects.toBe("Bookings not found")
+			).rejects.toBe("Bookings not found: offline")
 			expect(tryUpdateBooking).not.toHaveBeenCalled()
-			expect(selectBookingsByDay(store.getState(), mockedToday)).toBe(
-				BookingsStatus.ERROR
+			expect(selectBookingsByDay(store.getState(), mockedToday)).toEqual(
+				loadError("offline")
 			)
 		})
 
@@ -669,7 +675,7 @@ describe("bookingsSlice", () => {
 
 			await expect(
 				dispatchUpdateBooking(bookingOnMorning).unwrap()
-			).rejects.toBe("Failed to update booking")
+			).rejects.toBe("Failed to update booking: offline")
 			expectBookingsOf(mockedToday, bookingsOnMockedToday)
 		})
 	})
@@ -745,7 +751,7 @@ describe("bookingsSlice", () => {
 
 			await expect(
 				dispatchDeleteBooking(bookingOnMorning.id).unwrap()
-			).rejects.toBe("Failed to delete booking")
+			).rejects.toBe("Failed to delete booking: offline")
 			expectBookingsOf(mockedToday, bookingsOnMockedToday)
 		})
 	})
@@ -876,7 +882,7 @@ describe("bookingsSlice", () => {
 					date: mockedTomorrow,
 					setDay: true,
 				}).unwrap()
-			).rejects.toBe("Failed to load bookings")
+			).rejects.toBe("Failed to load bookings: offline")
 
 			expect(
 				selectBookingById(store.getState(), bookingOnMorning.id, mockedTomorrow)
