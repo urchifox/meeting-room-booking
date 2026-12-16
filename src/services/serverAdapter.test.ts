@@ -113,21 +113,30 @@ describe("serverAdapter", () => {
 			)
 		})
 
-		it("reports an unknown error when the conflict has no message", async () => {
+		it("uses the status when the conflict has no message", async () => {
 			installFetch(() => jsonResponse(409, { ok: false }))
 
 			await expect(addBookingToServer(booking)).resolves.toEqual({
 				statusCode: 409,
-				message: "Unknown error",
+				message: "HTTP 409",
 			})
 		})
 
-		it("reports an unknown error when the body is not JSON", async () => {
+		it("uses the status when the conflict message is empty", async () => {
+			installFetch(() => jsonResponse(409, { message: "" }))
+
+			await expect(addBookingToServer(booking)).resolves.toEqual({
+				statusCode: 409,
+				message: "HTTP 409",
+			})
+		})
+
+		it("uses the status when the body is not JSON", async () => {
 			installFetch(() => new Response("nope", { status: 409 }))
 
 			await expect(addBookingToServer(booking)).resolves.toEqual({
 				statusCode: 409,
-				message: "Unknown error",
+				message: "HTTP 409",
 			})
 		})
 	})
@@ -160,6 +169,15 @@ describe("serverAdapter", () => {
 			await expect(updateBookingOnServer(booking)).resolves.toEqual({
 				statusCode: 404,
 				message: "Booking was not found",
+			})
+		})
+
+		it("uses the status when a not-found message is empty", async () => {
+			installFetch(() => jsonResponse(404, { message: "" }))
+
+			await expect(updateBookingOnServer(booking)).resolves.toEqual({
+				statusCode: 404,
+				message: "HTTP 404",
 			})
 		})
 

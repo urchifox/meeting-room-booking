@@ -1,5 +1,15 @@
 import type { BookingInfo } from "../types/types"
-import { getErrorMessage } from "../utils/error"
+
+function getServerMessage(body: unknown, statusCode: number): string {
+	if (typeof body === "object" && body !== null && "message" in body) {
+		const { message } = body
+		if (typeof message === "string" && message !== "") {
+			return message
+		}
+	}
+
+	return `HTTP ${String(statusCode)}`
+}
 
 async function request<T = unknown>({
 	path,
@@ -14,7 +24,7 @@ async function request<T = unknown>({
 	})
 	const statusCode = response.status
 	const body = (await response.json().catch(() => null)) as unknown
-	const message = getErrorMessage(body)
+	const message = getServerMessage(body, statusCode)
 
 	switch (statusCode) {
 		case 200: {
