@@ -22,10 +22,11 @@
 		"format-check": "prettier . --check && eslint --no-warn-ignored --cache .",
 		"ts": "tsc -b",
 		"tsw": "tsc -b --watch",
-		"test": "vitest",
-		"test:run": "vitest run",
+		"test-unit": "vitest run",
+		"test-e2e": "node ./scripts/run-playwright.mjs test",
+		"test": "npm run test-unit && npm run test-e2e",
 		"coverage": "vitest run --coverage",
-		"ready": "npm run format && npm run ts && npm run test:run"
+		"ready": "npm run format && npm run ts && npm run test-unit"
 	},
 	"dependencies": {
 		"@reduxjs/toolkit": "2.14.0",
@@ -40,10 +41,12 @@
 	"devDependencies": {
 		"@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 		"@eslint/js": "9.30.1",
+		"@playwright/test": "1.66.0",
 		"@testing-library/jest-dom": "7.0.1",
 		"@testing-library/react": "16.3.3",
 		"@testing-library/user-event": "14.6.8",
 		"@trivago/prettier-plugin-sort-imports": "5.2.2",
+		"@types/node": "26.6.12",
 		"@types/react": "19.1.8",
 		"@types/react-dom": "19.1.6",
 		"@vitejs/plugin-react": "4.6.0",
