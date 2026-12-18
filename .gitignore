@@ -30,6 +30,7 @@ vite.config.js.timestamp-*
 # Playwright
 /test-results/
 /playwright-report/
+/playwright-results.json
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/

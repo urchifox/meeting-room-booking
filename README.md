@@ -3,9 +3,10 @@
 [Live demo](https://urchifox.github.io/meeting-room-booking/)
 
 [![Tests & badges](https://github.com/urchifox/meeting-room-booking/actions/workflows/badges.yml/badge.svg?branch=main)](https://github.com/urchifox/meeting-room-booking/actions/workflows/badges.yml)
-![Tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/tests.json)
+![unit tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/tests.json)
 ![Coverage lines](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/lines.json)
 ![Coverage branches](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/branches.json)
+![e2e tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/playwright.json)
 
 ## Description
 
@@ -30,8 +31,9 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
   and copies them so callers cannot mutate stored records
 - Tests at domain, store, and UI levels with Vitest and Testing Library
   (`happy-dom` for component tests;
-  `jsdom` and `axe-core` for the page accessibility check)
-- CI on pull requests runs format check, lint, typecheck, tests,
+  `jsdom` and `axe-core` for the page accessibility check);
+  end-to-end coverage with Playwright across desktop and mobile browsers
+- CI on pull requests runs format check, lint, typecheck, unit and e2e tests,
   and a production build;
   `main` updates coverage badges and deploys to GitHub Pages
 

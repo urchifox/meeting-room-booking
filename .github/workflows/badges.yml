@@ -14,12 +14,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps
 
       - name: Run tests with coverage
         run: >
           npx vitest run --coverage
           --reporter=default --reporter=json
           --outputFile.json=test-results.json
+
+      - name: Run Playwright tests
+        run: npm run test-e2e
 
       - name: Read stats
         id: stats
@@ -28,6 +32,20 @@ jobs:
           echo "passed=$(jq .numPassedTests test-results.json)" >> $GITHUB_OUTPUT
           echo "lines=$(jq .total.lines.pct coverage/coverage-summary.json)" >> $GITHUB_OUTPUT
           echo "branches=$(jq .total.branches.pct coverage/coverage-summary.json)" >> $GITHUB_OUTPUT
+          expected=$(jq .stats.expected playwright-results.json)
+          unexpected=$(jq .stats.unexpected playwright-results.json)
+          flaky=$(jq .stats.flaky playwright-results.json)
+          skipped=$(jq .stats.skipped playwright-results.json)
+          e2e_total=$((expected + unexpected + flaky + skipped))
+          echo "e2e_passed=$expected" >> $GITHUB_OUTPUT
+          echo "e2e_total=$e2e_total" >> $GITHUB_OUTPUT
+          if [ "$unexpected" -gt 0 ]; then
+            echo "e2e_color=red" >> $GITHUB_OUTPUT
+          elif [ "$flaky" -gt 0 ]; then
+            echo "e2e_color=yellow" >> $GITHUB_OUTPUT
+          else
+            echo "e2e_color=brightgreen" >> $GITHUB_OUTPUT
+          fi
 
       - name: Tests badge
         uses: schneegans/dynamic-badges-action@v1.7.0
@@ -38,6 +56,16 @@ jobs:
           label: tests
           message: ${{ steps.stats.outputs.passed }}/${{ steps.stats.outputs.total }} passed
           color: brightgreen
+
+      - name: Playwright badge
+        uses: schneegans/dynamic-badges-action@v1.7.0
+        with:
+          auth: ${{ secrets.GIST_TOKEN }}
+          gistID: 7b033f417d21a33484ba6e7d1eb35a4b
+          filename: playwright.json
+          label: playwright
+          message: ${{ steps.stats.outputs.e2e_passed }}/${{ steps.stats.outputs.e2e_total }} passed
+          color: ${{ steps.stats.outputs.e2e_color }}
 
       - name: Lines badge
         uses: schneegans/dynamic-badges-action@v1.7.0
