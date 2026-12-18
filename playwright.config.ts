@@ -22,7 +22,7 @@ const config: PlaywrightTestConfig = {
 	forbidOnly: isCI,
 	retries: isCI ? 2 : 0,
 	workers: isCI ? 1 : undefined,
-	reporter: "html",
+	reporter: isCI ? "html" : [["list"], ["html", { open: "never" }]],
 	use: {
 		baseURL: appURL,
 		trace: "on-first-retry",
