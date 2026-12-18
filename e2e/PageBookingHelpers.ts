@@ -16,16 +16,11 @@ import {
 	buttonTextCancelDelete,
 	buttonTextConfirmDelete,
 	deleteConfirmModalTestId,
-	loadingText,
 	noBookingsText,
 } from "../src/ui/PageBooking/constants"
 
 export async function goToBookingPage(page: Page): Promise<void> {
 	await page.goto("./")
-}
-
-export function getLoadingText(page: Page): Locator {
-	return page.getByText(loadingText)
 }
 
 export function getNoBookingsText(page: Page): Locator {
