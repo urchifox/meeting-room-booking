@@ -23,23 +23,24 @@ import { Input } from "../Input/Input"
 import { Modal } from "../Modal/Modal"
 import { useAppDispatch, useAppSelector } from "../hooks/store"
 import { useModalWithContent } from "../hooks/useModalWithContent"
+import {
+	activeDateInputId,
+	activeDateLabelText,
+	bookingModalTestId,
+	buttonTextAddBooking,
+	buttonTextCancelDelete,
+	buttonTextConfirmDelete,
+	buttonTextRetry,
+	deleteConfirmModalTestId,
+	errorModalTestId,
+	errorText,
+	loadingText,
+	modalTitleTextAdd,
+	modalTitleTextDelete,
+	modalTitleTextUpdate,
+	noBookingsText,
+} from "./constants"
 import { BookingChangeType, useListAnnouncement } from "./useListAnnouncement"
-
-export const loadingText = "Loading..."
-export const errorText = "Error loading bookings"
-export const noBookingsText = "No bookings found"
-export const activeDateLabelText = "Date"
-export const activeDateInputId = "bookings-list-date"
-export const bookingModalTestId = "booking-modal"
-export const errorModalTestId = "error-modal"
-export const buttonTextAddBooking = "Add Booking"
-export const buttonTextRetry = "Retry"
-export const buttonTextCancelDelete = "Cancel"
-export const buttonTextConfirmDelete = "Delete"
-export const modalTitleTextAdd = "Add Booking"
-export const modalTitleTextUpdate = "Edit Booking"
-export const modalTitleTextDelete = "Delete booking?"
-export const deleteConfirmModalTestId = "delete-confirm-modal"
 
 function describeBooking(booking: BookingInfo): string {
 	const title = booking.title ?? "No name"

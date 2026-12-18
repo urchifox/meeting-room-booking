@@ -7,10 +7,11 @@ import { selectIsMutationPending } from "../../store/bookings"
 import type { BookingInfo } from "../../types/types"
 import { Button } from "../Button/Button"
 import { useAppSelector } from "../hooks/store"
-
-export const buttonTextDelete = "Delete"
-export const buttonTextEdit = "Edit"
-export const bookingItemTestIdPrefix = "booking-"
+import {
+	bookingItemTestIdPrefix,
+	buttonTextDelete,
+	buttonTextEdit,
+} from "./constants"
 
 export function BookingItem({
 	booking,

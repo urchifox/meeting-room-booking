@@ -8,11 +8,8 @@ import { pageAxe } from "../../test/pageAxe"
 import { mockGetBookings } from "../../test/storeHelpers"
 import { fillForm, renderWrapped } from "../../test/uiHelpers"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
-import {
-	PageBooking,
-	buttonTextAddBooking,
-	modalTitleTextAdd,
-} from "./PageBooking"
+import { buttonTextAddBooking, modalTitleTextAdd } from "./constants"
+import { PageBooking } from "./PageBooking"
 
 vi.mock("../../domain/bookings", async () => {
 	const actual = await vi.importActual<typeof import("../../domain/bookings")>(

@@ -30,11 +30,10 @@ import {
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { buttonTextUpdate } from "../BookingForm/BookingForm"
+import { buttonTextUpdate } from "../BookingForm/constants"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
-import { bookingItemTestIdPrefix } from "../BookingItem/BookingItem"
+import { bookingItemTestIdPrefix } from "../BookingItem/constants"
 import {
-	PageBooking,
 	activeDateLabelText,
 	bookingModalTestId,
 	buttonTextAddBooking,
@@ -49,7 +48,8 @@ import {
 	modalTitleTextDelete,
 	modalTitleTextUpdate,
 	noBookingsText,
-} from "./PageBooking"
+} from "./constants"
+import { PageBooking } from "./PageBooking"
 
 vi.mock("../../domain/bookings", async () => {
 	const actual = await vi.importActual<typeof import("../../domain/bookings")>(

@@ -5,7 +5,7 @@ import { Provider } from "react-redux"
 import { store } from "../store"
 import { selectActiveDate } from "../store/bookings"
 import type { BookingInfo } from "../types/types"
-import { buttonTextAdd, buttonTextUpdate } from "../ui/BookingForm/BookingForm"
+import { buttonTextAdd, buttonTextUpdate } from "../ui/BookingForm/constants"
 import {
 	BOOKING_FORM_FIELDS,
 	bookingFormFieldLabels,
@@ -15,7 +15,7 @@ import {
 	bookingItemTestIdPrefix,
 	buttonTextDelete,
 	buttonTextEdit,
-} from "../ui/BookingItem/BookingItem"
+} from "../ui/BookingItem/constants"
 
 const submitButtonNameRegExp = new RegExp(
 	`^(${buttonTextAdd}|${buttonTextUpdate})$`
