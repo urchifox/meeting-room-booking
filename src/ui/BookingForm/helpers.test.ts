@@ -1,7 +1,7 @@
 import { ValidationError } from "../../domain/validation"
 import type { YearMonthDay } from "../../types/types"
+import { BOOKING_FORM_FIELDS } from "./constants"
 import {
-	BOOKING_FORM_FIELDS,
 	type BookingFormValues,
 	type ErrorOnSubmit,
 	formatValidationErrors,

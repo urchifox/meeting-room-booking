@@ -5,12 +5,13 @@ import { Provider } from "react-redux"
 import { store } from "../store"
 import { selectActiveDate } from "../store/bookings"
 import type { BookingInfo } from "../types/types"
-import { buttonTextAdd, buttonTextUpdate } from "../ui/BookingForm/constants"
 import {
 	BOOKING_FORM_FIELDS,
 	bookingFormFieldLabels,
-	toFormValues,
-} from "../ui/BookingForm/helpers"
+	buttonTextAdd,
+	buttonTextUpdate,
+} from "../ui/BookingForm/constants"
+import { toFormValues } from "../ui/BookingForm/helpers"
 import {
 	bookingItemTestIdPrefix,
 	buttonTextDelete,

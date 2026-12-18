@@ -4,8 +4,6 @@ import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { getErrorMessagesArray } from "../../utils/error"
 import { BOOKING_FORM_FIELDS } from "./constants"
 
-export { BOOKING_FORM_FIELDS, bookingFormFieldLabels } from "./constants"
-
 export type BookingFormValues = {
 	[BOOKING_FORM_FIELDS.TITLE]: string
 	[BOOKING_FORM_FIELDS.DATE]: "" | YearMonthDay

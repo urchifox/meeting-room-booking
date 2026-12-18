@@ -30,8 +30,7 @@ import {
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { buttonTextUpdate } from "../BookingForm/constants"
-import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
+import { BOOKING_FORM_FIELDS, buttonTextUpdate } from "../BookingForm/constants"
 import { bookingItemTestIdPrefix } from "../BookingItem/constants"
 import { PageBooking } from "./PageBooking"
 import {
