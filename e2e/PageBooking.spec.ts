@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test"
+
 import {
-	mockedToday,
 	mockedCurrentTime,
+	mockedToday,
 	mockedTomorrow,
 } from "../src/test/mocks"
 import {
@@ -11,11 +12,11 @@ import {
 import {
 	fillModal,
 	getAddBookingButton,
+	getBookingItem,
 	getBookingItemDeleteButton,
 	getBookingItemEditButton,
 	getBookingModal,
 	getBookingsList,
-	getBookingItem,
 	getDeleteCancelButton,
 	getDeleteConfirmButton,
 	getDeleteConfirmModal,
@@ -35,7 +36,7 @@ test.describe("booking page", () => {
 		await goToBookingPage(page)
 
 		await expect(getBookingsList(page)).toBeVisible()
-		
+
 		await setDate(page, mockedTomorrow)
 		await expect(getBookingsList(page)).toBeHidden()
 		await expect(getNoBookingsText(page)).toBeVisible()

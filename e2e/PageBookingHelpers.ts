@@ -1,4 +1,5 @@
 import type { Locator, Page } from "@playwright/test"
+
 import type { BookingCreationInfo } from "../src/types/types"
 import {
 	BOOKING_FORM_FIELDS,

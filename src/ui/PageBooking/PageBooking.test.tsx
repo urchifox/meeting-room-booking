@@ -33,6 +33,7 @@ import type { BookingInfo } from "../../types/types"
 import { buttonTextUpdate } from "../BookingForm/constants"
 import { BOOKING_FORM_FIELDS } from "../BookingForm/helpers"
 import { bookingItemTestIdPrefix } from "../BookingItem/constants"
+import { PageBooking } from "./PageBooking"
 import {
 	activeDateLabelText,
 	bookingModalTestId,
@@ -49,7 +50,6 @@ import {
 	modalTitleTextUpdate,
 	noBookingsText,
 } from "./constants"
-import { PageBooking } from "./PageBooking"
 
 vi.mock("../../domain/bookings", async () => {
 	const actual = await vi.importActual<typeof import("../../domain/bookings")>(
