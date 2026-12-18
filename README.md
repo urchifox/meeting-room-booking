@@ -29,7 +29,7 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
   MSW in `src/mocks` intercepts those requests in the browser,
   keeps bookings in memory,
   and copies them so callers cannot mutate stored records
-- Tests at domain, store, and UI levels with Vitest and Testing Library
+- Tests at domain, services, store, and UI levels with Vitest and Testing Library
   (`happy-dom` for component tests;
   `jsdom` and `axe-core` for the page accessibility check);
   end-to-end coverage with Playwright across desktop and mobile browsers
@@ -48,7 +48,8 @@ and add or edit a slot in a modal form, or delete it from a confirmation dialog.
   **clsx** / `tw` helpers; **prettier-plugin-tailwindcss**;
   **PostCSS** + Autoprefixer
 - **Vitest**, **Testing Library**, **happy-dom**, **jsdom**,
-  and **axe-core** for tests
+  and **axe-core** for unit and component tests
+- **Playwright** for end-to-end tests across desktop and mobile browsers
 - **ESLint** (typescript-eslint, React Hooks, jsx-a11y)
   and **Prettier** for format and lint
 - **GitHub Actions** runs format, lint, typecheck, tests,
@@ -117,6 +118,7 @@ src/
   mocks/       MSW setup, handlers, and seed bookings
   store/       Redux store and the bookings feature (slice, thunks, selectors)
   ui/          React page and components (Tailwind CSS)
+  utils/       shared helpers
   test/        Vitest setup, mocks, and test helpers
 ```
 
