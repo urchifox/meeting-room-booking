@@ -23,10 +23,7 @@ const config: PlaywrightTestConfig = {
 	retries: isCI ? 2 : 0,
 	workers: isCI ? 1 : undefined,
 	reporter: isCI
-		? [
-				["html"],
-				["json", { outputFile: "playwright-results.json" }],
-			]
+		? [["html"], ["json", { outputFile: "playwright-results.json" }]]
 		: [["list"], ["html", { open: "never" }]],
 	use: {
 		baseURL: appURL,
