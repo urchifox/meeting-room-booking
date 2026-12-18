@@ -14,13 +14,13 @@ import { useAppSelector } from "../hooks/store"
 import {
 	BOOKING_FORM_FIELDS,
 	bookingFormFieldLabels,
-	getFieldAriaProps,
-} from "./helpers"
+	buttonTextAdd,
+	buttonTextUpdate,
+} from "./constants"
+import { getFieldAriaProps } from "./helpers"
 import { useBookingForm } from "./useBookingForm"
 
 const idPrefix = "booking-form-"
-export const buttonTextAdd = "Add Booking"
-export const buttonTextUpdate = "Update Booking"
 
 export function BookingForm({
 	onSuccess,

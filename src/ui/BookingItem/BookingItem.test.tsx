@@ -10,7 +10,8 @@ import {
 	renderWrapped,
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
-import { BookingItem, buttonTextDelete, buttonTextEdit } from "./BookingItem"
+import { BookingItem } from "./BookingItem"
+import { buttonTextDelete, buttonTextEdit } from "./constants"
 
 function renderBookingItem(
 	props: {

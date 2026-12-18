@@ -2,20 +2,7 @@ import { isHourMinute, isYearMonthDay } from "../../domain/date"
 import { ValidationError } from "../../domain/validation"
 import type { BookingInfo, HourMinute, YearMonthDay } from "../../types/types"
 import { getErrorMessagesArray } from "../../utils/error"
-
-export enum BOOKING_FORM_FIELDS {
-	TITLE = "title",
-	DATE = "date",
-	START = "start",
-	END = "end",
-}
-
-export const bookingFormFieldLabels: Record<BOOKING_FORM_FIELDS, string> = {
-	[BOOKING_FORM_FIELDS.TITLE]: "Title",
-	[BOOKING_FORM_FIELDS.DATE]: "Date",
-	[BOOKING_FORM_FIELDS.START]: "Start",
-	[BOOKING_FORM_FIELDS.END]: "End",
-}
+import { BOOKING_FORM_FIELDS } from "./constants"
 
 export type BookingFormValues = {
 	[BOOKING_FORM_FIELDS.TITLE]: string

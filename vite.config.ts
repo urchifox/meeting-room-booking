@@ -35,6 +35,7 @@ export default defineConfig({
 	test: {
 		globals: true,
 		environment: "node",
+		include: ["src/**/*.{test,spec}.{ts,tsx}"],
 		setupFiles: ["./src/test/setup.ts"],
 		restoreMocks: true,
 		passWithNoTests: true,

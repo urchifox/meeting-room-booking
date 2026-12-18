@@ -18,7 +18,7 @@ import {
 } from "../../test/uiHelpers"
 import type { BookingInfo } from "../../types/types"
 import { BookingForm } from "./BookingForm"
-import { BOOKING_FORM_FIELDS } from "./helpers"
+import { BOOKING_FORM_FIELDS } from "./constants"
 
 function renderBookingForm(
 	props: {
