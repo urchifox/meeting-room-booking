@@ -10,7 +10,11 @@ import { devices } from "playwright-core"
 // canonical path so they load the same copy as the runner.
 const projectRoot = fs.realpathSync.native(import.meta.dirname)
 const isCI = process.env.CI !== undefined && process.env.CI !== ""
-const appURL = "http://localhost:5173/meeting-room-booking/"
+// Vite binds `localhost` to IPv6 `::1` only, while Firefox may resolve
+// `localhost` to `127.0.0.1` and get NS_ERROR_CONNECTION_REFUSED.
+const appHost = "127.0.0.1"
+const appPort = 5173
+const appURL = `http://${appHost}:${appPort}/meeting-room-booking/`
 
 const config: PlaywrightTestConfig = {
 	testDir: path.join(projectRoot, "e2e"),
@@ -46,7 +50,7 @@ const config: PlaywrightTestConfig = {
 		},
 	],
 	webServer: {
-		command: "npm run dev -- --port 5173 --strictPort",
+		command: `npm run dev -- --host ${appHost} --port ${appPort} --strictPort`,
 		url: appURL,
 		reuseExistingServer: !isCI,
 	},
