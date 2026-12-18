@@ -6,7 +6,7 @@
 ![unit tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/tests.json)
 ![Coverage lines](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/lines.json)
 ![Coverage branches](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/branches.json)
-![e2e tests](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/urchifox/7b033f417d21a33484ba6e7d1eb35a4b/raw/playwright.json)
+![e2e tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Furchifox%2F7b033f417d21a33484ba6e7d1eb35a4b%2Fraw%2Fplaywright.json)
 
 ## Description
 
