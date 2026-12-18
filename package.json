@@ -26,7 +26,7 @@
 		"test-e2e": "node ./scripts/run-playwright.mjs test",
 		"test": "npm run test-unit && npm run test-e2e",
 		"coverage": "vitest run --coverage",
-		"ready": "npm run format && npm run ts && npm run test-unit"
+		"ready": "npm run format && npm run ts && npm run test"
 	},
 	"dependencies": {
 		"@reduxjs/toolkit": "2.14.0",
